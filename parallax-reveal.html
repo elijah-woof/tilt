@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>iOS Gyro Parallax Reveal</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #111318;
+      color: #f4f4f6;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    /* Scene container */
+    .stage {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      border-radius: 24px;
+      background: #1c2029;
+      border: 1px solid #2e3444;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Hidden layer (moves slightly opposite to foreground) */
+    .secret-layer {
+      position: absolute;
+      text-align: center;
+      padding: 20px;
+      will-change: transform;
+    }
+
+    .secret-layer h2 {
+      font-size: 1.4rem;
+      color: #ffd166;
+      letter-spacing: 0.05em;
+    }
+
+    /* Foreground blocker object */
+    .cover-object {
+      position: absolute;
+      width: 170px;
+      height: 170px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #3a86ff, #8338ec);
+      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      will-change: transform;
+    }
+
+    button {
+      margin-top: 24px;
+      padding: 12px 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 12px;
+      background: #f4f4f6;
+      color: #111318;
+      cursor: pointer;
+    }
+
+    .hint {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      color: #8d95a5;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="stage" id="stage">
+    <div class="secret-layer" id="secret">
+      <h2>CODE: 4815</h2>
+      <p>Hidden clue revealed</p>
+    </div>
+    <div class="cover-object" id="cover">Tilt Me</div>
+  </div>
+
+  <button id="startBtn">Enable Motion / Start</button>
+  <p class="hint" id="status">Tap to calibrate tilt (or drag/hover on desktop)</p>
+
+  <script>
+    const cover = document.getElementById('cover');
+    const secret = document.getElementById('secret');
+    const startBtn = document.getElementById('startBtn');
+    const status = document.getElementById('status');
+
+    // Target offset (from sensor or mouse) vs. current rendered position
+    let targetX = 0, targetY = 0;
+    let currentX = 0, currentY = 0;
+
+    // Velocity tracking for smooth ease-in + ease-out spring feel
+    let velX = 0, velY = 0;
+
+    // Calibration baseline so any holding angle starts at center (0,0)
+    let baseBeta = null;
+    let baseGamma = null;
+
+    const MAX_TILT = 30;     // Max degrees of tilt before clamping
+    const MAX_SHIFT = 95;    // Max pixels the cover object can travel
+    const STIFFNESS = 0.08;  // Ease-in acceleration toward target
+    const DAMPING = 0.78;    // Ease-out deceleration / smoothness
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    // 1. Handle iOS Gyro / Orientation events
+    function handleOrientation(event) {
+      if (event.beta === null || event.gamma === null) return;
+
+      // Capture resting angle on first reading
+      if (baseBeta === null) {
+        baseBeta = event.beta;
+        baseGamma = event.gamma;
+      }
+
+      const deltaGamma = clamp(event.gamma - baseGamma, -MAX_TILT, MAX_TILT);
+      const deltaBeta = clamp(event.beta - baseBeta, -MAX_TILT, MAX_TILT);
+
+      targetX = (deltaGamma / MAX_TILT) * MAX_SHIFT;
+      targetY = (deltaBeta / MAX_TILT) * MAX_SHIFT;
+    }
+
+    // 2. Fallback: Mouse move (desktop) or Touch drag (if permission denied)
+    function handlePointerMove(clientX, clientY) {
+      const rect = document.getElementById('stage').getBoundingClientRect();
+      const normX = ((clientX - rect.left) / rect.width) * 2 - 1;  // -1 to 1
+      const normY = ((clientY - rect.top) / rect.height) * 2 - 1;  // -1 to 1
+
+      targetX = clamp(normX, -1, 1) * MAX_SHIFT;
+      targetY = clamp(normY, -1, 1) * MAX_SHIFT;
+    }
+
+    window.addEventListener('mousemove', (e) => handlePointerMove(e.clientX, e.clientY));
+    window.addEventListener('touchmove', (e) => {
+      if (e.touches[0]) handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
+    });
+
+    // 3. Animation loop with ease-in / ease-out physics
+    function animate() {
+      // Spring-damped interpolation creates natural ease-in and ease-out lag
+      const forceX = (targetX - currentX) * STIFFNESS;
+      const forceY = (targetY - currentY) * STIFFNESS;
+
+      velX = (velX + forceX) * DAMPING;
+      velY = (velY + forceY) * DAMPING;
+
+      currentX += velX;
+      currentY += velY;
+
+      // Foreground moves full distance; hidden layer shifts 25% in opposite direction
+      cover.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
+      secret.style.transform = `translate3d(${(-currentX * 0.25).toFixed(2)}px, ${(-currentY * 0.25).toFixed(2)}px, 0)`;
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    // 4. Request iOS 13+ Motion Permission on button tap
+    startBtn.addEventListener('click', async () => {
+      baseBeta = null; // Reset baseline on every tap to recalibrate
+      baseGamma = null;
+
+      if (typeof DeviceOrientationEvent !== 'undefined' &&
+          typeof DeviceOrientationEvent.requestPermission === 'function') {
+        try {
+          const response = await DeviceOrientationEvent.requestPermission();
+          if (response === 'granted') {
+            window.addEventListener('deviceorientation', handleOrientation);
+            status.textContent = 'Tilt active — tap button anytime to recenter';
+          } else {
+            status.textContent = 'Permission denied — drag finger to move object';
+          }
+        } catch (err) {
+          status.textContent = 'Requires HTTPS — drag finger to test fallback';
+        }
+      } else {
+        // Non-iOS devices or browsers without requestPermission
+        window.addEventListener('deviceorientation', handleOrientation);
+        status.textContent = 'Tilt or move pointer to reveal';
+      }
+    });
+  </script>
+</body>
+</html>
