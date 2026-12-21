@@ -760,5 +760,339 @@ window.TAROT_CARDS = [
       </svg>`
     ]
   }
+  ,
+  {
+    numeral: 'VIII',
+    title: 'LA JUSTICE',
+    physics: [
+      { accel: -0.12, drag: 0.90, boundX: 15, boundY: 18 },
+      { accel:  0.15, drag: 0.89, boundX: 19, boundY: 22 },
+      { accel:  0.32, drag: 0.88, boundX: 29, boundY: 32 },
+      { accel:  0.56, drag: 0.86, boundX: 45, boundY: 40 }
+    ],
+    layers: [
+      // Layer 1: Dark Tribunal Wall & All-Seeing Scales Halo
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#2b241d"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#crossHatch)"/>
+        <!-- Ochre Arch & Radiating Guillotine Lines -->
+        <path d="M 45,365 L 45,130 Q 150,20 255,130 L 255,365 Z" fill="#c7b086" stroke="#14110e" stroke-width="3.5"/>
+        <path d="M 45,365 L 45,130 Q 150,20 255,130 L 255,365 Z" fill="url(#woodHatch)"/>
+        <g stroke="#14110e" stroke-width="1.3" opacity="0.35">
+          <line x1="150" y1="110" x2="55" y2="165"/>
+          <line x1="150" y1="110" x2="245" y2="165"/>
+          <line x1="150" y1="110" x2="150" y2="35"/>
+        </g>
+      </svg>`,
+
+      // Layer 2: Carved Iron Throne & Checkered Judgment Floor
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="335" width="420" height="180" fill="#7c6848" stroke="#14110e" stroke-width="3.2"/>
+        <!-- High-Backed Tribunal Throne -->
+        <rect x="82" y="135" width="136" height="205" fill="#5e3a1e" stroke="#14110e" stroke-width="3.5"/>
+        <rect x="92" y="145" width="116" height="185" fill="none" stroke="#d49b35" stroke-width="2"/>
+        <!-- Spiked Finials -->
+        <polygon points="82,135 88,108 96,135" fill="#d49b35" stroke="#14110e" stroke-width="2"/>
+        <polygon points="204,135 212,108 218,135" fill="#d49b35" stroke="#14110e" stroke-width="2"/>
+      </svg>`,
+
+      // Layer 3: Blindfolded, Hollow-Staring Justice & Raised Executioner's Sword
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 6)">
+          <!-- Heavy Crimson Mantle over Prussian Blue Gown -->
+          <path d="M 104,162 L 196,162 L 216,355 L 84,355 Z" fill="#9e3329" stroke="#14110e" stroke-width="3.2"/>
+          <path d="M 128,162 L 172,162 L 182,355 L 118,355 Z" fill="#2b4c63" stroke="#14110e" stroke-width="2.8"/>
+          <path d="M 110,164 L 150,224 L 190,164" fill="none" stroke="#d49b35" stroke-width="7"/>
+
+          <!-- Right Arm Raising Massive Double-Edged Sword -->
+          <path d="M 104,172 L 68,204 L 78,164 L 106,164" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+          <rect x="74" y="64" width="10" height="106" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+          <polygon points="74,64 79,48 84,64" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+          <line x1="62" y1="168" x2="96" y2="168" stroke="#d49b35" stroke-width="5"/>
+          <circle cx="79" cy="186" r="5" fill="#d49b35" stroke="#14110e" stroke-width="2"/>
+
+          <!-- Stern Pale Face & Tall Crown -->
+          <path d="M 130,118 C 130,100 170,100 170,118 C 170,142 161,156 150,156 C 139,156 130,142 130,118 Z"
+                fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <path d="M 124,104 L 130,76 L 142,92 L 150,72 L 158,92 L 170,76 L 176,104 Z"
+                fill="#d49b35" stroke="#14110e" stroke-width="2.8"/>
+
+          <!-- Unblinking Eyes & Thin Severed-Line Mouth -->
+          <circle cx="141" cy="122" r="4.2" fill="#14110e"/><circle cx="141" cy="122" r="1.4" fill="#9e3329"/>
+          <circle cx="159" cy="122" r="4.2" fill="#14110e"/><circle cx="159" cy="122" r="1.4" fill="#9e3329"/>
+          <line x1="142" y1="140" x2="158" y2="140" stroke="#14110e" stroke-width="2.5"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Tilted Balance Scales Weighing a Skull Against a Feather
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(32, 18)">
+          <!-- Left Hand Extending Into Foreground Holding Scales -->
+          <line x1="185" y1="184" x2="185" y2="215" stroke="#d49b35" stroke-width="4"/>
+          <!-- Tilted Balance Beam -->
+          <line x1="128" y1="228" x2="242" y2="202" stroke="#14110e" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="128" y1="228" x2="242" y2="202" stroke="#d49b35" stroke-width="2"/>
+
+          <!-- Left Pan (Heavy — Weighing a Tiny Human Skull) -->
+          <line x1="128" y1="228" x2="114" y2="282" stroke="#14110e" stroke-width="1.8"/>
+          <line x1="128" y1="228" x2="142" y2="282" stroke="#14110e" stroke-width="1.8"/>
+          <path d="M 108,282 Q 128,296 148,282 Z" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+          <circle cx="128" cy="274" r="8" fill="#e8dcc4" stroke="#14110e" stroke-width="2"/>
+          <circle cx="125" cy="273" r="1.6" fill="#14110e"/><circle cx="131" cy="273" r="1.6" fill="#14110e"/>
+
+          <!-- Right Pan (Light — Weighing a Crimson Heart/Feather) -->
+          <line x1="242" y1="202" x2="228" y2="252" stroke="#14110e" stroke-width="1.8"/>
+          <line x1="242" y1="202" x2="256" y2="252" stroke="#14110e" stroke-width="1.8"/>
+          <path d="M 222,252 Q 242,266 262,252 Z" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+          <path d="M 234,248 Q 242,232 252,246" fill="none" stroke="#9e3329" stroke-width="3" stroke-linecap="round"/>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'IX',
+    title: "L'ERMITE",
+    physics: [
+      { accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+      { accel:  0.33, drag: 0.88, boundX: 30, boundY: 34 },
+      { accel:  0.58, drag: 0.86, boundX: 46, boundY: 42 }
+    ],
+    layers: [
+      // Layer 1: Pitch Midnight Woodcut Sky & Cragged Mountain Wastes
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#1c1915"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#crossHatch)"/>
+        <!-- Faint Pale Stars -->
+        <g fill="#cbb68e" opacity="0.7">
+          <circle cx="52" cy="54" r="2"/><circle cx="118" cy="38" r="1.5"/>
+          <circle cx="235" cy="64" r="2.2"/><circle cx="268" cy="112" r="1.5"/>
+        </g>
+        <!-- Jagged Barren Ridges -->
+        <path d="M -60,290 L 35,220 L 105,275 L 185,205 L 265,268 L 360,225 L 360,500 L -60,500 Z"
+              fill="#474137" stroke="#14110e" stroke-width="3"/>
+        <path d="M -60,290 L 35,220 L 105,275 L 185,205 L 265,268 L 360,225 L 360,500 L -60,500 Z"
+              fill="url(#woodHatch)"/>
+      </svg>`,
+
+      // Layer 2: Stony Crag Path & Slithering Shadow Viper
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <path d="M -60,348 Q 150,322 360,352 L 360,520 L -60,520 Z" fill="#7c6848" stroke="#14110e" stroke-width="3.5"/>
+        <!-- Coiled Viper at Hermit's Feet -->
+        <path d="M 192,354 Q 214,344 226,356 Q 238,368 256,354" fill="none" stroke="#14110e" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="258" cy="353" r="3" fill="#9e3329"/>
+      </svg>`,
+
+      // Layer 3: The Hunched, Hooded Hermit & Knotted Bone Staff
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(-8, 8)">
+          <!-- Heavy Tattered Prussian Blue & Ochre Cloak -->
+          <path d="M 118,125 C 148,118 176,142 184,195 L 198,358 L 96,358 L 106,195 Z"
+                fill="#2b4c63" stroke="#14110e" stroke-width="3.2"/>
+          <path d="M 118,125 C 148,118 176,142 184,195 L 198,358 L 96,358 L 106,195 Z"
+                fill="url(#woodHatch)"/>
+          <!-- Crimson Inner Lining -->
+          <path d="M 152,148 L 182,195 L 176,358 L 156,358 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.5"/>
+
+          <!-- Deep Pointed Hood & Gaunt Profile Face -->
+          <path d="M 110,136 C 108,104 152,96 168,124 L 154,154 L 116,154 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
+          <!-- Pale Withered Profile & Long White Beard -->
+          <path d="M 136,118 L 158,122 L 164,132 L 156,138 L 156,148 L 138,148 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+          <path d="M 142,144 L 162,144 L 154,196 L 138,184 Z" fill="#e8dcc4" stroke="#14110e" stroke-width="2.2"/>
+          <!-- Glowing Red Eye Inside Hood -->
+          <circle cx="152" cy="126" r="3" fill="#9e3329"/>
+
+          <!-- Left Hand Leaning on Knotted Wood Staff -->
+          <path d="M 122,195 L 102,232 L 126,244" fill="none" stroke="#dfd2bc" stroke-width="8" stroke-linecap="round"/>
+          <path d="M 102,162 L 96,362" stroke="#14110e" stroke-width="6" stroke-linecap="round"/>
+          <path d="M 102,162 L 96,362" stroke="#8c734b" stroke-width="2.5"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Raised Occult Lantern Containing a Living Eye
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(24, 14)">
+          <!-- Outstretched Right Arm Holding Lantern -->
+          <path d="M 142,196 L 194,174" stroke="#9e3329" stroke-width="14" stroke-linecap="round"/>
+          <path d="M 142,196 L 194,174" stroke="#14110e" stroke-width="3" fill="none"/>
+          <!-- Lantern Glow Halo -->
+          <circle cx="204" cy="216" r="44" fill="#d49b35" opacity="0.22"/>
+          <circle cx="204" cy="216" r="28" fill="#d49b35" opacity="0.35"/>
+          <!-- Hexagonal Iron Lantern -->
+          <line x1="194" y1="174" x2="204" y2="188" stroke="#14110e" stroke-width="3"/>
+          <polygon points="190,188 218,188 224,200 184,200" fill="#14110e"/>
+          <polygon points="186,200 222,200 218,236 190,236" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+          <polygon points="184,236 224,236 216,246 192,246" fill="#14110e"/>
+          <!-- Unblinking Eye Trapped Inside Lantern -->
+          <path d="M 192,218 Q 204,208 216,218 Q 204,228 192,218 Z" fill="#e8dcc4" stroke="#14110e" stroke-width="1.8"/>
+          <circle cx="204" cy="218" r="4" fill="#9e3329"/>
+          <circle cx="204" cy="218" r="1.5" fill="#14110e"/>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'X',
+    title: 'LA ROUE DE FORTUNE',
+    physics: [
+      { accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+      { accel:  0.36, drag: 0.88, boundX: 34, boundY: 36 },
+      { accel:  0.54, drag: 0.86, boundX: 44, boundY: 40 }
+    ],
+    layers: [
+      // Layer 1: Aged Parchment Sky & Four Corner Cloud Streaks
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#cbb68e"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
+        <!-- Alchemical Corner Sigils (TARO / ROTA) -->
+        <g fill="#7c241c" font-family="serif" font-weight="bold" font-size="18" opacity="0.75">
+          <text x="36" y="48">T</text><text x="252" y="48">A</text>
+          <text x="36" y="345">O</text><text x="252" y="345">R</text>
+        </g>
+        <!-- Barren Horizon -->
+        <path d="M -60,342 Q 150,325 360,342 L 360,520 L -60,520 Z" fill="#677064" stroke="#14110e" stroke-width="3.2"/>
+      </svg>`,
+
+      // Layer 2: Wooden A-Frame Gallows & Crank Axle Supporting the Wheel
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <!-- Twin Angled Timber Supports -->
+        <polygon points="104,352 144,205 156,205 122,352" fill="#6b4c2a" stroke="#14110e" stroke-width="3.2"/>
+        <polygon points="196,352 156,205 144,205 178,352" fill="#5e3a1e" stroke="#14110e" stroke-width="3.2"/>
+        <!-- Crossbeam -->
+        <rect x="114" y="292" width="72" height="12" fill="#8c734b" stroke="#14110e" stroke-width="2.5"/>
+        <!-- Iron Crank Handle on Right -->
+        <path d="M 150,205 L 238,205 L 238,226 L 254,226" fill="none" stroke="#14110e" stroke-width="5" stroke-linecap="round"/>
+      </svg>`,
+
+      // Layer 3: The Spoked Wheel of Fate & Three Bound Beast-Figures
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(150, 205)">
+          <!-- Outer & Inner Wheel Rims -->
+          <circle cx="0" cy="0" r="84" fill="#d49b35" stroke="#14110e" stroke-width="3.5"/>
+          <circle cx="0" cy="0" r="66" fill="#cbb68e" stroke="#14110e" stroke-width="3"/>
+          <!-- Six Spokes -->
+          <g stroke="#14110e" stroke-width="4">
+            <line x1="0" y1="-66" x2="0" y2="66"/>
+            <line x1="-57" y1="-33" x2="57" y2="33"/>
+            <line x1="-57" y1="33" x2="57" y2="-33"/>
+          </g>
+          <circle cx="0" cy="0" r="14" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+
+          <!-- Left Beast (Clinging & Climbing Up — Hare/Dog Hybrid) -->
+          <g transform="translate(-88, -12)">
+            <path d="M -8,38 L -14,6 L 4,-14 L 16,4 L 8,38 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.8"/>
+            <circle cx="2" cy="-20" r="10" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+            <polygon points="-4,-28 -8,-46 2,-30" fill="#dfd2bc" stroke="#14110e" stroke-width="2"/>
+            <polygon points="4,-28 8,-46 10,-30" fill="#dfd2bc" stroke="#14110e" stroke-width="2"/>
+            <circle cx="5" cy="-21" r="2" fill="#9e3329"/>
+          </g>
+
+          <!-- Right Beast (Plunging Headfirst Down — Ape/Demon Hybrid) -->
+          <g transform="translate(88, 12)">
+            <path d="M -10,-32 L 10,-32 L 14,14 L -4,34 L -14,12 Z" fill="#2b4c63" stroke="#14110e" stroke-width="2.8"/>
+            <circle cx="0" cy="38" r="10" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+            <circle cx="-3" cy="40" r="2" fill="#9e3329"/>
+          </g>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Crowned Sphinx Perched Atop the Wheel with Drawn Sword
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(150, 92)">
+          <!-- Winged Lion-Sphinx Body -->
+          <path d="M -32,26 L 32,26 L 26,8 L -26,8 Z" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+          <path d="M -18,12 Q -38,-8 -14,-12 Q 0,-4 -10,12 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.2"/>
+          <!-- Pale Human-Faced Sphinx Head & Crown -->
+          <circle cx="-18" cy="-4" r="12" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+          <polygon points="-28,-14 -24,-28 -18,-18 -12,-28 -8,-14" fill="#d49b35" stroke="#14110e" stroke-width="2"/>
+          <circle cx="-22" cy="-5" r="2.2" fill="#14110e"/>
+          <circle cx="-14" cy="-5" r="2.2" fill="#14110e"/>
+          <!-- Sword Held Horizontal -->
+          <line x1="-46" y1="8" x2="22" y2="8" stroke="#14110e" stroke-width="4"/>
+          <line x1="-46" y1="8" x2="12" y2="8" stroke="#e8dcc4" stroke-width="1.8"/>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'XI',
+    title: 'LA FORCE',
+    physics: [
+      { accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+      { accel:  0.34, drag: 0.88, boundX: 31, boundY: 34 },
+      { accel:  0.58, drag: 0.86, boundX: 46, boundY: 42 }
+    ],
+    layers: [
+      // Layer 1: Ochre Woodcut Sky & Withered Scrub Hills
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#cbb68e"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
+        <path d="M -60,295 Q 80,255 170,290 T 360,275 L 360,500 L -60,500 Z"
+              fill="#677064" stroke="#14110e" stroke-width="3"/>
+        <path d="M -60,295 Q 80,255 170,290 T 360,275 L 360,500 L -60,500 Z"
+              fill="url(#crossHatch)"/>
+      </svg>`,
+
+      // Layer 2: Cracked Bone-Strewn Meadow
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="340" width="420" height="180" fill="#8c734b" stroke="#14110e" stroke-width="3.2"/>
+        <path d="M 32,368 L 54,376 M 48,365 L 40,380" stroke="#e8dcc4" stroke-width="3" stroke-linecap="round"/>
+        <path d="M 235,382 L 262,374" stroke="#e8dcc4" stroke-width="3" stroke-linecap="round"/>
+      </svg>`,
+
+      // Layer 3: The Serene, Wide-Brimmed Enchantress Prying Open the Jaws
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 6)">
+          <!-- Flowing Crimson & Prussian Blue Robes -->
+          <path d="M 102,165 L 182,165 L 204,358 L 78,358 Z" fill="#9e3329" stroke="#14110e" stroke-width="3.2"/>
+          <path d="M 102,165 L 142,165 L 136,358 L 78,358 Z" fill="#2b4c63" stroke="#14110e" stroke-width="2.8"/>
+          <path d="M 102,165 L 142,165 L 136,358 L 78,358 Z" fill="url(#woodHatch)"/>
+
+          <!-- Pale Calm Head & Infinity-Brimmed Hat -->
+          <path d="M 122,124 C 122,106 160,106 160,126 C 160,148 151,162 141,162 C 131,162 122,148 122,124 Z"
+                fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <!-- Lemniscate / Infinity Hat -->
+          <path d="M 88,112 C 88,96 122,96 141,108 C 160,96 194,96 194,112 C 194,126 160,126 141,116 C 122,126 88,126 88,112 Z"
+                fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+          <path d="M 120,105 C 124,90 158,90 162,105 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.5"/>
+
+          <!-- Unsettlingly Calm Smile & Hollow Dark Eyes -->
+          <circle cx="133" cy="130" r="3.8" fill="#14110e"/><circle cx="133" cy="130" r="1.2" fill="#e8dcc4"/>
+          <circle cx="149" cy="130" r="3.8" fill="#14110e"/><circle cx="149" cy="130" r="1.2" fill="#e8dcc4"/>
+          <path d="M 133,146 Q 141,153 149,146" fill="none" stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
+
+          <!-- Arms Reaching Down to Pry the Beast's Snout -->
+          <path d="M 110,174 L 122,238 L 146,244" fill="none" stroke="#dfd2bc" stroke-width="10" stroke-linecap="round"/>
+          <path d="M 174,174 L 182,248 L 166,268" fill="none" stroke="#dfd2bc" stroke-width="10" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Snarling Gaunt Chimera-Lion Being Forced Open
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(8, 16)">
+          <!-- Lion Body & Ribbed Flank -->
+          <path d="M 64,338 C 72,292 114,284 148,292 L 154,344 L 134,376 L 118,376 L 126,342 L 94,342 L 84,376 L 68,376 Z"
+                fill="#d49b35" stroke="#14110e" stroke-width="3.2"/>
+          <path d="M 92,306 L 90,328 M 102,306 L 100,328 M 112,306 L 110,328" stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
+          <!-- Shaggy Crimson Mane -->
+          <path d="M 128,256 C 148,242 182,250 186,282 C 188,308 164,322 142,314 Z"
+                fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+          <!-- Lion Head with Jaws Pried Wide Open -->
+          <path d="M 146,258 L 188,248 L 176,268 L 148,272 Z" fill="#d49b35" stroke="#14110e" stroke-width="2.8"/>
+          <path d="M 148,284 L 186,296 L 174,278 L 148,278 Z" fill="#d49b35" stroke="#14110e" stroke-width="2.8"/>
+          <!-- Jagged Fangs & Blood-Red Maw -->
+          <polygon points="154,270 182,254 176,274 182,290 154,280" fill="#7c241c"/>
+          <polygon points="172,254 176,264 180,252" fill="#e8dcc4" stroke="#14110e" stroke-width="1.2"/>
+          <polygon points="172,292 176,282 180,294" fill="#e8dcc4" stroke="#14110e" stroke-width="1.2"/>
+          <circle cx="158" cy="258" r="3.2" fill="#14110e"/><circle cx="158" cy="258" r="1.1" fill="#e8dcc4"/>
+        </g>
+      </svg>`
+    ]
+  }
 
 ];
