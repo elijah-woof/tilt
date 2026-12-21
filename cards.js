@@ -1094,5 +1094,375 @@ window.TAROT_CARDS = [
       </svg>`
     ]
   }
+    ,
+  {
+    numeral: 'XII',
+    title: 'LE PENDU',
+    physics: [
+      { accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+      { accel:  0.35, drag: 0.88, boundX: 32, boundY: 35 },
+      { accel:  0.56, drag: 0.86, boundX: 46, boundY: 42 }
+    ],
+    layers: [
+      // Layer 1: Ashen Parchment Sky & Circling Crows
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#c7b086"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
+        <!-- Distant Barren Earth & Cracked Pit -->
+        <path d="M -60,348 Q 150,332 360,348 L 360,520 L -60,520 Z" fill="#677064" stroke="#14110e" stroke-width="3.2"/>
+        <path d="M -60,348 Q 150,332 360,348 L 360,520 L -60,520 Z" fill="url(#crossHatch)"/>
+        <!-- Woodcut Crows -->
+        <path d="M 38,95 Q 48,84 56,94 Q 64,84 74,95" fill="none" stroke="#14110e" stroke-width="2.5"/>
+        <path d="M 225,72 Q 235,62 243,71 Q 251,62 261,72" fill="none" stroke="#14110e" stroke-width="2.5"/>
+      </svg>`,
+
+      // Layer 2: Twin Lopped-Branch Gallows Trees
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <!-- Left Tree Trunk with Severed Stumps -->
+        <path d="M 46,356 L 54,48 L 74,48 L 80,356 Z" fill="#6b4c2a" stroke="#14110e" stroke-width="3.2"/>
+        <path d="M 52,135 L 30,118 L 36,110 L 53,122 M 76,185 L 98,168 L 93,160 L 75,172" fill="#6b4c2a" stroke="#14110e" stroke-width="2.5"/>
+        <!-- Right Tree Trunk with Severed Stumps -->
+        <path d="M 220,356 L 226,48 L 246,48 L 254,356 Z" fill="#5e3a1e" stroke="#14110e" stroke-width="3.2"/>
+        <path d="M 225,148 L 204,132 L 209,124 L 226,136 M 248,195 L 270,178 L 265,170 L 247,182" fill="#5e3a1e" stroke="#14110e" stroke-width="2.5"/>
+        <!-- Crossbeam -->
+        <rect x="40" y="54" width="220" height="16" fill="#8c734b" stroke="#14110e" stroke-width="3.2"/>
+      </svg>`,
+
+      // Layer 3: The Inverted Hanged Man with Bleeding Halo & Crossed Leg
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 6)">
+          <!-- Tightly Coiled Rope Binding Ankle to Crossbeam -->
+          <line x1="150" y1="62" x2="150" y2="112" stroke="#14110e" stroke-width="5"/>
+          <line x1="150" y1="62" x2="150" y2="112" stroke="#d49b35" stroke-width="2"/>
+
+          <!-- Suspended Straight Leg (Right) -->
+          <path d="M 142,108 L 158,108 L 162,198 L 140,198 Z" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+          <!-- Bent Leg Crossed Behind Knee (Classic Marseille Figure-4 Pose) -->
+          <path d="M 140,192 L 106,162 L 148,144 L 154,156 L 124,166 L 146,184 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
+
+          <!-- Inverted Tunic with Bound Arms Behind Back -->
+          <path d="M 122,194 L 178,194 L 168,284 L 132,284 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3.2"/>
+          <path d="M 150,194 L 178,194 L 168,284 L 150,284 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.8"/>
+          <rect x="126" y="218" width="48" height="10" fill="#d49b35" stroke="#14110e" stroke-width="2.2"/>
+
+          <!-- Glowing Crimson-Gold Halo Around Upside-Down Head -->
+          <circle cx="150" cy="306" r="28" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+          <circle cx="150" cy="306" r="21" fill="#9e3329" stroke="#14110e" stroke-width="1.8"/>
+
+          <!-- Upside-Down Pale Face & Hanging Hair -->
+          <path d="M 134,282 L 166,282 L 162,318 C 162,330 138,330 138,318 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <!-- Strands of Hair Hanging Downward -->
+          <path d="M 138,324 L 134,344 M 144,327 L 142,348 M 150,328 L 150,350 M 156,327 L 158,348 M 162,324 L 166,344"
+                stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
+
+          <!-- Wide-Open Unblinking Upside-Down Eyes -->
+          <circle cx="143" cy="304" r="3.8" fill="#14110e"/><circle cx="143" cy="304" r="1.2" fill="#e8dcc4"/>
+          <circle cx="157" cy="304" r="3.8" fill="#14110e"/><circle cx="157" cy="304" r="1.2" fill="#e8dcc4"/>
+          <path d="M 144,292 Q 150,287 156,292" fill="none" stroke="#14110e" stroke-width="2"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Coins & Severed Bones Spilling from Inverted Pockets
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 18)">
+          <!-- Falling Gold Coins -->
+          <circle cx="116" cy="316" r="6" fill="#d49b35" stroke="#14110e" stroke-width="2"/>
+          <circle cx="184" cy="328" r="6" fill="#d49b35" stroke="#14110e" stroke-width="2"/>
+          <circle cx="104" cy="364" r="7" fill="#d49b35" stroke="#14110e" stroke-width="2"/>
+          <circle cx="192" cy="372" r="7" fill="#d49b35" stroke="#14110e" stroke-width="2"/>
+          <!-- Scattered Femur & Skull at Base of Pit -->
+          <path d="M 118,388 L 178,396" stroke="#e8dcc4" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="118" cy="388" r="4.5" fill="#e8dcc4" stroke="#14110e" stroke-width="1.8"/>
+          <circle cx="178" cy="396" r="4.5" fill="#e8dcc4" stroke="#14110e" stroke-width="1.8"/>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'XIII',
+    title: "L'ARCANE SANS NOM",
+    physics: [
+      { accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+      { accel:  0.36, drag: 0.88, boundX: 34, boundY: 36 },
+      { accel:  0.58, drag: 0.86, boundX: 46, boundY: 42 }
+    ],
+    layers: [
+      // Layer 1: Pitch Void Sky & Blood-Red Eclipse Horizon
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#181411"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#crossHatch)"/>
+        <!-- Rising Blood Sun -->
+        <circle cx="235" cy="115" r="36" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+        <circle cx="235" cy="115" r="24" fill="#d49b35" opacity="0.55"/>
+        <!-- Tilled Black Soil -->
+        <rect x="-60" y="318" width="420" height="200" fill="#2e2720" stroke="#14110e" stroke-width="3.2"/>
+        <g stroke="#14110e" stroke-width="2">
+          <line x1="-60" y1="342" x2="360" y2="342"/>
+          <line x1="-60" y1="368" x2="360" y2="368"/>
+          <line x1="-60" y1="398" x2="360" y2="398"/>
+        </g>
+      </svg>`,
+
+      // Layer 2: Severed Hands, Feet & Grass Sprouting From the Furrows
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <!-- Severed Hand Reaching Out of Soil -->
+        <g transform="translate(52, 344)">
+          <rect x="0" y="8" width="14" height="16" fill="#dfd2bc" stroke="#14110e" stroke-width="2.2"/>
+          <path d="M 1,8 L -2,-6 M 5,8 L 4,-8 M 9,8 L 10,-8 M 13,8 L 16,-5" stroke="#dfd2bc" stroke-width="2.8" stroke-linecap="round"/>
+        </g>
+        <!-- Severed Foot on Right -->
+        <path d="M 224,368 L 248,368 L 254,358 L 234,354 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2.2"/>
+        <!-- Pale Bone-Grass Blades -->
+        <path d="M 118,342 L 112,320 M 122,342 L 126,318 M 184,368 L 180,346 M 188,368 L 195,348"
+              stroke="#cbb68e" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>`,
+
+      // Layer 3: The Pink-Fleshed & Bone-Stripped Reaper Swinging the Scythe
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 6)">
+          <!-- Skeletal Pelvis & Ribcage -->
+          <path d="M 126,154 L 174,154 L 168,218 L 132,218 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <g stroke="#14110e" stroke-width="2.8">
+            <line x1="130" y1="168" x2="170" y2="168"/>
+            <line x1="131" y1="180" x2="169" y2="180"/>
+            <line x1="132" y1="192" x2="168" y2="192"/>
+          </g>
+          <line x1="150" y1="145" x2="150" y2="236" stroke="#14110e" stroke-width="4.5"/>
+
+          <!-- Striding Skeletal Legs -->
+          <path d="M 134,226 L 112,292 L 102,356 L 116,356 L 126,294 L 146,232 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <path d="M 156,226 L 182,288 L 194,354 L 208,354 L 194,284 L 168,226 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+
+          <!-- Bony Arms Gripping Long Scythe Handle -->
+          <path d="M 128,158 L 96,196 L 122,226" fill="none" stroke="#dfd2bc" stroke-width="8" stroke-linecap="round"/>
+          <path d="M 172,158 L 192,196 L 166,222" fill="none" stroke="#dfd2bc" stroke-width="8" stroke-linecap="round"/>
+
+          <!-- Grinning Skull Head -->
+          <path d="M 132,114 C 132,94 168,94 168,114 C 168,132 160,148 150,148 C 140,148 132,132 132,114 Z"
+                fill="#e8dcc4" stroke="#14110e" stroke-width="3"/>
+          <circle cx="142" cy="116" r="5.5" fill="#14110e"/><circle cx="142" cy="116" r="1.5" fill="#9e3329"/>
+          <circle cx="158" cy="116" r="5.5" fill="#14110e"/><circle cx="158" cy="116" r="1.5" fill="#9e3329"/>
+          <polygon points="150,122 146,130 154,130" fill="#14110e"/>
+          <path d="M 138,136 L 162,136 M 142,133 L 142,141 M 147,133 L 147,141 M 153,133 L 153,141 M 158,133 L 158,141"
+                stroke="#14110e" stroke-width="2"/>
+
+          <!-- Massive Crimson & Steel Reaper Scythe -->
+          <line x1="88" y1="242" x2="226" y2="176" stroke="#14110e" stroke-width="6" stroke-linecap="round"/>
+          <line x1="88" y1="242" x2="226" y2="176" stroke="#8c734b" stroke-width="2.5"/>
+          <path d="M 88,242 C 58,285 96,336 168,324 C 118,318 92,282 104,244 Z"
+                fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Crowned King's Head & Mitred Bishop's Head in the Dirt
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 18)">
+          <!-- Severed Crowned Head (Left) -->
+          <g transform="translate(74, 384)">
+            <circle cx="0" cy="0" r="16" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+            <polygon points="-14,-12 -10,-26 -2,-16 4,-26 12,-16 16,-24 14,-10" fill="#d49b35" stroke="#14110e" stroke-width="2"/>
+            <path d="M -8,-2 L -2,2 M 2,2 L 8,-2" stroke="#14110e" stroke-width="2"/>
+            <path d="M -6,8 Q 0,4 6,8" fill="none" stroke="#14110e" stroke-width="2"/>
+          </g>
+          <!-- Severed Mitred Head (Right) -->
+          <g transform="translate(216, 392)">
+            <circle cx="0" cy="0" r="15" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+            <polygon points="-12,-10 0,-30 12,-10" fill="#2b4c63" stroke="#14110e" stroke-width="2"/>
+            <line x1="0" y1="-24" x2="0" y2="-14" stroke="#d49b35" stroke-width="2"/>
+            <line x1="-4" y1="-19" x2="4" y2="-19" stroke="#d49b35" stroke-width="2"/>
+            <circle cx="-5" cy="-1" r="2.2" fill="#14110e"/>
+            <circle cx="5" cy="-1" r="2.2" fill="#14110e"/>
+          </g>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'XIV',
+    title: 'TEMPÉRANCE',
+    physics: [
+      { accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+      { accel:  0.33, drag: 0.88, boundX: 30, boundY: 34 },
+      { accel:  0.55, drag: 0.86, boundX: 44, boundY: 40 }
+    ],
+    layers: [
+      // Layer 1: Aged Parchment Sky & Alchemical Solar Halo
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#cbb68e"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
+        <!-- Solar Crown Disc Behind Angel -->
+        <circle cx="150" cy="108" r="52" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+        <circle cx="150" cy="108" r="38" fill="#cbb68e" stroke="#14110e" stroke-width="2"/>
+        <!-- Stagnant Marsh Bank -->
+        <path d="M -60,335 Q 150,318 360,335 L 360,520 L -60,520 Z" fill="#677064" stroke="#14110e" stroke-width="3.2"/>
+      </svg>`,
+
+      // Layer 2: Large Feathered Ashen Angel Wings & Dead Reeds
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <!-- Left Wing -->
+        <path d="M 122,162 C 64,118 32,148 44,212 C 56,262 94,274 122,246 Z"
+              fill="#dfd2bc" stroke="#14110e" stroke-width="3.2"/>
+        <path d="M 122,162 C 64,118 32,148 44,212 C 56,262 94,274 122,246 Z"
+              fill="url(#woodHatch)"/>
+        <!-- Right Wing -->
+        <path d="M 178,162 C 236,118 268,148 256,212 C 244,262 206,274 178,246 Z"
+              fill="#dfd2bc" stroke="#14110e" stroke-width="3.2"/>
+        <path d="M 178,162 C 236,118 268,148 256,212 C 244,262 206,274 178,246 Z"
+              fill="url(#woodHatch)"/>
+        <!-- Dried Cattails -->
+        <path d="M 42,350 L 38,295 M 48,350 L 54,302" stroke="#14110e" stroke-width="2.5"/>
+      </svg>`,
+
+      // Layer 3: The Two-Faced Split-Robed Angel of Alchemy
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 6)">
+          <!-- Split Crimson & Prussian Blue Robe -->
+          <path d="M 114,158 L 186,158 L 204,364 L 96,364 Z" fill="#9e3329" stroke="#14110e" stroke-width="3.2"/>
+          <path d="M 114,158 L 150,158 L 150,364 L 96,364 Z" fill="#2b4c63" stroke="#14110e" stroke-width="2.8"/>
+          <rect x="114" y="218" width="72" height="10" fill="#d49b35" stroke="#14110e" stroke-width="2.2"/>
+
+          <!-- Pale Unblinking Face with Forehead Solar Disc -->
+          <path d="M 131,116 C 131,98 169,98 169,116 C 169,138 160,152 150,152 C 140,152 131,138 131,116 Z"
+                fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <!-- Curling Woodcut Hair -->
+          <path d="M 130,112 C 116,118 114,142 126,148 M 170,112 C 184,118 186,142 174,148"
+                fill="none" stroke="#d49b35" stroke-width="6" stroke-linecap="round"/>
+          <!-- Forehead Third-Eye Sun -->
+          <circle cx="150" cy="107" r="4.5" fill="#d49b35" stroke="#14110e" stroke-width="1.5"/>
+          <circle cx="142" cy="120" r="3.8" fill="#14110e"/><circle cx="142" cy="120" r="1.2" fill="#e8dcc4"/>
+          <circle cx="158" cy="120" r="3.8" fill="#14110e"/><circle cx="158" cy="120" r="1.2" fill="#e8dcc4"/>
+          <line x1="144" y1="136" x2="156" y2="136" stroke="#14110e" stroke-width="2"/>
+
+          <!-- Arms Holding Upper & Lower Urns -->
+          <path d="M 114,168 L 88,208 L 106,214" fill="none" stroke="#dfd2bc" stroke-width="9" stroke-linecap="round"/>
+          <path d="M 186,168 L 212,248 L 194,254" fill="none" stroke="#dfd2bc" stroke-width="9" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Two Urns Pouring a Crimson Blood-Stream Defying Gravity
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 14)">
+          <!-- Upper Blue Amphora (Left) -->
+          <path d="M 94,196 L 114,196 L 122,226 L 88,226 Z" fill="#2b4c63" stroke="#14110e" stroke-width="2.8"/>
+          <!-- Lower Crimson Amphora (Right) -->
+          <path d="M 182,254 L 204,254 L 212,286 L 176,286 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.8"/>
+          <!-- Undulating Stream of Blood/Elixir Flowing Between Urns -->
+          <path d="M 116,204 C 148,198 158,256 188,256" fill="none" stroke="#14110e" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 116,204 C 148,198 158,256 188,256" fill="none" stroke="#9e3329" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Crimson Droplets -->
+          <circle cx="148" cy="236" r="2.8" fill="#9e3329"/>
+          <circle cx="158" cy="248" r="2.4" fill="#9e3329"/>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'XV',
+    title: 'LE DIABLE',
+    physics: [
+      { accel: -0.15, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.17, drag: 0.89, boundX: 21, boundY: 25 },
+      { accel:  0.36, drag: 0.88, boundX: 34, boundY: 36 },
+      { accel:  0.60, drag: 0.86, boundX: 48, boundY: 44 }
+    ],
+    layers: [
+      // Layer 1: Pitch Hell-Pit Void & Brimstone Rays
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#181310"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#crossHatch)"/>
+        <!-- Smoldering Crimson Aura -->
+        <circle cx="150" cy="165" r="110" fill="#7c241c" opacity="0.32"/>
+        <g stroke="#9e3329" stroke-width="1.6" opacity="0.45">
+          <line x1="150" y1="150" x2="10" y2="20"/>
+          <line x1="150" y1="150" x2="290" y2="20"/>
+          <line x1="150" y1="150" x2="10" y2="280"/>
+          <line x1="150" y1="150" x2="290" y2="280"/>
+        </g>
+      </svg>`,
+
+      // Layer 2: Leathery Bat Wings & Cracked Iron Pedestal
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <!-- Jagged Bat Wings -->
+        <path d="M 118,148 L 32,96 L 46,158 L 28,188 L 68,196 L 84,226 L 118,204 Z"
+              fill="#2b4c63" stroke="#14110e" stroke-width="3.2"/>
+        <path d="M 182,148 L 268,96 L 254,158 L 272,188 L 232,196 L 216,226 L 182,204 Z"
+              fill="#2b4c63" stroke="#14110e" stroke-width="3.2"/>
+        <!-- Stone & Iron Altar Pedestal -->
+        <rect x="86" y="286" width="128" height="78" fill="#5e5749" stroke="#14110e" stroke-width="3.5"/>
+        <rect x="86" y="286" width="128" height="78" fill="url(#crossHatch)"/>
+        <!-- Heavy Iron Ring Anchoring Chains -->
+        <circle cx="150" cy="316" r="12" fill="none" stroke="#d49b35" stroke-width="4.5"/>
+      </svg>`,
+
+      // Layer 3: The Cross-Eyed Stag-Horned Baphomet-Devil on the Pedestal
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 6)">
+          <!-- Hairy Goat Legs & Cloven Hooves Standing on Pedestal -->
+          <path d="M 122,226 L 112,282 L 128,282 L 138,226 Z" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+          <path d="M 162,226 L 172,282 L 188,282 L 178,226 Z" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+
+          <!-- Scaled & Ribbed Torso with Abdominal Face (Classic Marseille Detail) -->
+          <path d="M 116,144 L 184,144 L 178,232 L 122,232 Z" fill="#d49b35" stroke="#14110e" stroke-width="3.2"/>
+          <path d="M 116,144 L 184,144 L 178,232 L 122,232 Z" fill="url(#woodHatch)"/>
+          <!-- Creepy Grimacing Face on Belly -->
+          <circle cx="140" cy="188" r="3.5" fill="#14110e"/>
+          <circle cx="160" cy="188" r="3.5" fill="#14110e"/>
+          <path d="M 136,204 Q 150,214 164,204" fill="none" stroke="#9e3329" stroke-width="3"/>
+
+          <!-- Left Hand Holding Smoking Hellfire Torch -->
+          <path d="M 184,152 L 214,192 L 204,218" fill="none" stroke="#9e3329" stroke-width="9" stroke-linecap="round"/>
+          <line x1="208" y1="168" x2="196" y2="246" stroke="#14110e" stroke-width="5"/>
+          <path d="M 208,168 Q 198,142 212,126 Q 224,144 212,168 Z" fill="#9e3329" stroke="#14110e" stroke-width="2"/>
+
+          <!-- Right Hand Raised in Inverted Horned Sign -->
+          <path d="M 116,152 L 86,184 L 92,148" fill="none" stroke="#9e3329" stroke-width="9" stroke-linecap="round"/>
+
+          <!-- Beast Head, Stag Antlers & Lolling Tongue -->
+          <path d="M 130,108 C 130,90 170,90 170,108 C 170,130 160,144 150,144 C 140,144 130,130 130,108 Z"
+                fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
+          <!-- Branching Stag Antlers -->
+          <path d="M 136,94 L 122,58 M 128,76 L 114,72 M 164,94 L 178,58 M 172,76 L 186,72"
+                stroke="#d49b35" stroke-width="4" stroke-linecap="round"/>
+          <!-- Cross-Eyed Red Gaze & Lolling Crimson Tongue -->
+          <circle cx="142" cy="112" r="4.5" fill="#e8dcc4"/><circle cx="144" cy="112" r="2.2" fill="#9e3329"/>
+          <circle cx="158" cy="112" r="4.5" fill="#e8dcc4"/><circle cx="156" cy="112" r="2.2" fill="#9e3329"/>
+          <path d="M 140,128 L 160,128" stroke="#14110e" stroke-width="2.5"/>
+          <path d="M 146,128 L 146,144 Q 150,149 154,144 L 154,128 Z" fill="#9e3329" stroke="#14110e" stroke-width="1.8"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Two Chained, Horned Imps Bound to the Pedestal
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 18)">
+          <!-- Iron Chains Linking Imps to Pedestal Ring -->
+          <path d="M 150,298 Q 112,324 88,336 M 150,298 Q 188,324 212,336"
+                fill="none" stroke="#14110e" stroke-width="4.5" stroke-dasharray="7 3"/>
+
+          <!-- Left Chained Imp -->
+          <g transform="translate(76, 354)">
+            <path d="M -16,58 L -12,12 L 12,12 L 16,58 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.8"/>
+            <circle cx="0" cy="-2" r="13" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+            <path d="M -8,-12 L -14,-24 L -3,-14 M 8,-12 L 14,-24 L 3,-14" fill="#14110e"/>
+            <circle cx="-4" cy="-3" r="2.2" fill="#9e3329"/><circle cx="4" cy="-3" r="2.2" fill="#9e3329"/>
+          </g>
+
+          <!-- Right Chained Imp -->
+          <g transform="translate(224, 354)">
+            <path d="M -16,58 L -12,12 L 12,12 L 16,58 Z" fill="#2b4c63" stroke="#14110e" stroke-width="2.8"/>
+            <circle cx="0" cy="-2" r="13" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+            <path d="M -8,-12 L -14,-24 L -3,-14 M 8,-12 L 14,-24 L 3,-14" fill="#14110e"/>
+            <circle cx="-4" cy="-3" r="2.2" fill="#9e3329"/><circle cx="4" cy="-3" r="2.2" fill="#9e3329"/>
+          </g>
+        </g>
+      </svg>`
+    ]
+  }
+
 
 ];
