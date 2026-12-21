@@ -402,4 +402,363 @@ window.TAROT_CARDS = [
       </svg>`
     ]
   }
+    ,
+  {
+    numeral: 'IV',
+    title: "L'EMPEREUR",
+    physics: [
+      { accel: -0.13, drag: 0.90, boundX: 15, boundY: 18 },
+      { accel:  0.15, drag: 0.89, boundX: 19, boundY: 22 },
+      { accel:  0.32, drag: 0.88, boundX: 28, boundY: 32 },
+      { accel:  0.54, drag: 0.86, boundX: 44, boundY: 40 }
+    ],
+    layers: [
+      // Layer 1: Smoldering Ochre Sky & Iron Siege Ramparts
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#c7b086"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
+        <!-- Red Smoke Plumes -->
+        <g stroke="#14110e" stroke-width="1.4" opacity="0.35">
+          <path d="M 15,75 Q 65,45 110,78 T 195,62" fill="none"/>
+          <path d="M 145,112 Q 205,82 255,115 T 315,98" fill="none"/>
+        </g>
+        <!-- Fortress Battlements -->
+        <path d="M -60,265 L 25,265 L 25,245 L 55,245 L 55,265 L 85,265 L 85,245 L 115,245 L 115,265 L 185,265 L 185,245 L 215,245 L 215,265 L 245,265 L 245,245 L 275,245 L 275,265 L 360,265 L 360,500 L -60,500 Z"
+              fill="#5e5749" stroke="#14110e" stroke-width="3"/>
+        <rect x="-60" y="265" width="420" height="235" fill="url(#crossHatch)"/>
+      </svg>`,
+
+      // Layer 2: Heavy Stone Throne & Scorched Floor
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="340" width="420" height="180" fill="#7c6848" stroke="#14110e" stroke-width="3.2"/>
+        <!-- Blocky Cube Throne in Profile -->
+        <polygon points="62,210 155,210 155,355 62,355" fill="#8c734b" stroke="#14110e" stroke-width="3.5"/>
+        <polygon points="62,210 155,210 155,355 62,355" fill="url(#woodHatch)"/>
+        <!-- Carved Alchemical Sulphur & Ram Sigils on Throne -->
+        <g stroke="#14110e" stroke-width="2.2" fill="none">
+          <polygon points="108,242 124,268 92,268"/>
+          <line x1="108" y1="268" x2="108" y2="294"/>
+          <line x1="96" y1="282" x2="120" y2="282"/>
+        </g>
+      </svg>`,
+
+      // Layer 3: The Iron-Masked Emperor in Profile (Crossed Legs)
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(8, 8)">
+          <!-- Crossed Armored Legs (Classic Marseille IV Pose) -->
+          <path d="M 134,268 L 198,274 L 188,365 L 168,365 L 176,292 L 130,288 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
+          <path d="M 142,272 L 184,312 L 146,356 L 132,344 L 160,312 L 134,288 Z" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+
+          <!-- Crimson & Prussian Blue Imperial Tunic -->
+          <path d="M 112,166 L 166,166 L 176,276 L 106,276 Z" fill="#9e3329" stroke="#14110e" stroke-width="3.2"/>
+          <path d="M 112,166 L 138,166 L 138,276 L 106,276 Z" fill="#2b4c63" stroke="#14110e" stroke-width="2.8"/>
+          <rect x="108" y="232" width="66" height="12" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+
+          <!-- Gauntlet Holding Cruel Bone-Orb Scepter -->
+          <path d="M 142,178 L 184,212 L 164,232 L 136,204" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+          <line x1="184" y1="126" x2="174" y2="338" stroke="#14110e" stroke-width="5.5"/>
+          <line x1="184" y1="126" x2="174" y2="338" stroke="#d49b35" stroke-width="2.5"/>
+          <circle cx="185" cy="118" r="10" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+          <circle cx="188" cy="116" r="2" fill="#9e3329"/>
+
+          <!-- Stern Profile Head, Hooked Nose & Forked Beard -->
+          <path d="M 122,118 C 124,102 158,102 162,120 L 168,134 L 160,138 L 162,152 L 148,176 L 132,162 L 122,144 Z"
+                fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <!-- Forked Iron-Grey Beard -->
+          <path d="M 142,146 L 162,146 L 166,178 L 154,166 L 144,180 Z" fill="#5e5749" stroke="#14110e" stroke-width="2.5"/>
+          <!-- Heavy Stepped Crown & Helmet -->
+          <path d="M 116,116 L 120,82 L 134,96 L 146,76 L 158,96 L 166,84 L 164,116 Z"
+                fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+          <!-- Single Piercing Side-Eye -->
+          <circle cx="152" cy="124" r="4.2" fill="#14110e"/><circle cx="153" cy="124" r="1.4" fill="#9e3329"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Chained Black Eagle & Iron Chains
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(-12, 16)">
+          <!-- Heavy Iron Chain Links -->
+          <path d="M 38,318 Q 78,348 112,324" fill="none" stroke="#14110e" stroke-width="5" stroke-dasharray="10 4"/>
+          <!-- Crouching Black Eagle at Throne Base -->
+          <path d="M 64,344 L 84,302 L 106,314 L 126,294 L 132,332 L 114,352 L 88,358 Z"
+                fill="#181410" stroke="#14110e" stroke-width="3"/>
+          <path d="M 122,298 L 138,292 L 128,308 Z" fill="#d49b35" stroke="#14110e" stroke-width="2"/>
+          <circle cx="122" cy="300" r="2.2" fill="#9e3329"/>
+          <!-- Talons -->
+          <path d="M 88,356 L 82,368 M 94,356 L 92,368 M 112,352 L 110,366" stroke="#dfd2bc" stroke-width="2.5" stroke-linecap="round"/>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'V',
+    title: 'LE PAPE',
+    physics: [
+      { accel: -0.12, drag: 0.90, boundX: 15, boundY: 18 },
+      { accel:  0.15, drag: 0.89, boundX: 19, boundY: 22 },
+      { accel:  0.32, drag: 0.88, boundX: 29, boundY: 32 },
+      { accel:  0.55, drag: 0.86, boundX: 44, boundY: 40 }
+    ],
+    layers: [
+      // Layer 1: Dark Cathedral Vault & Twin Pillars
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#231e19"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#crossHatch)"/>
+        <!-- Gothic Archway Glow -->
+        <path d="M 55,360 L 55,140 Q 150,25 245,140 L 245,360 Z" fill="#8c734b" stroke="#14110e" stroke-width="3.5"/>
+        <path d="M 55,360 L 55,140 Q 150,25 245,140 L 245,360 Z" fill="url(#woodHatch)"/>
+        <!-- Twin Carved Pillars -->
+        <rect x="28" y="-20" width="34" height="480" fill="#cbb68e" stroke="#14110e" stroke-width="3"/>
+        <rect x="238" y="-20" width="34" height="480" fill="#cbb68e" stroke="#14110e" stroke-width="3"/>
+      </svg>`,
+
+      // Layer 2: Stepped Altar Dais & Crossed Keys Sigil
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="330" width="420" height="40" fill="#677064" stroke="#14110e" stroke-width="3"/>
+        <rect x="-60" y="365" width="420" height="150" fill="#474137" stroke="#14110e" stroke-width="3"/>
+        <!-- Crossed Keys of Heaven & Hell -->
+        <g transform="translate(150, 128)" stroke="#14110e" stroke-width="2.5">
+          <line x1="-38" y1="-28" x2="38" y2="28" stroke="#d49b35" stroke-width="6"/>
+          <line x1="38" y1="-28" x2="-38" y2="28" stroke="#dfd2bc" stroke-width="6"/>
+          <circle cx="-38" cy="-28" r="9" fill="none" stroke="#d49b35" stroke-width="4"/>
+          <circle cx="38" cy="-28" r="9" fill="none" stroke="#dfd2bc" stroke-width="4"/>
+        </g>
+      </svg>`,
+
+      // Layer 3: The Hollow-Eyed Hierophant & Triple Cross Staff
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 6)">
+          <!-- Heavy Crimson & Gold Papal Cope -->
+          <path d="M 96,162 L 204,162 L 228,342 L 72,342 Z" fill="#9e3329" stroke="#14110e" stroke-width="3.2"/>
+          <path d="M 124,162 L 176,162 L 188,342 L 112,342 Z" fill="#2b4c63" stroke="#14110e" stroke-width="2.8"/>
+          <rect x="142" y="162" width="16" height="180" fill="#d49b35" stroke="#14110e" stroke-width="2.2"/>
+
+          <!-- Left Hand Holding Triple Papal Cross -->
+          <line x1="88" y1="68" x2="88" y2="338" stroke="#14110e" stroke-width="5.5"/>
+          <line x1="88" y1="68" x2="88" y2="338" stroke="#d49b35" stroke-width="2.5"/>
+          <line x1="74" y1="86" x2="102" y2="86" stroke="#d49b35" stroke-width="4"/>
+          <line x1="70" y1="104" x2="106" y2="104" stroke="#d49b35" stroke-width="4"/>
+          <line x1="74" y1="122" x2="102" y2="122" stroke="#d49b35" stroke-width="4"/>
+
+          <!-- Right Hand Raised in Twisted Two-Finger Blessing -->
+          <path d="M 184,185 L 214,205 L 206,168" fill="none" stroke="#dfd2bc" stroke-width="9" stroke-linecap="round"/>
+          <path d="M 203,168 L 201,148 M 209,168 L 211,148" stroke="#dfd2bc" stroke-width="3.2" stroke-linecap="round"/>
+
+          <!-- Gaunt Skull-Like Face & White Beard -->
+          <path d="M 130,118 C 130,100 170,100 170,118 C 170,144 162,162 150,162 C 138,162 130,144 130,118 Z"
+                fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <path d="M 132,140 L 150,174 L 168,140 L 150,148 Z" fill="#e8dcc4" stroke="#14110e" stroke-width="2.2"/>
+
+          <!-- Tall Triple Tiara -->
+          <path d="M 126,104 L 135,44 L 165,44 L 174,104 Z" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+          <line x1="128" y1="84" x2="172" y2="84" stroke="#14110e" stroke-width="3"/>
+          <line x1="131" y1="64" x2="169" y2="64" stroke="#14110e" stroke-width="3"/>
+
+          <!-- Pitch-Black Hollow Eye Sockets -->
+          <circle cx="141" cy="122" r="5" fill="#14110e"/><circle cx="141" cy="122" r="1.4" fill="#9e3329"/>
+          <circle cx="159" cy="122" r="5" fill="#14110e"/><circle cx="159" cy="122" r="1.4" fill="#9e3329"/>
+          <line x1="143" y1="142" x2="157" y2="142" stroke="#14110e" stroke-width="2.4"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Two Kneeling Tonsured Acolytes (Seen From Behind)
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 18)">
+          <!-- Left Acolyte -->
+          <path d="M 48,430 L 62,332 L 114,332 L 126,430 Z" fill="#9e3329" stroke="#14110e" stroke-width="3.2"/>
+          <circle cx="88" cy="312" r="18" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <!-- Tonsure Bald Spot with Stitched Ring -->
+          <circle cx="88" cy="308" r="10" fill="#cbb898" stroke="#14110e" stroke-width="1.6" stroke-dasharray="3 2"/>
+
+          <!-- Right Acolyte -->
+          <path d="M 174,430 L 186,332 L 238,332 L 252,430 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3.2"/>
+          <circle cx="212" cy="312" r="18" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <circle cx="212" cy="308" r="10" fill="#cbb898" stroke="#14110e" stroke-width="1.6" stroke-dasharray="3 2"/>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'VI',
+    title: "L'AMOUREUX",
+    physics: [
+      { accel: -0.15, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+      { accel:  0.34, drag: 0.88, boundX: 31, boundY: 34 },
+      { accel:  0.56, drag: 0.86, boundX: 46, boundY: 42 }
+    ],
+    layers: [
+      // Layer 1: Radiant Crimson Sun & Blindfolded Cupid Aiming Down
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#cbb68e"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
+        <!-- Sunburst Rays -->
+        <g transform="translate(150, 82)">
+          <circle cx="0" cy="0" r="64" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+          <g stroke="#9e3329" stroke-width="3">
+            <line x1="0" y1="-82" x2="0" y2="82"/>
+            <line x1="-82" y1="0" x2="82" y2="0"/>
+            <line x1="-58" y1="-58" x2="58" y2="58"/>
+            <line x1="58" y1="-58" x2="-58" y2="58"/>
+          </g>
+          <!-- Winged Skeletal Cupid -->
+          <path d="M -48,-10 Q -20,-35 0,-8 Q 20,-35 48,-10 Q 25,10 0,2 Q -25,10 -48,-10 Z"
+                fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+          <circle cx="0" cy="-14" r="11" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+          <!-- Crimson Blindfold -->
+          <rect x="-11" y="-17" width="22" height="6" fill="#9e3329" stroke="#14110e" stroke-width="1.5"/>
+          <!-- Drawn Bow & Aimed Arrow -->
+          <path d="M -28,16 Q 0,36 28,16" fill="none" stroke="#14110e" stroke-width="3"/>
+          <line x1="0" y1="-2" x2="0" y2="48" stroke="#14110e" stroke-width="3"/>
+          <polygon points="0,54 -5,44 5,44" fill="#9e3329" stroke="#14110e" stroke-width="1.5"/>
+        </g>
+      </svg>`,
+
+      // Layer 2: Forked Crossroads & Withered Trees
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <path d="M -60,320 L 360,320 L 360,520 L -60,520 Z" fill="#677064" stroke="#14110e" stroke-width="3.2"/>
+        <!-- Forking Dirt Path -->
+        <path d="M 120,520 L 142,355 L 70,320 L 110,320 L 150,342 L 190,320 L 230,320 L 158,355 L 180,520 Z"
+              fill="#a88f64" stroke="#14110e" stroke-width="2.5"/>
+      </svg>`,
+
+      // Layer 3: The Torn Youth Between Virtue & Vice
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 12)">
+          <!-- Left Woman (Virtue - Crowned & Severe) -->
+          <path d="M 46,188 L 96,188 L 106,356 L 38,356 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
+          <circle cx="72" cy="162" r="16" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+          <polygon points="58,148 72,134 86,148" fill="#d49b35" stroke="#14110e" stroke-width="2"/>
+          <!-- Clawed Hand Gripping Youth's Shoulder -->
+          <path d="M 94,196 L 128,198" stroke="#dfd2bc" stroke-width="7" stroke-linecap="round"/>
+
+          <!-- Right Woman (Vice - Horned Headdress & Crimson Gown) -->
+          <path d="M 204,188 L 254,188 L 262,356 L 194,356 Z" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+          <circle cx="228" cy="162" r="16" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+          <path d="M 212,152 Q 204,132 220,144 M 244,152 Q 252,132 236,144" fill="none" stroke="#14110e" stroke-width="3.5"/>
+          <!-- Hand Pulling Youth's Arm -->
+          <path d="M 206,204 L 172,216" stroke="#dfd2bc" stroke-width="7" stroke-linecap="round"/>
+
+          <!-- Central Youth (Split Tunic, Torn Between Both) -->
+          <path d="M 126,186 L 174,186 L 180,285 L 120,285 Z" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+          <path d="M 150,186 L 174,186 L 180,285 L 150,285 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.5"/>
+          <!-- Legs -->
+          <path d="M 128,285 L 122,362 L 138,362 L 144,285 Z" fill="#2b4c63" stroke="#14110e" stroke-width="2.8"/>
+          <path d="M 156,285 L 162,362 L 178,362 L 172,285 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+          <!-- Pale Staring Head -->
+          <circle cx="150" cy="160" r="17" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <circle cx="144" cy="158" r="3.2" fill="#14110e"/><circle cx="156" cy="158" r="3.2" fill="#14110e"/>
+          <ellipse cx="150" cy="168" rx="4" ry="5" fill="#14110e"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Thorny Briar & Pierced Bleeding Heart
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 18)">
+          <path d="M -20,395 Q 150,355 320,395" fill="none" stroke="#14110e" stroke-width="4.5"/>
+          <!-- Anatomic Woodcut Heart Pierced by Arrow -->
+          <path d="M 150,392 C 122,368 124,344 150,358 C 176,344 178,368 150,392 Z"
+                fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+          <line x1="118" y1="342" x2="182" y2="394" stroke="#14110e" stroke-width="3.5"/>
+          <polygon points="186,397 174,394 180,386" fill="#dfd2bc" stroke="#14110e" stroke-width="1.5"/>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'VII',
+    title: 'LE CHARIOT',
+    physics: [
+      { accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.17, drag: 0.89, boundX: 21, boundY: 25 },
+      { accel:  0.35, drag: 0.88, boundX: 32, boundY: 35 },
+      { accel:  0.58, drag: 0.86, boundX: 46, boundY: 42 }
+    ],
+    layers: [
+      // Layer 1: Star-Spangled Crimson Canopy & Walled City Behind
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#c7b086"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
+        <!-- Distant Spired Citadel -->
+        <path d="M -40,260 L 20,260 L 35,195 L 50,260 L 245,260 L 260,185 L 275,260 L 340,260 L 340,360 L -40,360 Z"
+              fill="#677064" stroke="#14110e" stroke-width="2.8"/>
+        <!-- Starry Canopy Roof -->
+        <path d="M 56,58 L 244,58 L 258,92 L 42,92 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3.2"/>
+        <g fill="#d49b35">
+          <circle cx="95" cy="75" r="3"/><circle cx="132" cy="75" r="3"/>
+          <circle cx="168" cy="75" r="3"/><circle cx="205" cy="75" r="3"/>
+        </g>
+        <!-- Four Canopy Pillars -->
+        <rect x="64" y="92" width="10" height="175" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+        <rect x="226" y="92" width="10" height="175" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+      </svg>`,
+
+      // Layer 2: Chariot Box, Spoked Wheels & Winged Sun Emblem
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <!-- Trampled Earth -->
+        <rect x="-60" y="335" width="420" height="180" fill="#7c6848" stroke="#14110e" stroke-width="3"/>
+        <!-- Wooden & Gold Chariot Front -->
+        <rect x="74" y="218" width="152" height="118" fill="#d49b35" stroke="#14110e" stroke-width="3.5"/>
+        <rect x="74" y="218" width="152" height="118" fill="url(#woodHatch)"/>
+        <!-- Alchemical Shield on Chariot Front -->
+        <path d="M 122,238 L 178,238 L 172,292 L 150,312 L 128,292 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.8"/>
+        <circle cx="150" cy="268" r="14" fill="none" stroke="#d49b35" stroke-width="2.5"/>
+        <!-- Side Spoked Wheels -->
+        <circle cx="64" cy="312" r="34" fill="#5e3a1e" stroke="#14110e" stroke-width="3.5"/>
+        <circle cx="64" cy="312" r="10" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+        <circle cx="236" cy="312" r="34" fill="#5e3a1e" stroke="#14110e" stroke-width="3.5"/>
+        <circle cx="236" cy="312" r="10" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+      </svg>`,
+
+      // Layer 3: The Skull-Armored Conqueror with Lunar Pauldrons
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 6)">
+          <!-- Breastplate -->
+          <path d="M 110,148 L 190,148 L 198,222 L 102,222 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3.2"/>
+          <path d="M 126,148 L 150,192 L 174,148" fill="none" stroke="#d49b35" stroke-width="6"/>
+          <!-- Creepy Grimacing Moon Faces on Shoulders (Classic Marseille Detail) -->
+          <circle cx="104" cy="154" r="16" fill="#d49b35" stroke="#14110e" stroke-width="2.8"/>
+          <circle cx="100" cy="151" r="2.2" fill="#14110e"/><circle cx="108" cy="151" r="2.2" fill="#14110e"/>
+          <path d="M 98,159 Q 104,164 110,159" fill="none" stroke="#14110e" stroke-width="2"/>
+
+          <circle cx="196" cy="154" r="16" fill="#d49b35" stroke="#14110e" stroke-width="2.8"/>
+          <circle cx="192" cy="151" r="2.2" fill="#14110e"/><circle cx="200" cy="151" r="2.2" fill="#14110e"/>
+          <path d="M 190,159 Q 196,164 202,159" fill="none" stroke="#14110e" stroke-width="2"/>
+
+          <!-- Right Hand Holding Sword/Scepter -->
+          <line x1="208" y1="114" x2="196" y2="218" stroke="#14110e" stroke-width="5"/>
+          <line x1="208" y1="114" x2="196" y2="218" stroke="#e8dcc4" stroke-width="2.2"/>
+
+          <!-- Crowned Conqueror Head -->
+          <path d="M 131,116 C 131,98 169,98 169,116 C 169,138 160,150 150,150 C 140,150 131,138 131,116 Z"
+                fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <polygon points="126,104 134,82 150,94 166,82 174,104" fill="#d49b35" stroke="#14110e" stroke-width="2.6"/>
+          <circle cx="142" cy="120" r="4" fill="#14110e"/><circle cx="142" cy="120" r="1.2" fill="#9e3329"/>
+          <circle cx="158" cy="120" r="4" fill="#14110e"/><circle cx="158" cy="120" r="1.2" fill="#9e3329"/>
+          <line x1="142" y1="136" x2="158" y2="136" stroke="#14110e" stroke-width="2.5"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Two Opposing War-Steeds (Blue & Crimson) Pulling Opposite Ways
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 16)">
+          <!-- Left Steed (Prussian Blue, Facing Left) -->
+          <path d="M 48,342 L 64,296 L 92,282 L 128,312 L 136,385 L 116,385 L 112,344 L 82,344 L 74,388 L 56,388 L 66,344 Z"
+                fill="#2b4c63" stroke="#14110e" stroke-width="3.2"/>
+          <circle cx="66" cy="296" r="3" fill="#9e3329"/>
+          <path d="M 52,306 L 64,310" stroke="#dfd2bc" stroke-width="2"/>
+
+          <!-- Right Steed (Crimson, Facing Right) -->
+          <path d="M 252,342 L 236,296 L 208,282 L 172,312 L 164,385 L 184,385 L 188,344 L 218,344 L 226,388 L 244,388 L 234,344 Z"
+                fill="#9e3329" stroke="#14110e" stroke-width="3.2"/>
+          <circle cx="234" cy="296" r="3" fill="#e8dcc4"/>
+          <path d="M 248,306 L 236,310" stroke="#dfd2bc" stroke-width="2"/>
+        </g>
+      </svg>`
+    ]
+  }
+
 ];
