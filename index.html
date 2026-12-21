@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Le Mat — Aged Woodblock Tarot de Marseille</title>
+  <title>Creepy Tarot de Marseille — Interactive Vertical Deck</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -38,25 +38,28 @@
       z-index: 0;
     }
 
+    /* Vertical Swipe Deck Container */
     .deck-slot {
       position: relative;
       z-index: 2;
       filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.95));
+      cursor: grab;
+      will-change: transform, opacity;
     }
+
+    .deck-slot:active { cursor: grabbing; }
 
     /* Aged, Hand-Cut Parchment Card Stock */
     .tarot-card {
       position: relative;
       width: min(326px, 84vw);
-      height: min(548px, 73dvh);
+      height: min(544px, 71dvh);
       padding: 15px 16px 14px;
-      /* Stained, foxed antique rag paper */
       background:
         radial-gradient(circle at 18% 12%, rgba(82, 52, 28, 0.42), transparent 34%),
         radial-gradient(circle at 85% 88%, rgba(74, 44, 24, 0.48), transparent 38%),
         radial-gradient(circle at 78% 22%, rgba(110, 36, 28, 0.16), transparent 28%),
         radial-gradient(circle at 50% 50%, #cbb58d 0%, #a88f64 72%, #876e47 100%);
-      /* Slightly irregular hand-trimmed corners & deckled silhouette */
       clip-path: polygon(
         1.5% 0.6%, 48% 0.2%, 98.6% 0.8%,
         99.5% 32%, 99.1% 68%, 99.4% 99.1%,
@@ -73,7 +76,6 @@
       transform-style: preserve-3d;
     }
 
-    /* Distressed SVG Woodblock Frame Overlay */
     .woodblock-frame-svg {
       position: absolute;
       inset: 0;
@@ -83,7 +85,6 @@
       z-index: 8;
     }
 
-    /* Top Marseille Numeral Stamp */
     .card-header {
       position: relative;
       z-index: 9;
@@ -104,7 +105,6 @@
       color: #7c241c;
     }
 
-    /* Clipped 2.5D Shadowbox Window with Heavy Ink Frame */
     .card-window {
       position: relative;
       flex: 1;
@@ -117,7 +117,6 @@
       background: #1c1915;
     }
 
-    /* Woodcut Layer Containers */
     .depth-layer {
       position: absolute;
       inset: -42px;
@@ -134,7 +133,6 @@
       overflow: visible;
     }
 
-    /* Inner Etched Frame & Grime Vignette */
     .vignette-overlay {
       position: absolute;
       inset: 0;
@@ -161,7 +159,6 @@
       will-change: transform, opacity;
     }
 
-    /* Bottom Hand-Stamped Marseille Title Cartouche */
     .card-footer {
       position: relative;
       z-index: 9;
@@ -171,27 +168,34 @@
 
     .card-title {
       display: inline-block;
-      padding: 1px 16px;
-      letter-spacing: 0.28em;
-      font-size: 0.95rem;
+      padding: 1px 12px;
+      letter-spacing: 0.25em;
+      font-size: 0.92rem;
       font-weight: 900;
       color: #19130e;
       text-transform: uppercase;
       text-shadow: 0 1px 0 rgba(235, 218, 185, 0.45);
     }
 
-    /* HUD */
+    /* Mobile Vertical Deck Controls */
     .hud {
       position: relative;
       z-index: 3;
-      margin-top: 14px;
+      margin-top: 12px;
       text-align: center;
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
     button {
-      padding: 9px 18px;
-      font-size: 0.84rem;
+      padding: 8px 15px;
+      font-size: 0.82rem;
       font-weight: 600;
       border: 1px solid #9c7e4c;
       border-radius: 999px;
@@ -200,11 +204,16 @@
       cursor: pointer;
     }
 
-    button:active { transform: scale(0.96); }
+    button:active { transform: scale(0.95); }
+
+    .nav-btn {
+      padding: 8px 13px;
+      background: rgba(34, 26, 19, 0.95);
+    }
 
     .hint {
-      margin-top: 8px;
-      font-size: 0.75rem;
+      margin-top: 7px;
+      font-size: 0.74rem;
       color: #8f8574;
     }
   </style>
@@ -213,13 +222,25 @@
 
   <div class="star-sky-far" id="starSkyFar"></div>
 
-  <div class="deck-slot">
+  <!-- Shared SVG Pattern Definitions -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <pattern id="woodHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+        <line x1="0" y1="0" x2="0" y2="5" stroke="#14110e" stroke-width="1.2" opacity="0.28"/>
+      </pattern>
+      <pattern id="crossHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+        <line x1="0" y1="0" x2="0" y2="5" stroke="#14110e" stroke-width="1.5" opacity="0.55"/>
+        <line x1="0" y1="0" x2="5" y2="0" stroke="#14110e" stroke-width="1.1" opacity="0.4"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="deck-slot" id="deckSlot">
     <div class="tarot-card" id="tarotCard">
 
-      <!-- Hand-Carved Woodblock Outer Border, Foxing Spots & Ink Nicks -->
+      <!-- Hand-Carved Woodblock Outer Border -->
       <svg class="woodblock-frame-svg" viewBox="0 0 326 548" preserveAspectRatio="none">
         <defs>
-          <!-- Subtle Parchment Grain Filter -->
           <filter id="paperGrain" x="0%" y="0%" width="100%" height="100%">
             <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="14" result="noise"/>
             <feColorMatrix type="matrix" values="
@@ -231,32 +252,24 @@
           </filter>
         </defs>
 
-        <!-- Aged Paper Texture Overlay -->
         <rect x="0" y="0" width="326" height="548" fill="#3a2816" filter="url(#paperGrain)" opacity="0.55"/>
 
-        <!-- Outer Distressed Ink Rule with Woodcut Breaks -->
         <path d="M 8,8 L 112,7 M 118,8 L 238,7 M 244,8 L 318,9
                  L 319,145 M 318,151 L 319,388 M 318,395 L 318,540
                  L 215,541 M 208,540 L 86,541 M 79,540 L 8,539
                  L 7,402 M 8,395 L 7,170 M 8,163 L 8,8"
               fill="none" stroke="#18120d" stroke-width="3.2" stroke-linecap="square"/>
 
-        <!-- Secondary Inner Marseille Hairline Border -->
         <rect x="12.5" y="12.5" width="301" height="523" fill="none" stroke="#18120d" stroke-width="1.2" stroke-dasharray="48 3 92 2 64 4"/>
-
-        <!-- Top & Bottom Cartouche Divider Lines -->
         <line x1="12" y1="36" x2="314" y2="36" stroke="#18120d" stroke-width="2.4"/>
         <line x1="12" y1="511" x2="314" y2="511" stroke="#18120d" stroke-width="2.4"/>
 
-        <!-- Traditional Marseille Woodcut Side Ornaments (Left & Right Margins) -->
         <g fill="#7c241c" stroke="#18120d" stroke-width="1">
-          <!-- Left margin notches -->
           <polygon points="8,95 14,101 8,107"/>
           <polygon points="8,185 14,191 8,197"/>
           <polygon points="8,275 14,281 8,287"/>
           <polygon points="8,365 14,371 8,377"/>
           <polygon points="8,455 14,461 8,467"/>
-          <!-- Right margin notches -->
           <polygon points="318,95 312,101 318,107"/>
           <polygon points="318,185 312,191 318,197"/>
           <polygon points="318,275 312,281 318,287"/>
@@ -264,7 +277,6 @@
           <polygon points="318,455 312,461 318,467"/>
         </g>
 
-        <!-- Corner Woodcut Crosses / Stars -->
         <g stroke="#18120d" stroke-width="1.6">
           <path d="M 18,24 L 28,24 M 23,19 L 23,29"/>
           <path d="M 298,24 L 308,24 M 303,19 L 303,29"/>
@@ -272,7 +284,6 @@
           <path d="M 298,526 L 308,526 M 303,521 L 303,531"/>
         </g>
 
-        <!-- Foxing & Age Spots on Parchment Border -->
         <circle cx="44" cy="22" r="2.2" fill="#5e3a1e" opacity="0.45"/>
         <circle cx="275" cy="18" r="1.6" fill="#5e3a1e" opacity="0.5"/>
         <circle cx="288" cy="532" r="2.8" fill="#5e3a1e" opacity="0.42"/>
@@ -282,210 +293,368 @@
 
       <div class="card-header">
         <span class="header-mark">✦</span>
-        <span>0</span>
+        <span id="cardNumeral">0</span>
         <span class="header-mark">✦</span>
       </div>
 
       <div class="card-window">
-        <!-- LAYER 1: Aged Woodcut Sky, Weeping Eclipse & Distant Horizon -->
-        <div class="depth-layer" id="layerHorizon" style="z-index: 1;">
-          <svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
-            <defs>
-              <pattern id="woodHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
-                <line x1="0" y1="0" x2="0" y2="5" stroke="#14110e" stroke-width="1.2" opacity="0.28"/>
-              </pattern>
-              <pattern id="crossHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
-                <line x1="0" y1="0" x2="0" y2="5" stroke="#14110e" stroke-width="1.5" opacity="0.55"/>
-                <line x1="0" y1="0" x2="5" y2="0" stroke="#14110e" stroke-width="1.1" opacity="0.4"/>
-              </pattern>
-            </defs>
-
-            <rect x="-60" y="-60" width="420" height="580" fill="#cbb68e"/>
-            <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
-
-            <g stroke="#14110e" stroke-width="1.2" opacity="0.35">
-              <line x1="20" y1="45" x2="115" y2="45"/>
-              <line x1="35" y1="53" x2="95" y2="53"/>
-              <line x1="15" y1="125" x2="105" y2="125"/>
-              <line x1="40" y1="133" x2="120" y2="133"/>
-            </g>
-
-            <!-- Weeping Woodcut Eclipse Sun -->
-            <g transform="translate(218, 94)">
-              <g stroke="#14110e" stroke-width="2" fill="#9e3329">
-                <polygon points="0,-58 6,-34 -6,-34"/>
-                <polygon points="0,58 6,34 -6,34"/>
-                <polygon points="-58,0 -34,6 -34,-6"/>
-                <polygon points="58,0 34,6 34,-6"/>
-                <polygon points="-41,-41 -20,-28 -28,-20"/>
-                <polygon points="41,-41 20,-28 28,-20"/>
-                <polygon points="-41,41 -20,28 -28,20"/>
-                <polygon points="41,41 20,28 28,20"/>
-              </g>
-              <circle cx="0" cy="0" r="30" fill="#d99b38" stroke="#14110e" stroke-width="3"/>
-              <circle cx="-2" cy="0" r="21" fill="#14110e"/>
-              <path d="M-15,0 Q-2,-11 11,0 Q-2,11 -15,0 Z" fill="#e8dcc4" stroke="#14110e" stroke-width="1.5"/>
-              <circle cx="-2" cy="0" r="4.5" fill="#9e3329"/>
-              <circle cx="-2" cy="0" r="1.8" fill="#14110e"/>
-              <path d="M-11,22 L-11,54 M-3,24 L-3,68 M5,22 L5,46 M12,18 L12,36"
-                    stroke="#14110e" stroke-width="2.1" stroke-linecap="round"/>
-            </g>
-
-            <!-- Distant Jagged Mountains -->
-            <path d="M-60,312 L22,252 L74,288 L134,232 L196,284 L256,246 L360,298 L360,500 L-60,500 Z"
-                  fill="#677064" stroke="#14110e" stroke-width="3"/>
-            <path d="M22,252 L42,290 L74,288 L74,340 L22,340 Z" fill="url(#crossHatch)"/>
-            <path d="M134,232 L156,285 L196,284 L196,340 L134,340 Z" fill="url(#crossHatch)"/>
-            <path d="M22,252 L42,290 M134,232 L156,285 M256,246 L272,292"
-                  fill="none" stroke="#14110e" stroke-width="2.2"/>
-
-            <!-- Gnarled Dead Horizon Trees -->
-            <path d="M44,274 L41,234 L26,216 M41,244 L56,226 M42,254 L28,244"
-                  fill="none" stroke="#14110e" stroke-width="2.5" stroke-linecap="round"/>
-            <path d="M268,266 L266,236 L254,222 M266,245 L279,232"
-                  fill="none" stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <!-- LAYER 2: Jagged Cliff & Abyssal Drop -->
-        <div class="depth-layer" id="layerCliff" style="z-index: 2;">
-          <svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
-            <path d="M-60,348 L122,342 L188,354 L214,376 L198,414 L220,454 L204,520 L-60,520 Z"
-                  fill="#8c734b" stroke="#14110e" stroke-width="3.5"/>
-            <path d="M188,354 L170,396 L184,438 L166,515 L204,520 L220,454 L198,414 L214,376 Z"
-                  fill="#362c20" stroke="#14110e" stroke-width="2.5"/>
-            <path d="M188,354 L170,396 L184,438 L166,515 L204,520 L220,454 L198,414 L214,376 Z"
-                  fill="url(#crossHatch)"/>
-
-            <path d="M-10,368 L78,365 M32,392 L128,388 M142,374 L178,382 M126,418 L175,425 M15,432 L95,428"
-                  stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="164" cy="362" r="5" fill="#d9cbb2" stroke="#14110e" stroke-width="2"/>
-            <circle cx="162" cy="361" r="1.2" fill="#14110e"/>
-            <circle cx="166" cy="361" r="1.2" fill="#14110e"/>
-
-            <path d="M24,347 L18,328 M28,347 L31,326 M33,347 L40,332 M148,349 L144,332 M153,350 L161,333"
-                  stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
-          </svg>
-        </div>
-
-        <!-- LAYER 3: The Creepy Fool (Le Mat) -->
-        <div class="depth-layer" id="layerFool" style="z-index: 3;">
-          <svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
-            <g transform="translate(8, 6)">
-              <line x1="175" y1="142" x2="152" y2="366" stroke="#14110e" stroke-width="5.5" stroke-linecap="round"/>
-              <line x1="175" y1="142" x2="152" y2="366" stroke="#a67c46" stroke-width="2.2"/>
-
-              <line x1="58" y1="214" x2="188" y2="154" stroke="#14110e" stroke-width="4.8" stroke-linecap="round"/>
-              <path d="M64,210 C38,206 32,240 54,250 C76,258 86,230 64,210 Z"
-                    fill="#9e3329" stroke="#14110e" stroke-width="3"/>
-              <path d="M64,210 C38,206 32,240 54,250 C76,258 86,230 64,210 Z" fill="url(#crossHatch)"/>
-              <path d="M50,222 L66,238 M64,218 L50,238" stroke="#14110e" stroke-width="2"/>
-
-              <path d="M126,272 L96,322 L84,358 L104,362 L114,326 L138,282 Z"
-                    fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
-              <path d="M142,272 L166,318 L184,352 L198,348 L180,310 L156,268 Z"
-                    fill="#9e3329" stroke="#14110e" stroke-width="3"/>
-              <path d="M84,358 L68,365 L88,368 L104,362 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
-              <path d="M184,352 L204,357 L198,348 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
-
-              <path d="M114,178 L156,178 L166,268 L152,284 L142,266 L132,286 L120,266 L108,280 Z"
-                    fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
-              <polygon points="135,202 142,212 135,222 128,212" fill="#d49b35" stroke="#14110e" stroke-width="1.8"/>
-              <polygon points="135,226 142,236 135,246 128,236" fill="#9e3329" stroke="#14110e" stroke-width="1.8"/>
-              <path d="M116,182 L92,206 L126,204" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
-              <path d="M154,182 L177,196 L158,214" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
-
-              <path d="M106,176 L118,195 L134,182 L149,196 L163,176 Z"
-                    fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
-              <circle cx="118" cy="199" r="4" fill="#e8dcc4" stroke="#14110e" stroke-width="1.8"/>
-              <circle cx="117" cy="198.5" r="0.9" fill="#14110e"/>
-              <circle cx="119.5" cy="198.5" r="0.9" fill="#14110e"/>
-              <circle cx="149" cy="200" r="4" fill="#e8dcc4" stroke="#14110e" stroke-width="1.8"/>
-              <circle cx="148" cy="199.5" r="0.9" fill="#14110e"/>
-              <circle cx="150.5" cy="199.5" r="0.9" fill="#14110e"/>
-
-              <path d="M123,200 L132,199 L134,206 L124,207 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2"/>
-              <path d="M167,194 L177,194 L177,202 L167,202 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2"/>
-
-              <path d="M119,148 C117,130 149,130 149,150 C149,167 143,177 134,177 C124,177 119,164 119,148 Z"
-                    fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
-              <path d="M120,146 C104,130 94,141 90,154 C103,148 111,150 119,154 Z"
-                    fill="#9e3329" stroke="#14110e" stroke-width="2.5"/>
-              <path d="M146,144 C160,122 174,129 180,142 C166,138 157,144 149,150 Z"
-                    fill="#2b4c63" stroke="#14110e" stroke-width="2.5"/>
-
-              <circle cx="131" cy="152" r="4" fill="#14110e"/>
-              <circle cx="131" cy="152" r="1.2" fill="#e8dcc4"/>
-              <circle cx="143" cy="152" r="4" fill="#14110e"/>
-              <circle cx="143" cy="152" r="1.2" fill="#e8dcc4"/>
-              <path d="M138,152 L143,160 L136,161" fill="none" stroke="#14110e" stroke-width="2"/>
-              <path d="M126,165 Q137,175 147,164" fill="none" stroke="#14110e" stroke-width="2.4" stroke-linecap="round"/>
-              <line x1="131" y1="167" x2="131" y2="171" stroke="#14110e" stroke-width="1.4"/>
-              <line x1="136" y1="168" x2="136" y2="172" stroke="#14110e" stroke-width="1.4"/>
-              <line x1="141" y1="167" x2="141" y2="171" stroke="#14110e" stroke-width="1.4"/>
-            </g>
-          </svg>
-        </div>
-
-        <!-- LAYER 4: Foreground Snarling Gaunt Hound -->
-        <div class="depth-layer" id="layerDog" style="z-index: 4;">
-          <svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
-            <g transform="translate(-6, 14)">
-              <path d="M44,322 C22,308 16,286 29,274" fill="none" stroke="#14110e" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M52,324 L36,367 L47,369 L62,332" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
-              <path d="M46,316 C65,306 92,304 112,294 L118,314 C96,326 68,330 48,326 Z"
-                    fill="#d6c5a5" stroke="#14110e" stroke-width="3"/>
-              <path d="M70,312 L68,325 M78,310 L76,323 M86,308 L84,321 M94,306 L92,318"
-                    stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
-              <path d="M104,308 L129,280 L135,287 L112,316" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
-              <path d="M108,316 L124,355 L133,353 L116,314" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
-              <path d="M105,294 L122,267 L143,271 L130,282 L141,289 L116,299 Z"
-                    fill="#d6c5a5" stroke="#14110e" stroke-width="3"/>
-              <polygon points="116,274 109,254 123,270" fill="#14110e"/>
-              <polygon points="122,272 121,252 129,270" fill="#14110e"/>
-              <circle cx="125" cy="275" r="2.8" fill="#9e3329"/>
-              <path d="M132,273 L132,278 M137,273 L137,278 M133,287 L133,282 M138,287 L138,283"
-                    stroke="#14110e" stroke-width="1.6"/>
-            </g>
-          </svg>
-        </div>
+        <div class="depth-layer" id="layer1" style="z-index: 1;"></div>
+        <div class="depth-layer" id="layer2" style="z-index: 2;"></div>
+        <div class="depth-layer" id="layer3" style="z-index: 3;"></div>
+        <div class="depth-layer" id="layer4" style="z-index: 4;"></div>
 
         <div class="vignette-overlay"></div>
         <div class="foil-glint" id="foilGlint"></div>
       </div>
 
       <div class="card-footer">
-        <div class="card-title">LE MAT</div>
+        <div class="card-title" id="cardTitle">LE MAT</div>
       </div>
     </div>
   </div>
 
   <div class="hud">
-    <button id="startBtn">Enable Gyroscope Tilt</button>
-    <p class="hint" id="status">Tilt device or move pointer to drift the 4 woodcut layers</p>
+    <div class="controls-row">
+      <button class="nav-btn" id="prevBtn" aria-label="Previous card">▲ Prev</button>
+      <button id="startBtn">Enable Gyro Tilt</button>
+      <button class="nav-btn" id="nextBtn" aria-label="Next card">▼ Next</button>
+    </div>
+    <p class="hint" id="status">Drag card up or down to switch • Tilt to drift layers</p>
   </div>
 
   <script>
+    const deckSlot = document.getElementById('deckSlot');
     const starSkyFar = document.getElementById('starSkyFar');
     const tarotCard = document.getElementById('tarotCard');
     const foilGlint = document.getElementById('foilGlint');
+    const cardNumeral = document.getElementById('cardNumeral');
+    const cardTitle = document.getElementById('cardTitle');
     const startBtn = document.getElementById('startBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
     const status = document.getElementById('status');
 
-    // Per-Scene Layer Physics Config
-    const LAYER_CONFIG = [
-      { id: 'layerHorizon', accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
-      { id: 'layerCliff',   accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
-      { id: 'layerFool',    accel:  0.34, drag: 0.88, boundX: 32, boundY: 36 },
-      { id: 'layerDog',     accel:  0.56, drag: 0.86, boundX: 46, boundY: 44 }
+    const layerEls = [
+      document.getElementById('layer1'),
+      document.getElementById('layer2'),
+      document.getElementById('layer3'),
+      document.getElementById('layer4')
     ];
 
-    const layers = LAYER_CONFIG.map(cfg => ({
-      ...cfg,
-      el: document.getElementById(cfg.id),
-      x: 0, y: 0, vx: 0, vy: 0
-    }));
+    const CARDS = [
+      {
+        numeral: '0',
+        title: 'LE MAT',
+        physics: [
+          { accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+          { accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+          { accel:  0.34, drag: 0.88, boundX: 32, boundY: 36 },
+          { accel:  0.56, drag: 0.86, boundX: 46, boundY: 44 }
+        ],
+        layers: [
+          `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+            <rect x="-60" y="-60" width="420" height="580" fill="#cbb68e"/>
+            <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
+            <g stroke="#14110e" stroke-width="1.2" opacity="0.35">
+              <line x1="20" y1="45" x2="115" y2="45"/><line x1="35" y1="53" x2="95" y2="53"/>
+              <line x1="15" y1="125" x2="105" y2="125"/><line x1="40" y1="133" x2="120" y2="133"/>
+            </g>
+            <g transform="translate(218, 94)">
+              <g stroke="#14110e" stroke-width="2" fill="#9e3329">
+                <polygon points="0,-58 6,-34 -6,-34"/><polygon points="0,58 6,34 -6,34"/>
+                <polygon points="-58,0 -34,6 -34,-6"/><polygon points="58,0 34,6 34,-6"/>
+                <polygon points="-41,-41 -20,-28 -28,-20"/><polygon points="41,-41 20,-28 28,-20"/>
+                <polygon points="-41,41 -20,28 -28,20"/><polygon points="41,41 20,28 28,20"/>
+              </g>
+              <g stroke="#14110e" stroke-width="1.8" fill="#d99b38">
+                <polygon points="-22,-50 -10,-32 -18,-29"/><polygon points="22,-50 18,-29 10,-32"/>
+                <polygon points="50,-22 29,-18 32,-10"/><polygon points="50,22 32,10 29,18"/>
+                <polygon points="-50,-22 -32,-10 -29,-18"/><polygon points="-50,22 -29,18 -32,10"/>
+              </g>
+              <circle cx="0" cy="0" r="30" fill="#d99b38" stroke="#14110e" stroke-width="3"/>
+              <circle cx="-2" cy="0" r="21" fill="#14110e"/>
+              <path d="M-15,0 Q-2,-11 11,0 Q-2,11 -15,0 Z" fill="#e8dcc4" stroke="#14110e" stroke-width="1.5"/>
+              <circle cx="-2" cy="0" r="4.5" fill="#9e3329"/>
+              <circle cx="-2" cy="0" r="1.8" fill="#14110e"/>
+              <path d="M-11,22 L-11,54 M-3,24 L-3,68 M5,22 L5,46 M12,18 L12,36" stroke="#14110e" stroke-width="2.1" stroke-linecap="round"/>
+            </g>
+            <path d="M-60,312 L22,252 L74,288 L134,232 L196,284 L256,246 L360,298 L360,500 L-60,500 Z" fill="#677064" stroke="#14110e" stroke-width="3"/>
+            <path d="M22,252 L42,290 L74,288 L74,340 L22,340 Z" fill="url(#crossHatch)"/>
+            <path d="M134,232 L156,285 L196,284 L196,340 L134,340 Z" fill="url(#crossHatch)"/>
+            <path d="M44,274 L41,234 L26,216 M41,244 L56,226 M42,254 L28,244" fill="none" stroke="#14110e" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>`,
 
+          `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+            <path d="M-60,348 L122,342 L188,354 L214,376 L198,414 L220,454 L204,520 L-60,520 Z" fill="#8c734b" stroke="#14110e" stroke-width="3.5"/>
+            <path d="M188,354 L170,396 L184,438 L166,515 L204,520 L220,454 L198,414 L214,376 Z" fill="#362c20" stroke="#14110e" stroke-width="2.5"/>
+            <path d="M188,354 L170,396 L184,438 L166,515 L204,520 L220,454 L198,414 L214,376 Z" fill="url(#crossHatch)"/>
+            <path d="M-10,368 L78,365 M32,392 L128,388 M142,374 L178,382 M126,418 L175,425 M15,432 L95,428" stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="164" cy="362" r="5" fill="#d9cbb2" stroke="#14110e" stroke-width="2"/>
+            <circle cx="162" cy="361" r="1.2" fill="#14110e"/><circle cx="166" cy="361" r="1.2" fill="#14110e"/>
+            <path d="M24,347 L18,328 M28,347 L31,326 M33,347 L40,332 M148,349 L144,332 M153,350 L161,333" stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>`,
+
+          `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+            <g transform="translate(8, 6)">
+              <line x1="175" y1="142" x2="152" y2="366" stroke="#14110e" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="175" y1="142" x2="152" y2="366" stroke="#a67c46" stroke-width="2.2"/>
+              <line x1="58" y1="214" x2="188" y2="154" stroke="#14110e" stroke-width="4.8" stroke-linecap="round"/>
+              <path d="M64,210 C38,206 32,240 54,250 C76,258 86,230 64,210 Z" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+              <path d="M64,210 C38,206 32,240 54,250 C76,258 86,230 64,210 Z" fill="url(#crossHatch)"/>
+              <path d="M126,272 L96,322 L84,358 L104,362 L114,326 L138,282 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
+              <path d="M142,272 L166,318 L184,352 L198,348 L180,310 L156,268 Z" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+              <path d="M84,358 L68,365 L88,368 L104,362 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+              <path d="M184,352 L204,357 L198,348 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+              <path d="M114,178 L156,178 L166,268 L152,284 L142,266 L132,286 L120,266 L108,280 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
+              <polygon points="135,202 142,212 135,222 128,212" fill="#d49b35" stroke="#14110e" stroke-width="1.8"/>
+              <polygon points="135,226 142,236 135,246 128,236" fill="#9e3329" stroke="#14110e" stroke-width="1.8"/>
+              <path d="M116,182 L92,206 L126,204" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+              <path d="M154,182 L177,196 L158,214" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+              <path d="M106,176 L118,195 L134,182 L149,196 L163,176 Z" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+              <circle cx="118" cy="199" r="4" fill="#e8dcc4" stroke="#14110e" stroke-width="1.8"/>
+              <circle cx="149" cy="200" r="4" fill="#e8dcc4" stroke="#14110e" stroke-width="1.8"/>
+              <path d="M119,148 C117,130 149,130 149,150 C149,167 143,177 134,177 C124,177 119,164 119,148 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+              <path d="M120,146 C104,130 94,141 90,154 C103,148 111,150 119,154 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.5"/>
+              <path d="M146,144 C160,122 174,129 180,142 C166,138 157,144 149,150 Z" fill="#2b4c63" stroke="#14110e" stroke-width="2.5"/>
+              <circle cx="131" cy="152" r="4" fill="#14110e"/><circle cx="131" cy="152" r="1.2" fill="#e8dcc4"/>
+              <circle cx="143" cy="152" r="4" fill="#14110e"/><circle cx="143" cy="152" r="1.2" fill="#e8dcc4"/>
+              <path d="M138,152 L143,160 L136,161" fill="none" stroke="#14110e" stroke-width="2"/>
+              <path d="M126,165 Q137,175 147,164" fill="none" stroke="#14110e" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="131" y1="167" x2="131" y2="171" stroke="#14110e" stroke-width="1.4"/>
+              <line x1="136" y1="168" x2="136" y2="172" stroke="#14110e" stroke-width="1.4"/>
+              <line x1="141" y1="167" x2="141" y2="171" stroke="#14110e" stroke-width="1.4"/>
+            </g>
+          </svg>`,
+
+          `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+            <g transform="translate(-6, 14)">
+              <path d="M44,322 C22,308 16,286 29,274" fill="none" stroke="#14110e" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M52,324 L36,367 L47,369 L62,332" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
+              <path d="M46,316 C65,306 92,304 112,294 L118,314 C96,326 68,330 48,326 Z" fill="#d6c5a5" stroke="#14110e" stroke-width="3"/>
+              <path d="M70,312 L68,325 M78,310 L76,323 M86,308 L84,321 M94,306 L92,318" stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M104,308 L129,280 L135,287 L112,316" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
+              <path d="M108,316 L124,355 L133,353 L116,314" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
+              <path d="M105,294 L122,267 L143,271 L130,282 L141,289 L116,299 Z" fill="#d6c5a5" stroke="#14110e" stroke-width="3"/>
+              <polygon points="116,274 109,254 123,270" fill="#14110e"/>
+              <polygon points="122,272 121,252 129,270" fill="#14110e"/>
+              <circle cx="125" cy="275" r="2.8" fill="#9e3329"/>
+              <path d="M132,273 L132,278 M137,273 L137,278 M133,287 L133,282 M138,287 L138,283" stroke="#14110e" stroke-width="1.6"/>
+            </g>
+          </svg>`
+        ]
+      },
+      {
+        numeral: 'I',
+        title: 'LE BATELEUR',
+        physics: [
+          { accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+          { accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+          { accel:  0.34, drag: 0.88, boundX: 30, boundY: 34 },
+          { accel:  0.54, drag: 0.86, boundX: 44, boundY: 42 }
+        ],
+        layers: [
+          `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+            <rect x="-60" y="-60" width="420" height="580" fill="#c7b086"/>
+            <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
+            <g stroke="#14110e" stroke-width="1.4" opacity="0.35">
+              <line x1="150" y1="68" x2="10" y2="10"/>
+              <line x1="150" y1="68" x2="290" y2="10"/>
+              <line x1="150" y1="68" x2="20" y2="140"/>
+              <line x1="150" y1="68" x2="280" y2="140"/>
+              <path d="M 20,85 Q 55,65 85,85 T 140,80" fill="none" stroke-width="2"/>
+              <path d="M 185,95 Q 220,75 255,95 T 295,88" fill="none" stroke-width="2"/>
+            </g>
+            <g transform="translate(150, 52)">
+              <path d="M -44,0 C -44,-20 -14,-20 0,0 C 14,20 44,20 44,0 C 44,-20 14,-20 0,0 C -14,20 -44,20 -44,0 Z"
+                    fill="none" stroke="#14110e" stroke-width="5"/>
+              <path d="M -44,0 C -44,-20 -14,-20 0,0 C 14,20 44,20 44,0 C 44,-20 14,-20 0,0 C -14,20 -44,20 -44,0 Z"
+                    fill="none" stroke="#d49b35" stroke-width="2.2"/>
+              <circle cx="-24" cy="0" r="4.5" fill="#9e3329" stroke="#14110e" stroke-width="1.5"/>
+              <circle cx="24" cy="0" r="4.5" fill="#9e3329" stroke="#14110e" stroke-width="1.5"/>
+            </g>
+            <rect x="-60" y="295" width="420" height="220" fill="#5e5749" stroke="#14110e" stroke-width="3"/>
+            <rect x="-60" y="295" width="420" height="220" fill="url(#crossHatch)"/>
+          </svg>`,
+
+          `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+            <polygon points="-60,320 360,320 390,520 -90,520" fill="#8a7452" stroke="#14110e" stroke-width="3.5"/>
+            <g stroke="#14110e" stroke-width="2.2">
+              <line x1="150" y1="320" x2="150" y2="520"/>
+              <line x1="95" y1="320" x2="35" y2="520"/>
+              <line x1="205" y1="320" x2="265" y2="520"/>
+              <line x1="40" y1="320" x2="-60" y2="480"/>
+              <line x1="260" y1="320" x2="360" y2="480"/>
+              <line x1="-60" y1="360" x2="360" y2="360"/>
+              <line x1="-70" y1="415" x2="370" y2="415"/>
+            </g>
+            <path d="M 65,360 L 82,382 L 74,405 L 92,415" fill="none" stroke="#14110e" stroke-width="2.5"/>
+            <path d="M 225,375 L 245,382 M 238,372 L 232,386" stroke="#dfd2bc" stroke-width="3" stroke-linecap="round"/>
+          </svg>`,
+
+          `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+            <g transform="translate(0, 6)">
+              <path d="M 118,285 L 106,365 L 124,365 L 134,285 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
+              <path d="M 164,285 L 174,365 L 192,365 L 180,285 Z" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+              <path d="M 112,175 L 188,175 L 196,292 L 104,292 Z" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+              <path d="M 150,175 L 188,175 L 196,292 L 150,292 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
+              <path d="M 114,176 L 150,235 L 186,176" fill="none" stroke="#d49b35" stroke-width="8"/>
+              <path d="M 114,176 L 150,235 L 186,176" fill="none" stroke="#14110e" stroke-width="2.5"/>
+              <rect x="106" y="242" width="88" height="12" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+              <path d="M 112,180 L 76,216 L 88,162 L 104,166 L 94,202 L 116,196 Z" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+              <circle cx="94" cy="156" r="8" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+              <line x1="74" y1="112" x2="114" y2="196" stroke="#14110e" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="74" y1="112" x2="114" y2="196" stroke="#e8dcc4" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M 188,180 L 222,224 L 208,266 L 194,262 L 204,226 L 182,198 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
+              <path d="M 196,262 L 192,282 M 200,263 L 198,284 M 204,263 L 204,284 M 208,262 L 210,282 M 212,260 L 216,278"
+                    stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M 131,132 C 131,114 169,114 169,134 C 169,156 161,170 150,170 C 139,170 131,156 131,132 Z"
+                    fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+              <path d="M 131,126 C 118,132 116,152 128,158 M 169,126 C 182,132 184,152 172,158"
+                    fill="none" stroke="#14110e" stroke-width="4" stroke-linecap="round"/>
+              <path d="M 96,118 C 96,104 128,104 150,114 C 172,104 204,104 204,118 C 204,132 172,132 150,122 C 128,132 96,132 96,118 Z"
+                    fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+              <path d="M 128,112 C 132,96 168,96 172,112 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.5"/>
+              <circle cx="142" cy="138" r="4.2" fill="#14110e"/><circle cx="142" cy="138" r="1.3" fill="#e8dcc4"/>
+              <circle cx="158" cy="138" r="4.2" fill="#14110e"/><circle cx="158" cy="138" r="1.3" fill="#e8dcc4"/>
+              <path d="M 150,138 L 147,149 L 153,149" fill="none" stroke="#14110e" stroke-width="2"/>
+              <path d="M 138,155 Q 150,166 162,155" fill="none" stroke="#14110e" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="144" y1="157" x2="144" y2="161" stroke="#14110e" stroke-width="1.4"/>
+              <line x1="150" y1="158" x2="150" y2="162" stroke="#14110e" stroke-width="1.4"/>
+              <line x1="156" y1="157" x2="156" y2="161" stroke="#14110e" stroke-width="1.4"/>
+            </g>
+          </svg>`,
+
+          `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+            <g transform="translate(0, 12)">
+              <polygon points="74,312 88,312 78,430 64,430" fill="#7a5832" stroke="#14110e" stroke-width="3"/>
+              <polygon points="144,312 158,312 154,435 140,435" fill="#5e4122" stroke="#14110e" stroke-width="3"/>
+              <polygon points="214,312 228,312 236,430 222,430" fill="#7a5832" stroke="#14110e" stroke-width="3"/>
+              <polygon points="56,296 244,296 254,316 46,316" fill="#a67c46" stroke="#14110e" stroke-width="3.2"/>
+              <line x1="60" y1="306" x2="240" y2="306" stroke="#14110e" stroke-width="1.6"/>
+              <path d="M 86,266 C 84,252 108,252 106,266 L 102,276 L 90,276 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+              <circle cx="92" cy="264" r="2.2" fill="#14110e"/><circle cx="100" cy="264" r="2.2" fill="#14110e"/>
+              <path d="M 96,276 L 96,290 M 86,292 L 106,292" stroke="#d49b35" stroke-width="3.5" stroke-linecap="round"/>
+              <polygon points="146,288 154,288 150,248" fill="#8b9499" stroke="#14110e" stroke-width="2.2"/>
+              <line x1="138" y1="288" x2="162" y2="288" stroke="#14110e" stroke-width="3.5"/>
+              <rect x="147" y="288" width="6" height="8" fill="#9e3329" stroke="#14110e" stroke-width="1.8"/>
+              <circle cx="196" cy="288" r="9" fill="#d49b35" stroke="#14110e" stroke-width="2.2"/>
+              <circle cx="196" cy="288" r="3" fill="#9e3329"/>
+              <circle cx="216" cy="290" r="8" fill="#d49b35" stroke="#14110e" stroke-width="2.2"/>
+              <rect x="174" y="283" width="11" height="11" fill="#e8dcc4" stroke="#14110e" stroke-width="2"/>
+              <circle cx="179.5" cy="288.5" r="1.5" fill="#9e3329"/>
+            </g>
+          </svg>`
+        ]
+      }
+    ];
+
+    let currentCardIndex = 0;
+    let isSwitching = false;
+    let layers = [];
+
+    function loadCard(index) {
+      const card = CARDS[index];
+      cardNumeral.textContent = card.numeral;
+      cardTitle.textContent = card.title;
+
+      layers = card.physics.map((cfg, i) => {
+        layerEls[i].innerHTML = card.layers[i];
+        return {
+          ...cfg,
+          el: layerEls[i],
+          x: 0, y: 0, vx: 0, vy: 0
+        };
+      });
+    }
+
+    function commitCardSwitch(direction) {
+      if (isSwitching) return;
+      isSwitching = true;
+
+      const exitY = direction === 'next' ? -320 : 320;
+      const enterStartY = direction === 'next' ? 320 : -320;
+
+      deckSlot.style.transition = 'transform 0.24s cubic-bezier(0.4, 0, 1, 1), opacity 0.22s ease';
+      deckSlot.style.transform = `translate3d(0, ${exitY}px, 0) scale(0.92)`;
+      deckSlot.style.opacity = '0';
+
+      setTimeout(() => {
+        currentCardIndex = direction === 'next'
+          ? (currentCardIndex + 1) % CARDS.length
+          : (currentCardIndex - 1 + CARDS.length) % CARDS.length;
+
+        loadCard(currentCardIndex);
+
+        deckSlot.style.transition = 'none';
+        deckSlot.style.transform = `translate3d(0, ${enterStartY}px, 0) scale(0.92)`;
+        deckSlot.style.opacity = '0';
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            deckSlot.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease';
+            deckSlot.style.transform = 'translate3d(0, 0px, 0) scale(1)';
+            deckSlot.style.opacity = '1';
+            setTimeout(() => { isSwitching = false; }, 340);
+          });
+        });
+      }, 220);
+    }
+
+    loadCard(0);
+
+    prevBtn.addEventListener('click', () => commitCardSwitch('prev'));
+    nextBtn.addEventListener('click', () => commitCardSwitch('next'));
+
+    // Interactive Vertical Drag-to-Switch (Pointer & Touch)
+    let isDraggingCard = false;
+    let dragStartY = 0;
+    let currentDragY = 0;
+
+    function onDragStart(clientY) {
+      if (isSwitching) return;
+      isDraggingCard = true;
+      dragStartY = clientY;
+      currentDragY = 0;
+      deckSlot.style.transition = 'none';
+    }
+
+    function onDragMove(clientY) {
+      if (!isDraggingCard) return;
+      currentDragY = clientY - dragStartY;
+      const progress = Math.min(1, Math.abs(currentDragY) / 260);
+      const scale = 1 - progress * 0.06;
+      const opacity = 1 - progress * 0.45;
+      deckSlot.style.transform = `translate3d(0, ${currentDragY}px, 0) scale(${scale.toFixed(3)})`;
+      deckSlot.style.opacity = opacity.toFixed(2);
+    }
+
+    function onDragEnd() {
+      if (!isDraggingCard) return;
+      isDraggingCard = false;
+
+      if (Math.abs(currentDragY) > 75) {
+        commitCardSwitch(currentDragY < 0 ? 'next' : 'prev');
+      } else {
+        deckSlot.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
+        deckSlot.style.transform = 'translate3d(0, 0px, 0) scale(1)';
+        deckSlot.style.opacity = '1';
+      }
+      currentDragY = 0;
+    }
+
+    deckSlot.addEventListener('pointerdown', (e) => {
+      deckSlot.setPointerCapture(e.pointerId);
+      onDragStart(e.clientY);
+    });
+
+    deckSlot.addEventListener('pointermove', (e) => {
+      onDragMove(e.clientY);
+    });
+
+    deckSlot.addEventListener('pointerup', onDragEnd);
+    deckSlot.addEventListener('pointercancel', onDragEnd);
+
+    // Tilt & Parallax Engine
     let tiltNormX = 0, tiltNormY = 0;
     let cardX = 0, cardY = 0;
     let cardVelX = 0, cardVelY = 0;
@@ -500,13 +669,13 @@
     }
 
     window.addEventListener('touchmove', (e) => {
-      if (!e.touches[0] || gyroActive) return;
+      if (!e.touches[0] || gyroActive || isDraggingCard) return;
       tiltNormX = clamp((e.touches[0].clientX / window.innerWidth) * 2 - 1, -1, 1);
       tiltNormY = clamp((e.touches[0].clientY / window.innerHeight) * 2 - 1, -1, 1);
     }, { passive: true });
 
     window.addEventListener('mousemove', (e) => {
-      if (gyroActive) return;
+      if (gyroActive || isDraggingCard) return;
       tiltNormX = clamp((e.clientX / window.innerWidth) * 2 - 1, -1, 1);
       tiltNormY = clamp((e.clientY / window.innerHeight) * 2 - 1, -1, 1);
     });
@@ -597,17 +766,17 @@
             gyroActive = true;
             window.addEventListener('deviceorientation', handleOrientation);
             startBtn.textContent = 'Recenter Tilt';
-            status.textContent = 'Tilt your phone to drift the 4 shadowbox layers';
+            status.textContent = 'Drag card up/down to switch • Tilt phone to drift';
           } else {
-            status.textContent = 'Motion denied — drag slowly across screen to tilt';
+            status.textContent = 'Motion denied — drag card up/down to switch';
           }
         } catch (err) {
-          status.textContent = 'HTTPS required — move pointer or drag to test';
+          status.textContent = 'HTTPS required — drag card up/down to switch';
         }
       } else {
         gyroActive = true;
         window.addEventListener('deviceorientation', handleOrientation);
-        status.textContent = 'Tilt device or move pointer to drift the 4 layers';
+        status.textContent = 'Drag card up/down to switch • Tilt device to drift';
       }
     });
   </script>
