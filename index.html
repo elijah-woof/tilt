@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>iOS Gyro Tarot Card Parallax</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Major Arcana Gyro Parallax Deck</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -12,51 +12,66 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #0b0c12;
+      background: #090a0f;
       color: #f3e9d2;
       font-family: Georgia, "Times New Roman", serif;
       overflow: hidden;
       touch-action: none;
-      perspective: 1000px;
+      perspective: 1100px;
+      user-select: none;
     }
 
-    /* 1. Atmospheric Background Behind the Card */
+    /* 1. Outer Celestial Background */
     .ambient-bg {
       position: fixed;
-      inset: -60px;
+      inset: -70px;
       background:
-        radial-gradient(circle at 30% 25%, rgba(114, 78, 179, 0.22), transparent 50%),
-        radial-gradient(circle at 75% 75%, rgba(212, 163, 89, 0.14), transparent 55%),
+        radial-gradient(circle at 30% 25%, rgba(114, 78, 179, 0.24), transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(212, 163, 89, 0.16), transparent 55%),
         radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.45), transparent),
         radial-gradient(2px 2px at 80% 20%, rgba(255,255,255,0.35), transparent),
         radial-gradient(1.5px 1.5px at 65% 80%, rgba(255,255,255,0.4), transparent),
         radial-gradient(2px 2px at 35% 70%, rgba(255,255,255,0.3), transparent),
-        #0b0c12;
+        #090a0f;
       will-change: transform;
       z-index: 0;
+    }
+
+    /* Deck wrapper handles vertical swipe offset without fighting gyro tilt */
+    .deck-slot {
+      position: relative;
+      z-index: 2;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
     }
 
     /* 2. Floating Tarot Card Frame */
     .tarot-card {
       position: relative;
-      z-index: 2;
-      width: 260px;
-      height: 430px;
+      width: 266px;
+      height: 440px;
       border-radius: 20px;
       padding: 14px;
       background: linear-gradient(145deg, #1e1a2b, #12101a);
       border: 2px solid #c9a255;
       box-shadow:
-        0 28px 60px rgba(0, 0, 0, 0.75),
+        0 28px 60px rgba(0, 0, 0, 0.8),
         inset 0 0 18px rgba(201, 162, 85, 0.25);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       will-change: transform;
       transform-style: preserve-3d;
+      transition: border-color 0.4s ease, box-shadow 0.4s ease;
     }
 
-    /* Inner clipped window for artwork depth */
+    .tarot-card.revealed {
+      border-color: #ffe299;
+      box-shadow:
+        0 28px 65px rgba(201, 162, 85, 0.32),
+        inset 0 0 24px rgba(255, 226, 153, 0.45);
+    }
+
+    /* Inner clipped shadowbox window */
     .card-window {
       position: relative;
       flex: 1;
@@ -69,44 +84,72 @@
       justify-content: center;
     }
 
-    /* 3A. Deep inner sky layer inside card */
+    /* 3A. Deep inner nebula sky */
     .inner-sky {
       position: absolute;
-      inset: -35px;
-      background:
-        radial-gradient(circle at 50% 38%, #3c2a6e 0%, #19152e 65%, #0e0c1a 100%);
+      inset: -40px;
+      background: radial-gradient(circle at 50% 38%, #3c2a6e 0%, #19152e 65%, #0e0c1a 100%);
       will-change: transform;
+      transition: background 0.4s ease;
     }
 
-    /* 3B. Mid-ground hidden sigil / secret text revealed on tilt */
+    /* 3B. Hidden clue tucked directly behind the emblem */
     .inner-secret {
       position: absolute;
-      bottom: 24px;
-      font-size: 0.78rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(243, 210, 138, 0.85);
+      text-align: center;
+      padding: 0 18px;
       will-change: transform;
     }
 
-    /* 3C. Foreground floating moon/sun emblem inside card */
+    .secret-sigil {
+      font-size: 1.35rem;
+      color: #ffe299;
+      letter-spacing: 0.14em;
+      text-shadow: 0 0 12px rgba(255, 226, 153, 0.65);
+    }
+
+    .secret-text {
+      margin-top: 6px;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(243, 210, 138, 0.9);
+    }
+
+    /* 3C. Foreground floating emblem covering the secret at rest */
     .inner-emblem {
       position: relative;
-      width: 116px;
-      height: 116px;
+      width: 124px;
+      height: 124px;
       border-radius: 50%;
       border: 1.5px solid #e6c27a;
       background: radial-gradient(circle at 35% 35%, #2e264f, #151226);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.75);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 2.6rem;
+      font-size: 2.8rem;
       color: #f3d28a;
       will-change: transform;
     }
 
-    /* Card header & footer typography */
+    /* 3D. Tilt-reactive holographic foil shimmer */
+    .foil-glint {
+      position: absolute;
+      inset: -60%;
+      background: linear-gradient(
+        115deg,
+        transparent 35%,
+        rgba(255, 236, 179, 0.16) 46%,
+        rgba(179, 229, 255, 0.22) 50%,
+        rgba(255, 198, 240, 0.14) 54%,
+        transparent 65%
+      );
+      mix-blend-mode: screen;
+      pointer-events: none;
+      will-change: transform, opacity;
+    }
+
     .card-label {
       text-align: center;
       letter-spacing: 0.22em;
@@ -116,89 +159,282 @@
       text-transform: uppercase;
     }
 
-    .controls {
+    .hud {
       position: relative;
       z-index: 3;
-      margin-top: 26px;
+      margin-top: 20px;
       text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .progress-pill {
+      display: inline-block;
+      margin-bottom: 10px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      background: rgba(201, 162, 85, 0.14);
+      border: 1px solid rgba(201, 162, 85, 0.35);
+      color: #e6c27a;
     }
 
     button {
-      padding: 11px 22px;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 0.92rem;
+      display: block;
+      margin: 0 auto;
+      padding: 10px 20px;
+      font-size: 0.9rem;
       font-weight: 600;
       border: 1px solid #c9a255;
       border-radius: 999px;
-      background: rgba(24, 20, 36, 0.9);
+      background: rgba(24, 20, 36, 0.92);
       color: #f3e9d2;
       cursor: pointer;
     }
 
     .hint {
-      margin-top: 10px;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 0.8rem;
+      margin-top: 9px;
+      font-size: 0.78rem;
       color: #938ca3;
     }
   </style>
 </head>
 <body>
 
-  <!-- Background behind the card -->
   <div class="ambient-bg" id="ambientBg"></div>
 
-  <!-- Main Tarot Card -->
-  <div class="tarot-card" id="tarotCard">
-    <div class="card-label">XVIII</div>
+  <div class="deck-slot" id="deckSlot">
+    <div class="tarot-card" id="tarotCard">
+      <div class="card-label" id="cardNumeral">0</div>
 
-    <div class="card-window">
-      <div class="inner-sky" id="innerSky"></div>
-      <div class="inner-secret" id="innerSecret">HIDDEN PATH • IV</div>
-      <div class="inner-emblem" id="innerEmblem">☾</div>
+      <div class="card-window">
+        <div class="inner-sky" id="innerSky"></div>
+
+        <div class="inner-secret" id="innerSecret">
+          <div class="secret-sigil" id="secretSigil">✦ VII ✦</div>
+          <div class="secret-text" id="secretText">LEAP OF FAITH</div>
+        </div>
+
+        <div class="inner-emblem" id="innerEmblem">☀</div>
+        <div class="foil-glint" id="foilGlint"></div>
+      </div>
+
+      <div class="card-label" id="cardTitle">The Fool</div>
     </div>
-
-    <div class="card-label">The Moon</div>
   </div>
 
-  <div class="controls">
-    <button id="startBtn">Awaken Card (Enable Tilt)</button>
-    <p class="hint" id="status">Tap to calibrate tilt (or move pointer/drag)</p>
+  <div class="hud">
+    <div class="progress-pill" id="revealStatus">Tilt to uncover hidden sigil (0 / 6)</div>
+    <button id="startBtn">Awaken Deck (Enable Tilt)</button>
+    <p class="hint" id="status">Swipe ↑/↓ to change cards • Tilt to peek behind emblem</p>
   </div>
 
   <script>
+    // Sample Major Arcana cards (expandable to all 22)
+    const MAJOR_ARCANA = [
+      {
+        numeral: '0',
+        title: 'The Fool',
+        emblem: '☀',
+        sigil: '✦ 0 • KEY ✦',
+        secret: 'STEP OFF THE EDGE',
+        sky: 'radial-gradient(circle at 50% 35%, #4a3878 0%, #1c1733 65%, #0e0c1a 100%)',
+        unlocked: false
+      },
+      {
+        numeral: 'I',
+        title: 'The Magician',
+        emblem: '∞',
+        sigil: '✦ I • WAND ✦',
+        secret: 'AS ABOVE SO BELOW',
+        sky: 'radial-gradient(circle at 50% 35%, #6b2d5c 0%, #21142b 65%, #0e0c1a 100%)',
+        unlocked: false
+      },
+      {
+        numeral: 'II',
+        title: 'The High Priestess',
+        emblem: '☾',
+        sigil: '✦ II • VEIL ✦',
+        secret: 'SILENCE HOLDS THE WORD',
+        sky: 'radial-gradient(circle at 50% 35%, #24476e 0%, #111d33 65%, #0b0e1a 100%)',
+        unlocked: false
+      },
+      {
+        numeral: 'XIII',
+        title: 'Death',
+        emblem: '❀',
+        sigil: '✦ XIII • DAWN ✦',
+        secret: 'ASHES FEED THE ROOT',
+        sky: 'radial-gradient(circle at 50% 35%, #2c4a3e 0%, #13211d 65%, #0b100f 100%)',
+        unlocked: false
+      },
+      {
+        numeral: 'XVIII',
+        title: 'The Moon',
+        emblem: '☽',
+        sigil: '✦ XVIII • TIDE ✦',
+        secret: 'FOLLOW THE SILVER PATH',
+        sky: 'radial-gradient(circle at 50% 35%, #3c2a6e 0%, #19152e 65%, #0e0c1a 100%)',
+        unlocked: false
+      },
+      {
+        numeral: 'XXI',
+        title: 'The World',
+        emblem: '❖',
+        sigil: '✦ XXI • CROWN ✦',
+        secret: 'THE CIRCLE CLOSES',
+        sky: 'radial-gradient(circle at 50% 35%, #664c24 0%, #241b14 65%, #100d0b 100%)',
+        unlocked: false
+      }
+    ];
+
+    let currentIndex = 0;
+    let isAnimatingSwipe = false;
+
     const ambientBg = document.getElementById('ambientBg');
+    const deckSlot = document.getElementById('deckSlot');
     const tarotCard = document.getElementById('tarotCard');
+    const cardNumeral = document.getElementById('cardNumeral');
+    const cardTitle = document.getElementById('cardTitle');
     const innerSky = document.getElementById('innerSky');
     const innerSecret = document.getElementById('innerSecret');
+    const secretSigil = document.getElementById('secretSigil');
+    const secretText = document.getElementById('secretText');
     const innerEmblem = document.getElementById('innerEmblem');
+    const foilGlint = document.getElementById('foilGlint');
+    const revealStatus = document.getElementById('revealStatus');
     const startBtn = document.getElementById('startBtn');
     const status = document.getElementById('status');
 
+    // Parallax physics state
     let targetX = 0, targetY = 0;
     let currentX = 0, currentY = 0;
     let velX = 0, velY = 0;
+    let baseBeta = null, baseGamma = null;
+    let gyroActive = false;
 
-    let baseBeta = null;
-    let baseGamma = null;
+    // Secret reveal hold timer
+    let revealHoldFrames = 0;
+    const REVEAL_DISTANCE = 32; // Px offset needed to uncover sigil
+    const REVEAL_FRAMES_NEEDED = 35; // ~0.6s at 60fps
 
-    const MAX_TILT = 28;     // Max tilt angle in degrees
-    const MAX_SHIFT = 36;    // Base pixel travel for card frame
-    const STIFFNESS = 0.065; // Ease-in acceleration (lower = heavier feel)
-    const DAMPING = 0.80;    // Ease-out glide smoothness
+    const MAX_TILT = 26;
+    const MAX_SHIFT = 38;
+    const STIFFNESS = 0.068; // Ease-in weight
+    const DAMPING = 0.80;    // Ease-out glide
 
     function clamp(val, min, max) {
       return Math.max(min, Math.min(max, val));
     }
 
+    function renderCard(index) {
+      const card = MAJOR_ARCANA[index];
+      cardNumeral.textContent = card.numeral;
+      cardTitle.textContent = card.title;
+      innerEmblem.textContent = card.emblem;
+      secretSigil.textContent = card.sigil;
+      secretText.textContent = card.secret;
+      innerSky.style.background = card.sky;
+      tarotCard.classList.toggle('revealed', card.unlocked);
+      revealHoldFrames = 0;
+      updateHud();
+    }
+
+    function updateHud() {
+      const unlockedCount = MAJOR_ARCANA.filter(c => c.unlocked).length;
+      const currentCard = MAJOR_ARCANA[currentIndex];
+      revealStatus.textContent = currentCard.unlocked
+        ? `✦ Sigil Awakened (${unlockedCount} / ${MAJOR_ARCANA.length})`
+        : `Tilt to uncover sigil (${unlockedCount} / ${MAJOR_ARCANA.length})`;
+    }
+
+    // Vertical Swipe Navigation (direction: 1 = swipe up / next, -1 = swipe down / prev)
+    function changeCard(direction) {
+      if (isAnimatingSwipe) return;
+      isAnimatingSwipe = true;
+
+      const exitY = direction > 0 ? -90 : 90;
+      const enterY = direction > 0 ? 90 : -90;
+
+      deckSlot.style.opacity = '0';
+      deckSlot.style.transform = `translate3d(0, ${exitY}px, 0) scale(0.95)`;
+
+      setTimeout(() => {
+        currentIndex = (currentIndex + direction + MAJOR_ARCANA.length) % MAJOR_ARCANA.length;
+        renderCard(currentIndex);
+
+        // Jump silently to opposite side before sliding in
+        deckSlot.style.transition = 'none';
+        deckSlot.style.transform = `translate3d(0, ${enterY}px, 0) scale(0.95)`;
+        void deckSlot.offsetWidth; // Force reflow
+
+        deckSlot.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease';
+        deckSlot.style.opacity = '1';
+        deckSlot.style.transform = 'translate3d(0, 0, 0) scale(1)';
+
+        setTimeout(() => { isAnimatingSwipe = false; }, 340);
+      }, 210);
+    }
+
+    // Touch gesture handling: distinguish quick vertical swipe vs. slow tilt drag
+    let touchStartX = 0, touchStartY = 0, touchStartTime = 0;
+
+    window.addEventListener('touchstart', (e) => {
+      if (!e.touches[0]) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchStartTime = performance.now();
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (!e.touches[0] || gyroActive) return;
+      const normX = (e.touches[0].clientX / window.innerWidth) * 2 - 1;
+      const normY = (e.touches[0].clientY / window.innerHeight) * 2 - 1;
+      targetX = clamp(normX, -1, 1) * MAX_SHIFT;
+      targetY = clamp(normY, -1, 1) * MAX_SHIFT;
+    }, { passive: true });
+
+    window.addEventListener('touchend', (e) => {
+      if (!e.changedTouches[0]) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      const dt = performance.now() - touchStartTime;
+
+      // Vertical swipe threshold: > 48px vertical travel & mostly vertical
+      if (Math.abs(dy) > 48 && Math.abs(dy) > Math.abs(dx) * 1.3 && dt < 650) {
+        changeCard(dy < 0 ? 1 : -1); // Swipe up = next card, swipe down = previous card
+      }
+    });
+
+    // Desktop fallbacks: mouse move, wheel scroll, and Up/Down arrow keys
+    window.addEventListener('mousemove', (e) => {
+      if (gyroActive) return;
+      const normX = (e.clientX / window.innerWidth) * 2 - 1;
+      const normY = (e.clientY / window.innerHeight) * 2 - 1;
+      targetX = clamp(normX, -1, 1) * MAX_SHIFT;
+      targetY = clamp(normY, -1, 1) * MAX_SHIFT;
+    });
+
+    let wheelLock = false;
+    window.addEventListener('wheel', (e) => {
+      if (wheelLock || Math.abs(e.deltaY) < 25) return;
+      wheelLock = true;
+      changeCard(e.deltaY > 0 ? 1 : -1);
+      setTimeout(() => { wheelLock = false; }, 450);
+    }, { passive: true });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp') changeCard(-1);
+      if (e.key === 'ArrowDown') changeCard(1);
+    });
+
+    // iOS Gyroscope Handler
     function handleOrientation(event) {
       if (event.beta === null || event.gamma === null) return;
-
       if (baseBeta === null) {
         baseBeta = event.beta;
         baseGamma = event.gamma;
       }
-
       const deltaGamma = clamp(event.gamma - baseGamma, -MAX_TILT, MAX_TILT);
       const deltaBeta = clamp(event.beta - baseBeta, -MAX_TILT, MAX_TILT);
 
@@ -206,21 +442,8 @@
       targetY = (deltaBeta / MAX_TILT) * MAX_SHIFT;
     }
 
-    function handlePointerMove(clientX, clientY) {
-      const normX = (clientX / window.innerWidth) * 2 - 1;
-      const normY = (clientY / window.innerHeight) * 2 - 1;
-
-      targetX = clamp(normX, -1, 1) * MAX_SHIFT;
-      targetY = clamp(normY, -1, 1) * MAX_SHIFT;
-    }
-
-    window.addEventListener('mousemove', (e) => handlePointerMove(e.clientX, e.clientY));
-    window.addEventListener('touchmove', (e) => {
-      if (e.touches[0]) handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
-    });
-
+    // Main 60fps Parallax + Foil + Reveal Detection Loop
     function animate() {
-      // Spring-damped interpolation for ease-in and ease-out delay
       const forceX = (targetX - currentX) * STIFFNESS;
       const forceY = (targetY - currentY) * STIFFNESS;
 
@@ -230,32 +453,57 @@
       currentX += velX;
       currentY += velY;
 
-      // Subtle 3D rotation matching tilt direction
-      const rotY = (currentX / MAX_SHIFT) * 10;
-      const rotX = -(currentY / MAX_SHIFT) * 10;
+      const rotY = (currentX / MAX_SHIFT) * 11;
+      const rotX = -(currentY / MAX_SHIFT) * 11;
 
-      // 1. Background behind card drifts slowly opposite
+      // 1. Outer background
       ambientBg.style.transform =
         `translate3d(${(-currentX * 0.45).toFixed(2)}px, ${(-currentY * 0.45).toFixed(2)}px, 0)`;
 
-      // 2. Card frame floats and tilts in 3D
+      // 2. Tarot card 3D float
       tarotCard.style.transform =
-        `translate3d(${(currentX * 0.65).toFixed(2)}px, ${(currentY * 0.65).toFixed(2)}px, 0) ` +
+        `translate3d(${(currentX * 0.6).toFixed(2)}px, ${(currentY * 0.6).toFixed(2)}px, 0) ` +
         `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
 
-      // 3. Inside the card window: layers separate by depth
+      // 3. Inner shadowbox layers
       innerSky.style.transform =
-        `translate3d(${(-currentX * 0.4).toFixed(2)}px, ${(-currentY * 0.4).toFixed(2)}px, 0)`;
+        `translate3d(${(-currentX * 0.45).toFixed(2)}px, ${(-currentY * 0.45).toFixed(2)}px, 0)`;
 
       innerSecret.style.transform =
-        `translate3d(${(-currentX * 0.15).toFixed(2)}px, ${(-currentY * 0.15).toFixed(2)}px, 0)`;
+        `translate3d(${(-currentX * 0.25).toFixed(2)}px, ${(-currentY * 0.25).toFixed(2)}px, 0)`;
 
-      // Foreground emblem shifts forward so tilting peeks behind it
+      // Emblem slides aside to expose the secret behind it
+      const emblemX = currentX * 1.25;
+      const emblemY = currentY * 1.25;
       innerEmblem.style.transform =
-        `translate3d(${(currentX * 0.85).toFixed(2)}px, ${(currentY * 0.85).toFixed(2)}px, 0)`;
+        `translate3d(${emblemX.toFixed(2)}px, ${emblemY.toFixed(2)}px, 0)`;
+
+      // 4. Holographic foil sheen sweeps diagonally across card
+      const foilShiftX = currentX * 2.2;
+      const foilShiftY = currentY * 2.2;
+      const tiltIntensity = Math.min(1, Math.hypot(currentX, currentY) / MAX_SHIFT);
+      foilGlint.style.transform =
+        `translate3d(${foilShiftX.toFixed(2)}px, ${foilShiftY.toFixed(2)}px, 0)`;
+      foilGlint.style.opacity = (0.25 + tiltIntensity * 0.75).toFixed(2);
+
+      // 5. Check if player tilted far enough to uncover the hidden sigil
+      const separation = Math.hypot(emblemX - (-currentX * 0.25), emblemY - (-currentY * 0.25));
+      const activeCard = MAJOR_ARCANA[currentIndex];
+      if (!activeCard.unlocked && separation > REVEAL_DISTANCE) {
+        revealHoldFrames++;
+        if (revealHoldFrames >= REVEAL_FRAMES_NEEDED) {
+          activeCard.unlocked = true;
+          tarotCard.classList.add('revealed');
+          updateHud();
+        }
+      } else {
+        revealHoldFrames = Math.max(0, revealHoldFrames - 1);
+      }
 
       requestAnimationFrame(animate);
     }
+
+    renderCard(currentIndex);
     animate();
 
     startBtn.addEventListener('click', async () => {
@@ -267,17 +515,20 @@
         try {
           const response = await DeviceOrientationEvent.requestPermission();
           if (response === 'granted') {
+            gyroActive = true;
             window.addEventListener('deviceorientation', handleOrientation);
-            status.textContent = 'Tilt phone to peer behind the emblem • Tap to recenter';
+            startBtn.textContent = 'Recenter Tilt';
+            status.textContent = 'Swipe ↑/↓ to flip cards • Tilt to uncover sigils';
           } else {
-            status.textContent = 'Motion denied — drag finger across screen';
+            status.textContent = 'Motion denied — swipe ↑/↓ & drag slowly to tilt';
           }
         } catch (err) {
-          status.textContent = 'HTTPS required — drag finger to preview';
+          status.textContent = 'HTTPS required — swipe ↑/↓ or drag to test';
         }
       } else {
+        gyroActive = true;
         window.addEventListener('deviceorientation', handleOrientation);
-        status.textContent = 'Tilt or move pointer to peer behind the emblem';
+        status.textContent = 'Swipe ↑/↓ or scroll • Move pointer/tilt to uncover';
       }
     });
   </script>
