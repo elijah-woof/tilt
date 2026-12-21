@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Major Arcana — Starry Sky & Honey Parallax</title>
+  <title>Major Arcana — Starry Sky, Deck Drawer & Shuffle</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -49,7 +49,7 @@
       z-index: 0;
     }
 
-    /* 1B. Closer Bright Twinkling Stars Layer (shifts faster for depth) */
+    /* 1B. Closer Bright Twinkling Stars Layer */
     .star-sky-near {
       position: fixed;
       inset: -110px;
@@ -76,18 +76,80 @@
       100% { opacity: 0.68; }
     }
 
-    /* Deck wrapper handles vertical swipe transitions */
+    /* 1C. Shooting Stars Layer */
+    .shooting-star-layer {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .shooting-star {
+      position: absolute;
+      width: 130px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255, 248, 225, 0.95), rgba(195, 220, 255, 0.45), transparent);
+      border-radius: 999px;
+      filter: drop-shadow(0 0 6px rgba(255, 244, 210, 0.85));
+      opacity: 0;
+      transform-origin: left center;
+      animation: meteorStreak var(--dur, 1.1s) cubic-bezier(0.15, 0.6, 0.35, 1) forwards;
+    }
+
+    .shooting-star::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: -1.5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #fffdf5;
+      box-shadow: 0 0 10px 2px rgba(255, 244, 210, 0.9);
+    }
+
+    @keyframes meteorStreak {
+      0% {
+        opacity: 0;
+        transform: rotate(var(--angle, 32deg)) translateX(0) scaleX(0.3);
+      }
+      15% {
+        opacity: 1;
+        scale: 1;
+      }
+      80% {
+        opacity: 0.85;
+      }
+      100% {
+        opacity: 0;
+        transform: rotate(var(--angle, 32deg)) translateX(-460px) scaleX(1.15);
+      }
+    }
+
+    /* Deck wrapper handles vertical swipe & shuffle transitions */
     .deck-slot {
       position: relative;
       z-index: 2;
       transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
     }
 
+    .deck-slot.shuffling {
+      animation: shuffleSpin 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes shuffleSpin {
+      0% { transform: scale(1) rotate(0deg); }
+      40% { transform: scale(0.86) rotate(-7deg) translateY(-18px); opacity: 0.65; }
+      75% { transform: scale(1.04) rotate(4deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); }
+    }
+
     /* 2. Larger Floating Tarot Card Frame */
     .tarot-card {
       position: relative;
       width: min(324px, 84vw);
-      height: min(536px, 68dvh);
+      height: min(526px, 66dvh);
       border-radius: 24px;
       padding: 16px;
       background: linear-gradient(145deg, #1e1a2b, #110f19);
@@ -156,7 +218,7 @@
       color: rgba(243, 210, 138, 0.94);
     }
 
-    /* 3C. Larger Viscous Honey-Suspended Astrology Medallion */
+    /* 3C. Viscous Honey-Suspended Astrology Medallion */
     .inner-emblem {
       position: relative;
       width: 144px;
@@ -216,10 +278,11 @@
       text-transform: uppercase;
     }
 
+    /* HUD & Action Bar */
     .hud {
       position: relative;
       z-index: 3;
-      margin-top: 16px;
+      margin-top: 14px;
       text-align: center;
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
@@ -234,33 +297,188 @@
       background: rgba(201, 162, 85, 0.14);
       border: 1px solid rgba(201, 162, 85, 0.35);
       color: #e6c27a;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
 
     button {
-      display: block;
-      margin: 0 auto;
-      padding: 10px 20px;
-      font-size: 0.88rem;
+      padding: 9px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.84rem;
       font-weight: 600;
       border: 1px solid #c9a255;
       border-radius: 999px;
-      background: rgba(18, 16, 30, 0.9);
+      background: rgba(18, 16, 30, 0.92);
       color: #f3e9d2;
       cursor: pointer;
+      transition: transform 0.15s ease, background 0.25s ease, opacity 0.25s ease;
+    }
+
+    button:active {
+      transform: scale(0.96);
+    }
+
+    button.shuffle-ready {
+      background: linear-gradient(135deg, #c9a255, #e6c27a);
+      color: #120f1c;
+      box-shadow: 0 0 18px rgba(230, 194, 122, 0.45);
+    }
+
+    button:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
     }
 
     .hint {
       margin-top: 7px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       color: #938ca3;
+    }
+
+    /* 4. Slide-Up Deck Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 5, 10, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 10;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .deck-drawer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 76dvh;
+      max-width: 540px;
+      margin: 0 auto;
+      background: linear-gradient(180deg, #161324 0%, #0b0a12 100%);
+      border-top: 1.5px solid #c9a255;
+      border-radius: 24px 24px 0 0;
+      box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.85);
+      transform: translateY(102%);
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 11;
+      display: flex;
+      flex-direction: column;
+      touch-action: pan-y;
+    }
+
+    .deck-drawer.open {
+      transform: translateY(0);
+    }
+
+    .drawer-header {
+      padding: 16px 20px 12px;
+      border-bottom: 1px solid rgba(201, 162, 85, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-title {
+      font-size: 0.95rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f3d28a;
+    }
+
+    .drawer-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .drawer-actions button {
+      padding: 6px 12px;
+      font-size: 0.75rem;
+    }
+
+    .drawer-grid {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .mini-card {
+      border-radius: 12px;
+      padding: 10px 8px;
+      background: rgba(26, 22, 40, 0.85);
+      border: 1px solid rgba(201, 162, 85, 0.28);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.2s ease;
+    }
+
+    .mini-card.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
+    }
+
+    .mini-card.awakened {
+      background: linear-gradient(145deg, rgba(46, 38, 77, 0.92), rgba(24, 20, 42, 0.95));
+      border-color: #e6c27a;
+    }
+
+    .mini-num {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      color: #c9a255;
+    }
+
+    .mini-glyph {
+      font-size: 1.5rem;
+      margin: 4px 0;
+      color: #f6d794;
+    }
+
+    .mini-card:not(.awakened) .mini-glyph {
+      opacity: 0.45;
+    }
+
+    .mini-name {
+      font-size: 0.7rem;
+      color: #f3e9d2;
+      line-height: 1.2;
+    }
+
+    .mini-clue {
+      margin-top: 5px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #ffe299;
+    }
+
+    .mini-card:not(.awakened) .mini-clue {
+      color: #777087;
     }
   </style>
 </head>
 <body>
 
-  <!-- Two-layer starry night sky -->
+  <!-- Starry Sky + Shooting Stars -->
   <div class="star-sky-far" id="starSkyFar"></div>
   <div class="star-sky-near" id="starSkyNear"></div>
+  <div class="shooting-star-layer" id="shootingStarLayer"></div>
 
   <div class="deck-slot" id="deckSlot">
     <div class="tarot-card" id="tarotCard">
@@ -287,240 +505,61 @@
   </div>
 
   <div class="hud">
-    <div class="progress-pill" id="revealStatus">Tilt to drift emblem (0 / 22)</div>
-    <button id="startBtn">Awaken Deck (Enable Tilt)</button>
-    <p class="hint" id="status">Swipe ↑/↓ through all 22 cards • Hold tilt to drift emblem</p>
+    <div class="progress-pill" id="revealStatus">Card 1 of 22 • Sigils (0 / 22)</div>
+    <div class="btn-row">
+      <button id="startBtn">Awaken Tilt</button>
+      <button id="drawerBtn">Deck Drawer</button>
+      <button id="shuffleBtn" disabled title="Awaken all 22 sigils to unlock shuffle">🔒 Shuffle</button>
+    </div>
+    <p class="hint" id="status">Swipe ↑/↓ through 22 cards • Tilt to drift emblem</p>
   </div>
+
+  <!-- Slide-Up Deck Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="deck-drawer" id="deckDrawer" aria-label="Major Arcana Deck Drawer">
+    <div class="drawer-header">
+      <span class="drawer-title" id="drawerCount">Major Arcana (0 / 22)</span>
+      <div class="drawer-actions">
+        <button id="awakenAllBtn" title="Quickly awaken all cards to test shuffle">Awaken All</button>
+        <button id="closeDrawerBtn">Close</button>
+      </div>
+    </div>
+    <div class="drawer-grid" id="drawerGrid"></div>
+  </aside>
 
   <script>
     const MAJOR_ARCANA = [
-      {
-        numeral: '0',
-        title: 'The Fool',
-        glyph: '♅',
-        sign: 'Uranus',
-        sigil: '✦ 0 • AIR ✦',
-        secret: 'STEP OFF THE EDGE',
-        sky: 'radial-gradient(circle at 50% 35%, #3d5a73 0%, #162230 65%, #0b1017 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'I',
-        title: 'The Magician',
-        glyph: '☿',
-        sign: 'Mercury',
-        sigil: '✦ I • SPARK ✦',
-        secret: 'AS ABOVE SO BELOW',
-        sky: 'radial-gradient(circle at 50% 35%, #6b3b2a 0%, #261614 65%, #120b0a 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'II',
-        title: 'The High Priestess',
-        glyph: '☾',
-        sign: 'Moon',
-        sigil: '✦ II • VEIL ✦',
-        secret: 'SILENCE HOLDS THE WORD',
-        sky: 'radial-gradient(circle at 50% 35%, #264873 0%, #111e36 65%, #090e1a 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'III',
-        title: 'The Empress',
-        glyph: '♀',
-        sign: 'Venus',
-        sigil: '✦ III • BLOOM ✦',
-        secret: 'THE GARDEN REMEMBERS',
-        sky: 'radial-gradient(circle at 50% 35%, #2e5e46 0%, #13261d 65%, #0a140f 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'IV',
-        title: 'The Emperor',
-        glyph: '♈',
-        sign: 'Aries',
-        sigil: '✦ IV • THRONE ✦',
-        secret: 'STONE AND FLAME',
-        sky: 'radial-gradient(circle at 50% 35%, #6e2929 0%, #291113 65%, #140809 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'V',
-        title: 'The Hierophant',
-        glyph: '♉',
-        sign: 'Taurus',
-        sigil: '✦ V • KEY ✦',
-        secret: 'TWO PILLARS GUARD THE GATE',
-        sky: 'radial-gradient(circle at 50% 35%, #59442a 0%, #241b13 65%, #120d09 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'VI',
-        title: 'The Lovers',
-        glyph: '♊',
-        sign: 'Gemini',
-        sigil: '✦ VI • TWIN ✦',
-        secret: 'ONE CHOICE DIVIDES THE PATH',
-        sky: 'radial-gradient(circle at 50% 35%, #5c3663 0%, #241529 65%, #120a14 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'VII',
-        title: 'The Chariot',
-        glyph: '♋',
-        sign: 'Cancer',
-        sigil: '✦ VII • REINS ✦',
-        secret: 'WILL STEERS THE NIGHT',
-        sky: 'radial-gradient(circle at 50% 35%, #2f4f66 0%, #15222e 65%, #0b1117 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'VIII',
-        title: 'Strength',
-        glyph: '♌',
-        sign: 'Leo',
-        sigil: '✦ VIII • MANE ✦',
-        secret: 'GENTLE HANDS TAME THE LION',
-        sky: 'radial-gradient(circle at 50% 35%, #734c22 0%, #2b1c0f 65%, #140d07 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'IX',
-        title: 'The Hermit',
-        glyph: '♍',
-        sign: 'Virgo',
-        sigil: '✦ IX • LANTERN ✦',
-        secret: 'A SINGLE STAR LIGHTS THE SNOW',
-        sky: 'radial-gradient(circle at 50% 35%, #374354 0%, #181e26 65%, #0d1014 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'X',
-        title: 'Wheel of Fortune',
-        glyph: '♃',
-        sign: 'Jupiter',
-        sigil: '✦ X • AXIS ✦',
-        secret: 'WHAT RISES MUST TURN',
-        sky: 'radial-gradient(circle at 50% 35%, #463570 0%, #1b152e 65%, #0d0a17 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'XI',
-        title: 'Justice',
-        glyph: '♎',
-        sign: 'Libra',
-        sigil: '✦ XI • SCALE ✦',
-        secret: 'TRUTH WEIGHS FEATHERLIGHT',
-        sky: 'radial-gradient(circle at 50% 35%, #2d5955 0%, #132625 65%, #0a1413 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'XII',
-        title: 'The Hanged Man',
-        glyph: '♆',
-        sign: 'Neptune',
-        sigil: '✦ XII • HALO ✦',
-        secret: 'SURRENDER OPENS THE EYE',
-        sky: 'radial-gradient(circle at 50% 35%, #23496b 0%, #102030 65%, #081017 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'XIII',
-        title: 'Death',
-        glyph: '♏',
-        sign: 'Scorpio',
-        sigil: '✦ XIII • DAWN ✦',
-        secret: 'ASHES FEED THE NEW ROOT',
-        sky: 'radial-gradient(circle at 50% 35%, #3a2645 0%, #19111f 65%, #0d0910 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'XIV',
-        title: 'Temperance',
-        glyph: '♐',
-        sign: 'Sagittarius',
-        sigil: '✦ XIV • VESSEL ✦',
-        secret: 'FIRE AND WATER POUR AS ONE',
-        sky: 'radial-gradient(circle at 50% 35%, #32546e 0%, #152330 65%, #0b1117 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'XV',
-        title: 'The Devil',
-        glyph: '♑',
-        sign: 'Capricorn',
-        sigil: '✦ XV • CHAIN ✦',
-        secret: 'THE LOCK IS UNFASTENED',
-        sky: 'radial-gradient(circle at 50% 35%, #54222b 0%, #210e12 65%, #120709 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'XVI',
-        title: 'The Tower',
-        glyph: '♂',
-        sign: 'Mars',
-        sigil: '✦ XVI • BOLT ✦',
-        secret: 'LIGHTNING CLEARS THE CROWN',
-        sky: 'radial-gradient(circle at 50% 35%, #693226 0%, #261310 65%, #120908 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'XVII',
-        title: 'The Star',
-        glyph: '♒',
-        sign: 'Aquarius',
-        sigil: '✦ XVII • STREAM ✦',
-        secret: 'POUR HOPE INTO THE DARK',
-        sky: 'radial-gradient(circle at 50% 35%, #26566e 0%, #102430 65%, #081217 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'XVIII',
-        title: 'The Moon',
-        glyph: '♓',
-        sign: 'Pisces',
-        sigil: '✦ XVIII • TIDE ✦',
-        secret: 'FOLLOW THE SILVER PATH',
-        sky: 'radial-gradient(circle at 50% 35%, #3c2a6e 0%, #19152e 65%, #0e0c1a 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'XIX',
-        title: 'The Sun',
-        glyph: '☉',
-        sign: 'Sun',
-        sigil: '✦ XIX • RAY ✦',
-        secret: 'NOTHING HIDES AT NOON',
-        sky: 'radial-gradient(circle at 50% 35%, #785623 0%, #2e200e 65%, #171007 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'XX',
-        title: 'Judgement',
-        glyph: '♇',
-        sign: 'Pluto',
-        sigil: '✦ XX • CALL ✦',
-        secret: 'ANSWER YOUR TRUE NAME',
-        sky: 'radial-gradient(circle at 50% 35%, #4b3266 0%, #1e142b 65%, #0f0a14 100%)',
-        unlocked: false
-      },
-      {
-        numeral: 'XXI',
-        title: 'The World',
-        glyph: '♄',
-        sign: 'Saturn',
-        sigil: '✦ XXI • CROWN ✦',
-        secret: 'THE CIRCLE CLOSES',
-        sky: 'radial-gradient(circle at 50% 35%, #5c4928 0%, #241c11 65%, #120e08 100%)',
-        unlocked: false
-      }
+      { numeral: '0', title: 'The Fool', glyph: '♅', sign: 'Uranus', sigil: '✦ 0 • AIR ✦', secret: 'STEP OFF THE EDGE', sky: 'radial-gradient(circle at 50% 35%, #3d5a73 0%, #162230 65%, #0b1017 100%)', unlocked: false },
+      { numeral: 'I', title: 'The Magician', glyph: '☿', sign: 'Mercury', sigil: '✦ I • SPARK ✦', secret: 'AS ABOVE SO BELOW', sky: 'radial-gradient(circle at 50% 35%, #6b3b2a 0%, #261614 65%, #120b0a 100%)', unlocked: false },
+      { numeral: 'II', title: 'The High Priestess', glyph: '☾', sign: 'Moon', sigil: '✦ II • VEIL ✦', secret: 'SILENCE HOLDS THE WORD', sky: 'radial-gradient(circle at 50% 35%, #264873 0%, #111e36 65%, #090e1a 100%)', unlocked: false },
+      { numeral: 'III', title: 'The Empress', glyph: '♀', sign: 'Venus', sigil: '✦ III • BLOOM ✦', secret: 'THE GARDEN REMEMBERS', sky: 'radial-gradient(circle at 50% 35%, #2e5e46 0%, #13261d 65%, #0a140f 100%)', unlocked: false },
+      { numeral: 'IV', title: 'The Emperor', glyph: '♈', sign: 'Aries', sigil: '✦ IV • THRONE ✦', secret: 'STONE AND FLAME', sky: 'radial-gradient(circle at 50% 35%, #6e2929 0%, #291113 65%, #140809 100%)', unlocked: false },
+      { numeral: 'V', title: 'The Hierophant', glyph: '♉', sign: 'Taurus', sigil: '✦ V • KEY ✦', secret: 'TWO PILLARS GUARD THE GATE', sky: 'radial-gradient(circle at 50% 35%, #59442a 0%, #241b13 65%, #120d09 100%)', unlocked: false },
+      { numeral: 'VI', title: 'The Lovers', glyph: '♊', sign: 'Gemini', sigil: '✦ VI • TWIN ✦', secret: 'ONE CHOICE DIVIDES THE PATH', sky: 'radial-gradient(circle at 50% 35%, #5c3663 0%, #241529 65%, #120a14 100%)', unlocked: false },
+      { numeral: 'VII', title: 'The Chariot', glyph: '♋', sign: 'Cancer', sigil: '✦ VII • REINS ✦', secret: 'WILL STEERS THE NIGHT', sky: 'radial-gradient(circle at 50% 35%, #2f4f66 0%, #15222e 65%, #0b1117 100%)', unlocked: false },
+      { numeral: 'VIII', title: 'Strength', glyph: '♌', sign: 'Leo', sigil: '✦ VIII • MANE ✦', secret: 'GENTLE HANDS TAME THE LION', sky: 'radial-gradient(circle at 50% 35%, #734c22 0%, #2b1c0f 65%, #140d07 100%)', unlocked: false },
+      { numeral: 'IX', title: 'The Hermit', glyph: '♍', sign: 'Virgo', sigil: '✦ IX • LANTERN ✦', secret: 'A SINGLE STAR LIGHTS THE SNOW', sky: 'radial-gradient(circle at 50% 35%, #374354 0%, #181e26 65%, #0d1014 100%)', unlocked: false },
+      { numeral: 'X', title: 'Wheel of Fortune', glyph: '♃', sign: 'Jupiter', sigil: '✦ X • AXIS ✦', secret: 'WHAT RISES MUST TURN', sky: 'radial-gradient(circle at 50% 35%, #463570 0%, #1b152e 65%, #0d0a17 100%)', unlocked: false },
+      { numeral: 'XI', title: 'Justice', glyph: '♎', sign: 'Libra', sigil: '✦ XI • SCALE ✦', secret: 'TRUTH WEIGHS FEATHERLIGHT', sky: 'radial-gradient(circle at 50% 35%, #2d5955 0%, #132625 65%, #0a1413 100%)', unlocked: false },
+      { numeral: 'XII', title: 'The Hanged Man', glyph: '♆', sign: 'Neptune', sigil: '✦ XII • HALO ✦', secret: 'SURRENDER OPENS THE EYE', sky: 'radial-gradient(circle at 50% 35%, #23496b 0%, #102030 65%, #081017 100%)', unlocked: false },
+      { numeral: 'XIII', title: 'Death', glyph: '♏', sign: 'Scorpio', sigil: '✦ XIII • DAWN ✦', secret: 'ASHES FEED THE NEW ROOT', sky: 'radial-gradient(circle at 50% 35%, #3a2645 0%, #19111f 65%, #0d0910 100%)', unlocked: false },
+      { numeral: 'XIV', title: 'Temperance', glyph: '♐', sign: 'Sagittarius', sigil: '✦ XIV • VESSEL ✦', secret: 'FIRE AND WATER POUR AS ONE', sky: 'radial-gradient(circle at 50% 35%, #32546e 0%, #152330 65%, #0b1117 100%)', unlocked: false },
+      { numeral: 'XV', title: 'The Devil', glyph: '♑', sign: 'Capricorn', sigil: '✦ XV • CHAIN ✦', secret: 'THE LOCK IS UNFASTENED', sky: 'radial-gradient(circle at 50% 35%, #54222b 0%, #210e12 65%, #120709 100%)', unlocked: false },
+      { numeral: 'XVI', title: 'The Tower', glyph: '♂', sign: 'Mars', sigil: '✦ XVI • BOLT ✦', secret: 'LIGHTNING CLEARS THE CROWN', sky: 'radial-gradient(circle at 50% 35%, #693226 0%, #261310 65%, #120908 100%)', unlocked: false },
+      { numeral: 'XVII', title: 'The Star', glyph: '♒', sign: 'Aquarius', sigil: '✦ XVII • STREAM ✦', secret: 'POUR HOPE INTO THE DARK', sky: 'radial-gradient(circle at 50% 35%, #26566e 0%, #102430 65%, #081217 100%)', unlocked: false },
+      { numeral: 'XVIII', title: 'The Moon', glyph: '♓', sign: 'Pisces', sigil: '✦ XVIII • TIDE ✦', secret: 'FOLLOW THE SILVER PATH', sky: 'radial-gradient(circle at 50% 35%, #3c2a6e 0%, #19152e 65%, #0e0c1a 100%)', unlocked: false },
+      { numeral: 'XIX', title: 'The Sun', glyph: '☉', sign: 'Sun', sigil: '✦ XIX • RAY ✦', secret: 'NOTHING HIDES AT NOON', sky: 'radial-gradient(circle at 50% 35%, #785623 0%, #2e200e 65%, #171007 100%)', unlocked: false },
+      { numeral: 'XX', title: 'Judgement', glyph: '♇', sign: 'Pluto', sigil: '✦ XX • CALL ✦', secret: 'ANSWER YOUR TRUE NAME', sky: 'radial-gradient(circle at 50% 35%, #4b3266 0%, #1e142b 65%, #0f0a14 100%)', unlocked: false },
+      { numeral: 'XXI', title: 'The World', glyph: '♄', sign: 'Saturn', sigil: '✦ XXI • CROWN ✦', secret: 'THE CIRCLE CLOSES', sky: 'radial-gradient(circle at 50% 35%, #5c4928 0%, #241c11 65%, #120e08 100%)', unlocked: false }
     ];
 
     let currentIndex = 0;
     let isAnimatingSwipe = false;
+    let isDrawerOpen = false;
 
     const starSkyFar = document.getElementById('starSkyFar');
     const starSkyNear = document.getElementById('starSkyNear');
+    const shootingStarLayer = document.getElementById('shootingStarLayer');
     const deckSlot = document.getElementById('deckSlot');
     const tarotCard = document.getElementById('tarotCard');
     const cardNumeral = document.getElementById('cardNumeral');
@@ -535,31 +574,56 @@
     const foilGlint = document.getElementById('foilGlint');
     const revealStatus = document.getElementById('revealStatus');
     const startBtn = document.getElementById('startBtn');
+    const drawerBtn = document.getElementById('drawerBtn');
+    const shuffleBtn = document.getElementById('shuffleBtn');
     const status = document.getElementById('status');
 
-    // Normalized tilt vector (-1 to 1)
-    let tiltNormX = 0, tiltNormY = 0;
+    // Drawer elements
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    const deckDrawer = document.getElementById('deckDrawer');
+    const drawerCount = document.getElementById('drawerCount');
+    const drawerGrid = document.getElementById('drawerGrid');
+    const awakenAllBtn = document.getElementById('awakenAllBtn');
+    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
 
-    // Card frame & starry sky spring state
+    // Shooting Star Spawner
+    function spawnShootingStar() {
+      const meteor = document.createElement('div');
+      meteor.className = 'shooting-star';
+
+      const startX = 25 + Math.random() * 75; // vw (upper-right to mid sky)
+      const startY = 4 + Math.random() * 42;  // vh
+      const angle = 22 + Math.random() * 24;  // deg downward-left streak
+      const duration = 0.85 + Math.random() * 0.65;
+
+      meteor.style.left = `${startX}vw`;
+      meteor.style.top = `${startY}vh`;
+      meteor.style.setProperty('--angle', `${-angle}deg`);
+      meteor.style.setProperty('--dur', `${duration.toFixed(2)}s`);
+
+      shootingStarLayer.appendChild(meteor);
+      setTimeout(() => meteor.remove(), duration * 1000 + 100);
+
+      // Schedule next shooting star at a natural irregular interval (2.2s - 5.5s)
+      setTimeout(spawnShootingStar, 2200 + Math.random() * 3300);
+    }
+    setTimeout(spawnShootingStar, 1200);
+
+    // Physics state
+    let tiltNormX = 0, tiltNormY = 0;
     let cardX = 0, cardY = 0;
     let cardVelX = 0, cardVelY = 0;
-
-    // Emblem viscous "honey" gravity state
     let emblemX = 0, emblemY = 0;
     let emblemVelX = 0, emblemVelY = 0;
-
     let baseBeta = null, baseGamma = null;
     let gyroActive = false;
 
-    // Secret reveal hold timer
     let revealHoldFrames = 0;
-    const REVEAL_DISTANCE = 54;      // Scaled for larger card & emblem
+    const REVEAL_DISTANCE = 54;
     const REVEAL_FRAMES_NEEDED = 32;
 
     const MAX_TILT = 26;
     const CARD_MAX_SHIFT = 36;
-
-    // Honey physics constants scaled for larger card window
     const HONEY_ACCEL = 0.46;
     const HONEY_DRAG = 0.885;
     const EMBLEM_BOUND_X = 80;
@@ -591,14 +655,107 @@
 
     function updateHud() {
       const unlockedCount = MAJOR_ARCANA.filter(c => c.unlocked).length;
+      const allAwakened = unlockedCount === MAJOR_ARCANA.length;
       const currentCard = MAJOR_ARCANA[currentIndex];
+
       revealStatus.textContent = currentCard.unlocked
-        ? `✦ ${currentCard.title} Awakened (${unlockedCount} / ${MAJOR_ARCANA.length})`
-        : `Card ${currentIndex + 1} of 22 • Sigils (${unlockedCount} / ${MAJOR_ARCANA.length})`;
+        ? `✦ ${currentCard.title} Awakened (${unlockedCount} / 22)`
+        : `Card ${currentIndex + 1} of 22 • Sigils (${unlockedCount} / 22)`;
+
+      drawerCount.textContent = `Major Arcana (${unlockedCount} / 22)`;
+
+      if (allAwakened) {
+        shuffleBtn.disabled = false;
+        shuffleBtn.classList.add('shuffle-ready');
+        shuffleBtn.textContent = '✦ Shuffle Deck';
+        shuffleBtn.title = 'Shuffle all 22 awakened cards';
+      } else {
+        shuffleBtn.disabled = true;
+        shuffleBtn.classList.remove('shuffle-ready');
+        shuffleBtn.textContent = `🔒 Shuffle (${unlockedCount}/22)`;
+      }
+
+      if (isDrawerOpen) renderDrawerGrid();
     }
 
+    // Build / Refresh the 22-Card Drawer Grid
+    function renderDrawerGrid() {
+      drawerGrid.innerHTML = '';
+      MAJOR_ARCANA.forEach((card, idx) => {
+        const item = document.createElement('div');
+        item.className = 'mini-card' +
+          (card.unlocked ? ' awakened' : '') +
+          (idx === currentIndex ? ' active' : '');
+
+        item.innerHTML = `
+          <div class="mini-num">${card.numeral}</div>
+          <div class="mini-glyph">${card.glyph}</div>
+          <div class="mini-name">${card.title}</div>
+          <div class="mini-clue">${card.unlocked ? card.secret : 'Locked Sigil'}</div>
+        `;
+
+        item.addEventListener('click', () => {
+          currentIndex = idx;
+          renderCard(currentIndex);
+          closeDrawer();
+        });
+
+        drawerGrid.appendChild(item);
+      });
+    }
+
+    function openDrawer() {
+      isDrawerOpen = true;
+      renderDrawerGrid();
+      drawerBackdrop.classList.add('open');
+      deckDrawer.classList.add('open');
+    }
+
+    function closeDrawer() {
+      isDrawerOpen = false;
+      drawerBackdrop.classList.remove('open');
+      deckDrawer.classList.remove('open');
+    }
+
+    drawerBtn.addEventListener('click', openDrawer);
+    revealStatus.addEventListener('click', openDrawer);
+    closeDrawerBtn.addEventListener('click', closeDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    // Helper to test full-deck shuffle immediately
+    awakenAllBtn.addEventListener('click', () => {
+      MAJOR_ARCANA.forEach(c => c.unlocked = true);
+      tarotCard.classList.add('revealed');
+      updateHud();
+    });
+
+    // Fisher-Yates Shuffle once all 22 cards are awakened
+    shuffleBtn.addEventListener('click', () => {
+      if (shuffleBtn.disabled || isAnimatingSwipe) return;
+      isAnimatingSwipe = true;
+
+      deckSlot.classList.remove('shuffling');
+      void deckSlot.offsetWidth;
+      deckSlot.classList.add('shuffling');
+
+      setTimeout(() => {
+        for (let i = MAJOR_ARCANA.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [MAJOR_ARCANA[i], MAJOR_ARCANA[j]] = [MAJOR_ARCANA[j], MAJOR_ARCANA[i]];
+        }
+        currentIndex = 0;
+        renderCard(currentIndex);
+        status.textContent = 'Deck shuffled! Swipe ↑/↓ to draw your reading';
+      }, 240);
+
+      setTimeout(() => {
+        deckSlot.classList.remove('shuffling');
+        isAnimatingSwipe = false;
+      }, 580);
+    });
+
     function changeCard(direction) {
-      if (isAnimatingSwipe) return;
+      if (isAnimatingSwipe || isDrawerOpen) return;
       isAnimatingSwipe = true;
 
       const exitY = direction > 0 ? -110 : 110;
@@ -626,20 +783,20 @@
     let touchStartX = 0, touchStartY = 0, touchStartTime = 0;
 
     window.addEventListener('touchstart', (e) => {
-      if (!e.touches[0]) return;
+      if (!e.touches[0] || isDrawerOpen) return;
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
       touchStartTime = performance.now();
     }, { passive: true });
 
     window.addEventListener('touchmove', (e) => {
-      if (!e.touches[0] || gyroActive) return;
+      if (!e.touches[0] || gyroActive || isDrawerOpen) return;
       tiltNormX = clamp((e.touches[0].clientX / window.innerWidth) * 2 - 1, -1, 1);
       tiltNormY = clamp((e.touches[0].clientY / window.innerHeight) * 2 - 1, -1, 1);
     }, { passive: true });
 
     window.addEventListener('touchend', (e) => {
-      if (!e.changedTouches[0]) return;
+      if (!e.changedTouches[0] || isDrawerOpen) return;
       const dx = e.changedTouches[0].clientX - touchStartX;
       const dy = e.changedTouches[0].clientY - touchStartY;
       const dt = performance.now() - touchStartTime;
@@ -650,20 +807,22 @@
     });
 
     window.addEventListener('mousemove', (e) => {
-      if (gyroActive) return;
+      if (gyroActive || isDrawerOpen) return;
       tiltNormX = clamp((e.clientX / window.innerWidth) * 2 - 1, -1, 1);
       tiltNormY = clamp((e.clientY / window.innerHeight) * 2 - 1, -1, 1);
     });
 
     let wheelLock = false;
     window.addEventListener('wheel', (e) => {
-      if (wheelLock || Math.abs(e.deltaY) < 25) return;
+      if (isDrawerOpen || wheelLock || Math.abs(e.deltaY) < 25) return;
       wheelLock = true;
       changeCard(e.deltaY > 0 ? 1 : -1);
       setTimeout(() => { wheelLock = false; }, 450);
     }, { passive: true });
 
     window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && isDrawerOpen) closeDrawer();
+      if (isDrawerOpen) return;
       if (e.key === 'ArrowUp') changeCard(-1);
       if (e.key === 'ArrowDown') changeCard(1);
     });
@@ -693,19 +852,16 @@
       const rotY = (cardX / CARD_MAX_SHIFT) * 10;
       const rotX = -(cardY / CARD_MAX_SHIFT) * 10;
 
-      // 1. Two-plane starry sky parallax behind the card
       starSkyFar.style.transform =
         `translate3d(${(-cardX * 0.35).toFixed(2)}px, ${(-cardY * 0.35).toFixed(2)}px, 0)`;
 
       starSkyNear.style.transform =
         `translate3d(${(-cardX * 0.85).toFixed(2)}px, ${(-cardY * 0.85).toFixed(2)}px, 0)`;
 
-      // 2. Tarot card 3D float
       tarotCard.style.transform =
         `translate3d(${(cardX * 0.55).toFixed(2)}px, ${(cardY * 0.55).toFixed(2)}px, 0) ` +
         `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
 
-      // 3. Inner shadowbox layers
       innerSky.style.transform =
         `translate3d(${(-cardX * 0.45).toFixed(2)}px, ${(-cardY * 0.45).toFixed(2)}px, 0)`;
 
@@ -714,7 +870,7 @@
       innerSecret.style.transform =
         `translate3d(${secretX.toFixed(2)}px, ${secretY.toFixed(2)}px, 0)`;
 
-      // 4. Honey Gravity Physics for the Astrology Emblem
+      // Honey Gravity Physics for the Astrology Emblem
       const gravX = Math.abs(tiltNormX) > 0.06 ? tiltNormX * HONEY_ACCEL : 0;
       const gravY = Math.abs(tiltNormY) > 0.06 ? tiltNormY * HONEY_ACCEL : 0;
 
@@ -743,7 +899,7 @@
       innerEmblem.style.transform =
         `translate3d(${emblemX.toFixed(2)}px, ${emblemY.toFixed(2)}px, 0)`;
 
-      // 5. Holographic foil sheen sweeps across card
+      // Holographic foil sheen
       const foilShiftX = cardX * 2.2;
       const foilShiftY = cardY * 2.2;
       const tiltIntensity = Math.min(1, Math.hypot(cardX, cardY) / CARD_MAX_SHIFT);
@@ -751,7 +907,7 @@
         `translate3d(${foilShiftX.toFixed(2)}px, ${foilShiftY.toFixed(2)}px, 0)`;
       foilGlint.style.opacity = (0.25 + tiltIntensity * 0.75).toFixed(2);
 
-      // 6. Reveal detection once emblem uncovers the secret sigil
+      // Reveal detection
       const separation = Math.hypot(emblemX - secretX, emblemY - secretY);
       const activeCard = MAJOR_ARCANA[currentIndex];
       if (!activeCard.unlocked && separation > REVEAL_DISTANCE) {
