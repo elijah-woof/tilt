@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Le Mat — Deep 2.5D Shadowbox Motion</title>
+  <title>Le Mat — Refined Creepy Tarot de Marseille</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -18,13 +18,14 @@
       font-family: Georgia, "Times New Roman", serif;
       overflow: hidden;
       touch-action: none;
-      perspective: 1100px;
+      perspective: 1200px;
       user-select: none;
     }
 
+    /* Ambient Starry Sky */
     .star-sky-far {
       position: fixed;
-      inset: -110px;
+      inset: -90px;
       background:
         radial-gradient(ellipse at 25% 20%, rgba(58, 34, 48, 0.35), transparent 55%),
         radial-gradient(ellipse at 78% 80%, rgba(24, 42, 54, 0.35), transparent 55%),
@@ -42,17 +43,20 @@
       z-index: 2;
     }
 
+    /* Distressed Tarot de Marseille Card Frame */
     .tarot-card {
       position: relative;
       width: min(326px, 84vw);
-      height: min(540px, 70dvh);
-      border-radius: 18px;
-      padding: 14px;
-      background: linear-gradient(155deg, #241e18, #120f0c);
+      height: min(544px, 72dvh);
+      border-radius: 16px;
+      padding: 12px;
+      background:
+        radial-gradient(circle at 50% 50%, #261f18 0%, #14100c 100%);
       border: 2px solid #b89558;
       box-shadow:
-        0 34px 75px rgba(0, 0, 0, 0.92),
-        inset 0 0 18px rgba(0, 0, 0, 0.85);
+        0 34px 75px rgba(0, 0, 0, 0.94),
+        inset 0 0 0 2px #120e0a,
+        inset 0 0 18px rgba(0, 0, 0, 0.9);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -60,30 +64,41 @@
       transform-style: preserve-3d;
     }
 
+    /* Top Marseille Numeral Cartouche */
     .card-header {
-      text-align: center;
-      font-size: 0.78rem;
-      letter-spacing: 0.32em;
-      color: #cbb07a;
-      padding-bottom: 6px;
-      border-bottom: 1px solid rgba(184, 149, 88, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 10px 6px;
+      font-size: 0.82rem;
+      letter-spacing: 0.28em;
+      color: #d4b982;
+      border-bottom: 1.5px solid #6e5732;
     }
 
+    .header-ornament {
+      font-size: 0.72rem;
+      color: #9e3329;
+    }
+
+    /* Clipped 2.5D Shadowbox Window */
     .card-window {
       position: relative;
       flex: 1;
-      margin: 8px 0;
-      border-radius: 8px;
-      border: 2px solid #14110e;
-      box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.98);
+      margin: 7px 0;
+      border-radius: 4px;
+      border: 2.5px solid #120e0a;
+      box-shadow:
+        0 0 0 1px #8c6f3e,
+        inset 0 0 26px rgba(0, 0, 0, 0.95);
       overflow: hidden;
       background: #1c1915;
     }
 
-    /* Expanded bleed (-64px) so wide travel never exposes edges */
+    /* Woodcut Layer Containers */
     .depth-layer {
       position: absolute;
-      inset: -64px;
+      inset: -42px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -97,10 +112,22 @@
       overflow: visible;
     }
 
+    /* Static Inner Woodcut Frame Filigree */
+    .woodcut-inner-border {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      border: 4px solid transparent;
+      box-shadow: inset 0 0 0 2px rgba(20, 17, 14, 0.85);
+    }
+
+    /* Subtle Vignette & Aged Parchment Tone */
     .vignette-overlay {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 45%, transparent 48%, rgba(8, 6, 5, 0.78) 100%);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(235, 215, 175, 0.04) 0%, transparent 55%, rgba(8, 6, 5, 0.78) 100%);
       pointer-events: none;
       z-index: 6;
     }
@@ -111,8 +138,8 @@
       background: linear-gradient(
         118deg,
         transparent 38%,
-        rgba(232, 212, 168, 0.12) 48%,
-        rgba(175, 65, 55, 0.11) 52%,
+        rgba(232, 212, 168, 0.11) 48%,
+        rgba(175, 65, 55, 0.10) 52%,
         transparent 62%
       );
       mix-blend-mode: screen;
@@ -121,21 +148,25 @@
       will-change: transform, opacity;
     }
 
+    /* Bottom Marseille Title Banner */
     .card-footer {
+      position: relative;
       text-align: center;
-      padding: 6px 4px 2px;
-      border-top: 1px solid rgba(184, 149, 88, 0.35);
-      background: rgba(15, 12, 9, 0.65);
+      padding: 6px 8px 3px;
+      border-top: 1.5px solid #6e5732;
+      background: linear-gradient(180deg, rgba(28, 22, 16, 0.85), rgba(12, 9, 7, 0.95));
     }
 
     .card-title {
-      letter-spacing: 0.28em;
-      font-size: 0.92rem;
+      letter-spacing: 0.34em;
+      font-size: 0.94rem;
       font-weight: bold;
       color: #e6cfa1;
       text-transform: uppercase;
+      text-shadow: 0 1px 2px #000;
     }
 
+    /* HUD */
     .hud {
       position: relative;
       z-index: 3;
@@ -170,59 +201,112 @@
 
   <div class="deck-slot">
     <div class="tarot-card" id="tarotCard">
-      <div class="card-header">✦ LE MAT • 0 ✦</div>
+      <div class="card-header">
+        <span class="header-ornament">❖</span>
+        <span>0</span>
+        <span class="header-ornament">❖</span>
+      </div>
 
       <div class="card-window">
-        <!-- LAYER 1: Eerie Woodcut Sky, Weeping Eclipse & Distant Horizon -->
+        <!-- LAYER 1: Aged Woodcut Sky, Weeping Eclipse & Distant Horizon -->
         <div class="depth-layer" id="layerHorizon" style="z-index: 1;">
           <svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
             <defs>
-              <pattern id="woodHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
-                <line x1="0" y1="0" x2="0" y2="6" stroke="#14110e" stroke-width="1.4" opacity="0.35"/>
+              <!-- Fine Woodcut Hatching -->
+              <pattern id="woodHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+                <line x1="0" y1="0" x2="0" y2="5" stroke="#14110e" stroke-width="1.2" opacity="0.28"/>
+              </pattern>
+              <!-- Dense Cross-Hatch for Shadows -->
+              <pattern id="crossHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+                <line x1="0" y1="0" x2="0" y2="5" stroke="#14110e" stroke-width="1.5" opacity="0.55"/>
+                <line x1="0" y1="0" x2="5" y2="0" stroke="#14110e" stroke-width="1.1" opacity="0.4"/>
               </pattern>
             </defs>
-            <rect x="-100" y="-100" width="500" height="660" fill="#cbb792"/>
-            <rect x="-100" y="-100" width="500" height="660" fill="url(#woodHatch)"/>
 
-            <!-- Weeping Woodcut Eclipse Sun -->
-            <g transform="translate(216, 98)">
-              <g stroke="#14110e" stroke-width="2.2" fill="#9e3329">
-                <polygon points="0,-54 6,-34 -6,-34"/>
-                <polygon points="0,54 6,34 -6,34"/>
-                <polygon points="-54,0 -34,6 -34,-6"/>
-                <polygon points="54,0 34,6 34,-6"/>
-                <polygon points="-38,-38 -20,-28 -28,-20"/>
-                <polygon points="38,-38 20,-28 28,-20"/>
-                <polygon points="-38,38 -20,28 -28,20"/>
-                <polygon points="38,38 20,28 28,20"/>
-              </g>
-              <circle cx="0" cy="0" r="30" fill="#d99b38" stroke="#14110e" stroke-width="3"/>
-              <circle cx="-3" cy="0" r="21" fill="#14110e"/>
-              <path d="M-14,0 Q-3,-10 8,0 Q-3,10 -14,0 Z" fill="#e8dcc4"/>
-              <circle cx="-3" cy="0" r="4" fill="#9e3329"/>
-              <path d="M-10,22 L-10,48 M-2,24 L-2,62 M6,21 L6,42" stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Aged Parchment Sky -->
+            <rect x="-60" y="-60" width="420" height="580" fill="#cbb68e"/>
+            <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
+
+            <!-- Woodcut Sky Clouds / Engraved Rays -->
+            <g stroke="#14110e" stroke-width="1.2" opacity="0.35">
+              <line x1="20" y1="45" x2="115" y2="45"/>
+              <line x1="35" y1="53" x2="95" y2="53"/>
+              <line x1="15" y1="125" x2="105" y2="125"/>
+              <line x1="40" y1="133" x2="120" y2="133"/>
             </g>
 
-            <!-- Distant Jagged Mountains & Dead Horizon -->
-            <path d="M-100,315 L25,255 L75,288 L135,235 L195,282 L255,248 L400,305 L400,560 L-100,560 Z"
-                  fill="#6e766b" stroke="#14110e" stroke-width="3"/>
-            <path d="M25,255 L42,290 L75,288 M135,235 L152,285 L195,282"
-                  fill="none" stroke="#14110e" stroke-width="2"/>
-            <path d="M48,272 L45,238 L32,222 M45,246 L58,230"
+            <!-- Weeping Woodcut Eclipse Sun -->
+            <g transform="translate(218, 94)">
+              <!-- Alternating Wavy & Straight Marseille Rays -->
+              <g stroke="#14110e" stroke-width="2" fill="#9e3329">
+                <polygon points="0,-58 6,-34 -6,-34"/>
+                <polygon points="0,58 6,34 -6,34"/>
+                <polygon points="-58,0 -34,6 -34,-6"/>
+                <polygon points="58,0 34,6 34,-6"/>
+                <polygon points="-41,-41 -20,-28 -28,-20"/>
+                <polygon points="41,-41 20,-28 28,-20"/>
+                <polygon points="-41,41 -20,28 -28,20"/>
+                <polygon points="41,41 20,28 28,20"/>
+              </g>
+              <g stroke="#14110e" stroke-width="1.8" fill="#d99b38">
+                <polygon points="-22,-50 -10,-32 -18,-29"/>
+                <polygon points="22,-50 18,-29 10,-32"/>
+                <polygon points="50,-22 29,-18 32,-10"/>
+                <polygon points="50,22 32,10 29,18"/>
+                <polygon points="-50,-22 -32,-10 -29,-18"/>
+                <polygon points="-50,22 -29,18 -32,10"/>
+              </g>
+
+              <!-- Outer Sun Disc -->
+              <circle cx="0" cy="0" r="30" fill="#d99b38" stroke="#14110e" stroke-width="3"/>
+              <!-- Black Eclipse Core & Unblinking Eye -->
+              <circle cx="-2" cy="0" r="21" fill="#14110e"/>
+              <path d="M-15,0 Q-2,-11 11,0 Q-2,11 -15,0 Z" fill="#e8dcc4" stroke="#14110e" stroke-width="1.5"/>
+              <circle cx="-2" cy="0" r="4.5" fill="#9e3329"/>
+              <circle cx="-2" cy="0" r="1.8" fill="#14110e"/>
+              <!-- Heavy Ink Tears -->
+              <path d="M-11,22 L-11,54 M-3,24 L-3,68 M5,22 L5,46 M12,18 L12,36"
+                    stroke="#14110e" stroke-width="2.1" stroke-linecap="round"/>
+            </g>
+
+            <!-- Distant Jagged Mountains with Cross-Hatching -->
+            <path d="M-60,312 L22,252 L74,288 L134,232 L196,284 L256,246 L360,298 L360,500 L-60,500 Z"
+                  fill="#677064" stroke="#14110e" stroke-width="3"/>
+            <path d="M22,252 L42,290 L74,288 L74,340 L22,340 Z" fill="url(#crossHatch)"/>
+            <path d="M134,232 L156,285 L196,284 L196,340 L134,340 Z" fill="url(#crossHatch)"/>
+            <path d="M22,252 L42,290 M134,232 L156,285 M256,246 L272,292"
+                  fill="none" stroke="#14110e" stroke-width="2.2"/>
+
+            <!-- Gnarled Dead Horizon Trees & Gallows Silhouette -->
+            <path d="M44,274 L41,234 L26,216 M41,244 L56,226 M42,254 L28,244"
                   fill="none" stroke="#14110e" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M268,266 L266,236 L254,222 M266,245 L279,232"
+                  fill="none" stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
         </div>
 
         <!-- LAYER 2: Jagged Cliff & Abyssal Drop -->
         <div class="depth-layer" id="layerCliff" style="z-index: 2;">
           <svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
-            <path d="M-100,348 L125,342 L188,354 L212,374 L198,412 L218,452 L205,560 L-100,560 Z"
+            <!-- Ground Mass & Sheer Cliff Drop on Right -->
+            <path d="M-60,348 L122,342 L188,354 L214,376 L198,414 L220,454 L204,520 L-60,520 Z"
                   fill="#8c734b" stroke="#14110e" stroke-width="3.5"/>
-            <path d="M188,354 L172,395 L186,435 L168,555 L205,560 L218,452 L198,412 L212,374 Z"
-                  fill="#3b3124" stroke="#14110e" stroke-width="2.5"/>
-            <path d="M-20,368 L75,365 M20,392 L125,388 M145,375 L178,382 M130,418 L175,425"
+            <!-- Heavy Woodcut Cliff Shadow Face -->
+            <path d="M188,354 L170,396 L184,438 L166,515 L204,520 L220,454 L198,414 L214,376 Z"
+                  fill="#362c20" stroke="#14110e" stroke-width="2.5"/>
+            <path d="M188,354 L170,396 L184,438 L166,515 L204,520 L220,454 L198,414 L214,376 Z"
+                  fill="url(#crossHatch)"/>
+
+            <!-- Etched Earth Cracks & Woodcut Strata -->
+            <path d="M-10,368 L78,365 M32,392 L128,388 M142,374 L178,382 M126,418 L175,425 M15,432 L95,428"
                   stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
-            <path d="M28,347 L22,330 M32,347 L35,328 M152,349 L148,334 M157,350 L164,335"
+            <!-- Small Pebbles & Skull Half-Buried at Cliff Edge -->
+            <circle cx="164" cy="362" r="5" fill="#d9cbb2" stroke="#14110e" stroke-width="2"/>
+            <circle cx="162" cy="361" r="1.2" fill="#14110e"/>
+            <circle cx="166" cy="361" r="1.2" fill="#14110e"/>
+
+            <!-- Crooked Weeds & Dry Grass Tufts -->
+            <path d="M24,347 L18,328 M28,347 L31,326 M33,347 L40,332 M148,349 L144,332 M153,350 L161,333"
                   stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
         </div>
@@ -231,50 +315,72 @@
         <div class="depth-layer" id="layerFool" style="z-index: 3;">
           <svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
             <g transform="translate(8, 6)">
-              <line x1="174" y1="145" x2="152" y2="365" stroke="#14110e" stroke-width="5" stroke-linecap="round"/>
-              <line x1="174" y1="145" x2="152" y2="365" stroke="#a67c46" stroke-width="2"/>
+              <!-- Pilgrim Staff in Left Hand -->
+              <line x1="175" y1="142" x2="152" y2="366" stroke="#14110e" stroke-width="5.5" stroke-linecap="round"/>
+              <line x1="175" y1="142" x2="152" y2="366" stroke="#a67c46" stroke-width="2.2"/>
 
-              <line x1="62" y1="212" x2="186" y2="155" stroke="#14110e" stroke-width="4.5" stroke-linecap="round"/>
-              <path d="M66,210 C42,208 36,238 56,248 C76,256 84,230 66,210 Z"
+              <!-- Bindle Stick Over Shoulder -->
+              <line x1="58" y1="214" x2="188" y2="154" stroke="#14110e" stroke-width="4.8" stroke-linecap="round"/>
+              <!-- Bulging Tattered Bindle Sack -->
+              <path d="M64,210 C38,206 32,240 54,250 C76,258 86,230 64,210 Z"
                     fill="#9e3329" stroke="#14110e" stroke-width="3"/>
-              <path d="M52,222 L66,236 M64,218 L52,238" stroke="#14110e" stroke-width="1.8"/>
+              <path d="M64,210 C38,206 32,240 54,250 C76,258 86,230 64,210 Z" fill="url(#crossHatch)"/>
+              <path d="M50,222 L66,238 M64,218 L50,238" stroke="#14110e" stroke-width="2"/>
 
+              <!-- Striding Legs (Torn Mismatched Marseille Hose) -->
               <path d="M126,272 L96,322 L84,358 L104,362 L114,326 L138,282 Z"
-                    fill="#325266" stroke="#14110e" stroke-width="3"/>
+                    fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
               <path d="M142,272 L166,318 L184,352 L198,348 L180,310 L156,268 Z"
                     fill="#9e3329" stroke="#14110e" stroke-width="3"/>
-              <path d="M84,358 L70,364 L88,367 L104,362 Z" fill="#d9cbb2" stroke="#14110e" stroke-width="2.5"/>
-              <path d="M184,352 L202,356 L198,348 Z" fill="#d9cbb2" stroke="#14110e" stroke-width="2.5"/>
+              <!-- Gaunt Bony Feet Stepping Off the Edge -->
+              <path d="M84,358 L68,365 L88,368 L104,362 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+              <path d="M184,352 L204,357 L198,348 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
 
-              <path d="M114,178 L156,178 L166,268 L152,282 L142,266 L132,284 L120,266 L108,278 Z"
+              <!-- Tattered Marseille Tunic with Harlequin Diamonds -->
+              <path d="M114,178 L156,178 L166,268 L152,284 L142,266 L132,286 L120,266 L108,280 Z"
                     fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
-              <path d="M116,182 L94,205 L126,204" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
-              <path d="M154,182 L176,196 L158,214" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+              <!-- Harlequin Diamond Patches -->
+              <polygon points="135,202 142,212 135,222 128,212" fill="#d49b35" stroke="#14110e" stroke-width="1.8"/>
+              <polygon points="135,226 142,236 135,246 128,236" fill="#9e3329" stroke="#14110e" stroke-width="1.8"/>
+              <!-- Ochre Sleeves -->
+              <path d="M116,182 L92,206 L126,204" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+              <path d="M154,182 L177,196 L158,214" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
 
-              <path d="M108,176 L118,194 L134,182 L148,195 L162,176 Z"
+              <!-- Jagged Jester Collar with Tiny Skull Ornaments -->
+              <path d="M106,176 L118,195 L134,182 L149,196 L163,176 Z"
                     fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
-              <circle cx="118" cy="197" r="3.5" fill="#e8dcc4" stroke="#14110e" stroke-width="1.8"/>
-              <circle cx="148" cy="198" r="3.5" fill="#e8dcc4" stroke="#14110e" stroke-width="1.8"/>
+              <circle cx="118" cy="199" r="4" fill="#e8dcc4" stroke="#14110e" stroke-width="1.8"/>
+              <circle cx="117" cy="198.5" r="0.9" fill="#14110e"/>
+              <circle cx="119.5" cy="198.5" r="0.9" fill="#14110e"/>
+              <circle cx="149" cy="200" r="4" fill="#e8dcc4" stroke="#14110e" stroke-width="1.8"/>
+              <circle cx="148" cy="199.5" r="0.9" fill="#14110e"/>
+              <circle cx="150.5" cy="199.5" r="0.9" fill="#14110e"/>
 
-              <circle cx="128" cy="202" r="5" fill="#dfd2bc" stroke="#14110e" stroke-width="2"/>
-              <circle cx="171" cy="198" r="5" fill="#dfd2bc" stroke="#14110e" stroke-width="2"/>
+              <!-- Skeletal Hands -->
+              <path d="M123,200 L132,199 L134,206 L124,207 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2"/>
+              <path d="M167,194 L177,194 L177,202 L167,202 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2"/>
 
-              <path d="M120,148 C118,132 148,132 148,150 C148,166 142,176 134,176 C125,176 120,164 120,148 Z"
+              <!-- Gaunt Skull-Like Face & Crooked Jester Hood -->
+              <path d="M119,148 C117,130 149,130 149,150 C149,167 143,177 134,177 C124,177 119,164 119,148 Z"
                     fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
-              <path d="M121,146 C106,132 96,142 92,154 C104,148 112,150 120,154 Z"
+              <!-- Crooked Jester Horns -->
+              <path d="M120,146 C104,130 94,141 90,154 C103,148 111,150 119,154 Z"
                     fill="#9e3329" stroke="#14110e" stroke-width="2.5"/>
-              <path d="M145,144 C158,124 172,130 178,142 C164,138 156,144 148,150 Z"
+              <path d="M146,144 C160,122 174,129 180,142 C166,138 157,144 149,150 Z"
                     fill="#2b4c63" stroke="#14110e" stroke-width="2.5"/>
 
-              <circle cx="131" cy="152" r="3.6" fill="#14110e"/>
-              <circle cx="131" cy="152" r="1.1" fill="#e8dcc4"/>
-              <circle cx="143" cy="152" r="3.6" fill="#14110e"/>
-              <circle cx="143" cy="152" r="1.1" fill="#e8dcc4"/>
-              <path d="M138,152 L142,160 L136,161" fill="none" stroke="#14110e" stroke-width="2"/>
-              <path d="M127,165 Q137,174 146,164" fill="none" stroke="#14110e" stroke-width="2.4" stroke-linecap="round"/>
-              <line x1="132" y1="167" x2="132" y2="170" stroke="#14110e" stroke-width="1.4"/>
-              <line x1="137" y1="168" x2="137" y2="171" stroke="#14110e" stroke-width="1.4"/>
-              <line x1="141" y1="167" x2="141" y2="170" stroke="#14110e" stroke-width="1.4"/>
+              <!-- Hollow Staring Eyes & Stitched Woodcut Grin -->
+              <circle cx="131" cy="152" r="4" fill="#14110e"/>
+              <circle cx="131" cy="152" r="1.2" fill="#e8dcc4"/>
+              <circle cx="143" cy="152" r="4" fill="#14110e"/>
+              <circle cx="143" cy="152" r="1.2" fill="#e8dcc4"/>
+              <!-- Sharp Nose -->
+              <path d="M138,152 L143,160 L136,161" fill="none" stroke="#14110e" stroke-width="2"/>
+              <!-- Wide Toothy Grin -->
+              <path d="M126,165 Q137,175 147,164" fill="none" stroke="#14110e" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="131" y1="167" x2="131" y2="171" stroke="#14110e" stroke-width="1.4"/>
+              <line x1="136" y1="168" x2="136" y2="172" stroke="#14110e" stroke-width="1.4"/>
+              <line x1="141" y1="167" x2="141" y2="171" stroke="#14110e" stroke-width="1.4"/>
             </g>
           </svg>
         </div>
@@ -283,24 +389,33 @@
         <div class="depth-layer" id="layerDog" style="z-index: 4;">
           <svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
             <g transform="translate(-6, 14)">
-              <path d="M44,322 C24,310 18,288 30,276" fill="none" stroke="#14110e" stroke-width="3.5" stroke-linecap="round"/>
-              <path d="M52,324 L38,366 L48,368 L62,332" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
+              <!-- Whip-Like Tail -->
+              <path d="M44,322 C22,308 16,286 29,274" fill="none" stroke="#14110e" stroke-width="3.5" stroke-linecap="round"/>
+              <!-- Hind Legs -->
+              <path d="M52,324 L36,367 L47,369 L62,332" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
+              <!-- Starved Torso with Pronounced Woodcut Ribs -->
               <path d="M46,316 C65,306 92,304 112,294 L118,314 C96,326 68,330 48,326 Z"
                     fill="#d6c5a5" stroke="#14110e" stroke-width="3"/>
-              <path d="M72,312 L70,324 M80,310 L78,322 M88,308 L86,320"
-                    stroke="#14110e" stroke-width="2" stroke-linecap="round"/>
-              <path d="M104,308 L128,282 L134,288 L112,316" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
-              <path d="M108,316 L124,354 L132,352 L116,314" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
-              <path d="M106,294 L122,268 L142,272 L130,282 L140,288 L116,298 Z"
+              <path d="M70,312 L68,325 M78,310 L76,323 M86,308 L84,321 M94,306 L92,318"
+                    stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Front Legs Leaping Up at The Fool -->
+              <path d="M104,308 L129,280 L135,287 L112,316" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
+              <path d="M108,316 L124,355 L133,353 L116,314" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
+              <!-- Snarling Hound Head & Open Jaws -->
+              <path d="M105,294 L122,267 L143,271 L130,282 L141,289 L116,299 Z"
                     fill="#d6c5a5" stroke="#14110e" stroke-width="3"/>
-              <polygon points="116,274 110,256 123,270" fill="#14110e"/>
-              <polygon points="122,272 121,254 129,270" fill="#14110e"/>
-              <circle cx="125" cy="275" r="2.5" fill="#9e3329"/>
-              <path d="M132,274 L132,278 M137,274 L137,278 M133,286 L133,282" stroke="#14110e" stroke-width="1.6"/>
+              <!-- Jagged Pointed Ears -->
+              <polygon points="116,274 109,254 123,270" fill="#14110e"/>
+              <polygon points="122,272 121,252 129,270" fill="#14110e"/>
+              <!-- Glowing Red Eye & Sharp Fangs -->
+              <circle cx="125" cy="275" r="2.8" fill="#9e3329"/>
+              <path d="M132,273 L132,278 M137,273 L137,278 M133,287 L133,282 M138,287 L138,283"
+                    stroke="#14110e" stroke-width="1.6"/>
             </g>
           </svg>
         </div>
 
+        <div class="woodcut-inner-border"></div>
         <div class="vignette-overlay"></div>
         <div class="foil-glint" id="foilGlint"></div>
       </div>
@@ -313,7 +428,7 @@
 
   <div class="hud">
     <button id="startBtn">Enable Gyroscope Tilt</button>
-    <p class="hint" id="status">Tilt device or move pointer to drift the 4 deep layers</p>
+    <p class="hint" id="status">Tilt device or move pointer to drift the 4 woodcut layers</p>
   </div>
 
   <script>
@@ -323,41 +438,19 @@
     const startBtn = document.getElementById('startBtn');
     const status = document.getElementById('status');
 
-    // Amplified Depth Separation & Travel Bounds
-    const layers = [
-      {
-        el: document.getElementById('layerHorizon'),
-        x: 0, y: 0, vx: 0, vy: 0,
-        accel: -0.28,
-        drag: 0.90,
-        boundX: 30, boundY: 34,
-        scale: 0.96
-      },
-      {
-        el: document.getElementById('layerCliff'),
-        x: 0, y: 0, vx: 0, vy: 0,
-        accel: 0.22,
-        drag: 0.89,
-        boundX: 26, boundY: 30,
-        scale: 0.99
-      },
-      {
-        el: document.getElementById('layerFool'),
-        x: 0, y: 0, vx: 0, vy: 0,
-        accel: 0.52,
-        drag: 0.88,
-        boundX: 52, boundY: 56,
-        scale: 1.02
-      },
-      {
-        el: document.getElementById('layerDog'),
-        x: 0, y: 0, vx: 0, vy: 0,
-        accel: 0.88,
-        drag: 0.86,
-        boundX: 76, boundY: 68,
-        scale: 1.05
-      }
+    // Per-Scene Layer Physics Config (tweak accel, drag & bounds per card)
+    const LAYER_CONFIG = [
+      { id: 'layerHorizon', accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+      { id: 'layerCliff',   accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+      { id: 'layerFool',    accel:  0.34, drag: 0.88, boundX: 32, boundY: 36 },
+      { id: 'layerDog',     accel:  0.56, drag: 0.86, boundX: 46, boundY: 44 }
     ];
+
+    const layers = LAYER_CONFIG.map(cfg => ({
+      ...cfg,
+      el: document.getElementById(cfg.id),
+      x: 0, y: 0, vx: 0, vy: 0
+    }));
 
     let tiltNormX = 0, tiltNormY = 0;
     let cardX = 0, cardY = 0;
@@ -365,8 +458,8 @@
     let baseBeta = null, baseGamma = null;
     let gyroActive = false;
 
-    const MAX_TILT = 22;
-    const CARD_MAX_SHIFT = 38;
+    const MAX_TILT = 24;
+    const CARD_MAX_SHIFT = 32;
 
     function clamp(val, min, max) {
       return Math.max(min, Math.min(max, val));
@@ -401,19 +494,19 @@
       const targetCardX = tiltNormX * CARD_MAX_SHIFT;
       const targetCardY = tiltNormY * CARD_MAX_SHIFT;
 
-      cardVelX = (cardVelX + (targetCardX - cardX) * 0.072) * 0.80;
-      cardVelY = (cardVelY + (targetCardY - cardY) * 0.072) * 0.80;
+      cardVelX = (cardVelX + (targetCardX - cardX) * 0.068) * 0.80;
+      cardVelY = (cardVelY + (targetCardY - cardY) * 0.068) * 0.80;
       cardX += cardVelX;
       cardY += cardVelY;
 
-      const rotY = (cardX / CARD_MAX_SHIFT) * 14;
-      const rotX = -(cardY / CARD_MAX_SHIFT) * 14;
+      const rotY = (cardX / CARD_MAX_SHIFT) * 11;
+      const rotX = -(cardY / CARD_MAX_SHIFT) * 11;
 
       starSkyFar.style.transform =
-        `translate3d(${(-cardX * 0.4).toFixed(2)}px, ${(-cardY * 0.4).toFixed(2)}px, 0)`;
+        `translate3d(${(-cardX * 0.35).toFixed(2)}px, ${(-cardY * 0.35).toFixed(2)}px, 0)`;
 
       tarotCard.style.transform =
-        `translate3d(${(cardX * 0.55).toFixed(2)}px, ${(cardY * 0.55).toFixed(2)}px, 0) ` +
+        `translate3d(${(cardX * 0.5).toFixed(2)}px, ${(cardY * 0.5).toFixed(2)}px, 0) ` +
         `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
 
       const activeX = Math.abs(tiltNormX) > 0.04 ? tiltNormX : 0;
@@ -443,15 +536,15 @@
         }
 
         layer.el.style.transform =
-          `translate3d(${layer.x.toFixed(2)}px, ${layer.y.toFixed(2)}px, 0) scale(${layer.scale})`;
+          `translate3d(${layer.x.toFixed(2)}px, ${layer.y.toFixed(2)}px, 0)`;
       }
 
-      const foilShiftX = cardX * 2.2;
-      const foilShiftY = cardY * 2.2;
+      const foilShiftX = cardX * 2.1;
+      const foilShiftY = cardY * 2.1;
       const tiltIntensity = Math.min(1, Math.hypot(cardX, cardY) / CARD_MAX_SHIFT);
       foilGlint.style.transform =
         `translate3d(${foilShiftX.toFixed(2)}px, ${foilShiftY.toFixed(2)}px, 0)`;
-      foilGlint.style.opacity = (0.2 + tiltIntensity * 0.75).toFixed(2);
+      foilGlint.style.opacity = (0.2 + tiltIntensity * 0.7).toFixed(2);
 
       requestAnimationFrame(animate);
     }
@@ -470,7 +563,7 @@
             gyroActive = true;
             window.addEventListener('deviceorientation', handleOrientation);
             startBtn.textContent = 'Recenter Tilt';
-            status.textContent = 'Tilt your phone to drift the 4 deep shadowbox layers';
+            status.textContent = 'Tilt your phone to drift the 4 shadowbox layers';
           } else {
             status.textContent = 'Motion denied — drag slowly across screen to tilt';
           }
@@ -480,7 +573,7 @@
       } else {
         gyroActive = true;
         window.addEventListener('deviceorientation', handleOrientation);
-        status.textContent = 'Tilt device or move pointer to drift the 4 deep layers';
+        status.textContent = 'Tilt device or move pointer to drift the 4 layers';
       }
     });
   </script>
