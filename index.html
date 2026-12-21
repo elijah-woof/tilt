@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Creepy Tarot de Marseille — Vertical Deck</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      height: 100vh;
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #060609;
+      color: #dfd0b4;
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+      overflow: hidden;
+      touch-action: none;
+      perspective: 1200px;
+      user-select: none;
+    }
+
+    .star-sky-far {
+      position: fixed;
+      inset: -90px;
+      background:
+        radial-gradient(ellipse at 25% 20%, rgba(58, 34, 48, 0.35), transparent 55%),
+        radial-gradient(ellipse at 78% 80%, rgba(24, 42, 54, 0.35), transparent 55%),
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(245,232,205,0.6), transparent),
+        radial-gradient(1px 1px at 28% 62%, rgba(245,232,205,0.45), transparent),
+        radial-gradient(1.5px 1.5px at 72% 24%, rgba(245,232,205,0.55), transparent),
+        radial-gradient(1px 1px at 84% 74%, rgba(245,232,205,0.5), transparent),
+        #060609;
+      will-change: transform;
+      z-index: 0;
+    }
+
+    .deck-slot {
+      position: relative;
+      z-index: 2;
+      filter: drop-shadow(0 28px 46px rgba(0, 0, 0, 0.95));
+      cursor: grab;
+      will-change: transform, opacity;
+    }
+
+    .deck-slot:active { cursor: grabbing; }
+
+    .tarot-card {
+      position: relative;
+      width: min(326px, 84vw);
+      height: min(544px, 71dvh);
+      padding: 15px 16px 14px;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(82, 52, 28, 0.42), transparent 34%),
+        radial-gradient(circle at 85% 88%, rgba(74, 44, 24, 0.48), transparent 38%),
+        radial-gradient(circle at 78% 22%, rgba(110, 36, 28, 0.16), transparent 28%),
+        radial-gradient(circle at 50% 50%, #cbb58d 0%, #a88f64 72%, #876e47 100%);
+      clip-path: polygon(
+        1.5% 0.6%, 48% 0.2%, 98.6% 0.8%,
+        99.5% 32%, 99.1% 68%, 99.4% 99.1%,
+        52% 99.6%, 1.2% 99.2%,
+        0.4% 70%, 0.8% 30%
+      );
+      box-shadow:
+        inset 0 0 28px rgba(28, 18, 10, 0.88),
+        inset 0 0 6px rgba(18, 12, 8, 0.95);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+
+    .woodblock-frame-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 8;
+    }
+
+    .card-header {
+      position: relative;
+      z-index: 9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 2px 0 5px;
+      font-size: 0.92rem;
+      font-weight: bold;
+      letter-spacing: 0.2em;
+      color: #1c1510;
+      text-shadow: 0 1px 0 rgba(235, 218, 185, 0.45);
+    }
+
+    .header-mark {
+      font-size: 0.72rem;
+      color: #7c241c;
+    }
+
+    .card-window {
+      position: relative;
+      flex: 1;
+      margin: 4px 2px;
+      border: 3px solid #17120e;
+      box-shadow:
+        inset 0 0 24px rgba(12, 9, 6, 0.96),
+        0 0 0 1px rgba(45, 32, 19, 0.6);
+      overflow: hidden;
+      background: #1c1915;
+    }
+
+    .depth-layer {
+      position: absolute;
+      inset: -42px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    .depth-layer svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    .vignette-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 45%, transparent 46%, rgba(16, 11, 7, 0.78) 100%);
+      box-shadow: inset 0 0 14px rgba(15, 10, 6, 0.9);
+      pointer-events: none;
+      z-index: 6;
+    }
+
+    .foil-glint {
+      position: absolute;
+      inset: -60%;
+      background: linear-gradient(
+        118deg,
+        transparent 40%,
+        rgba(245, 226, 184, 0.08) 49%,
+        rgba(155, 52, 42, 0.07) 52%,
+        transparent 60%
+      );
+      mix-blend-mode: screen;
+      pointer-events: none;
+      z-index: 7;
+      will-change: transform, opacity;
+    }
+
+    .card-footer {
+      position: relative;
+      z-index: 9;
+      text-align: center;
+      padding: 6px 6px 2px;
+    }
+
+    .card-title {
+      display: inline-block;
+      padding: 1px 12px;
+      letter-spacing: 0.25em;
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: #19130e;
+      text-transform: uppercase;
+      text-shadow: 0 1px 0 rgba(235, 218, 185, 0.45);
+    }
+
+    .hud {
+      position: relative;
+      z-index: 3;
+      margin-top: 12px;
+      text-align: center;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .controls-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    button {
+      padding: 8px 15px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid #9c7e4c;
+      border-radius: 999px;
+      background: rgba(20, 17, 14, 0.92);
+      color: #e8dcc4;
+      cursor: pointer;
+    }
+
+    button:active { transform: scale(0.95); }
+
+    .nav-btn {
+      padding: 8px 13px;
+      background: rgba(34, 26, 19, 0.95);
+    }
+
+    .hint {
+      margin-top: 7px;
+      font-size: 0.74rem;
+      color: #8f8574;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="star-sky-far" id="starSkyFar"></div>
+
+  <!-- Shared SVG Pattern Definitions -->
+  <svg width="0" height="0" style="position:absolute;">
+    <defs>
+      <pattern id="woodHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+        <line x1="0" y1="0" x2="0" y2="5" stroke="#14110e" stroke-width="1.2" opacity="0.28"/>
+      </pattern>
+      <pattern id="crossHatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+        <line x1="0" y1="0" x2="0" y2="5" stroke="#14110e" stroke-width="1.5" opacity="0.55"/>
+        <line x1="0" y1="0" x2="5" y2="0" stroke="#14110e" stroke-width="1.1" opacity="0.4"/>
+      </pattern>
+    </defs>
+  </svg>
+
+  <div class="deck-slot" id="deckSlot">
+    <div class="tarot-card" id="tarotCard">
+
+      <!-- Hand-Carved Woodblock Outer Border -->
+      <svg class="woodblock-frame-svg" viewBox="0 0 326 548" preserveAspectRatio="none">
+        <defs>
+          <filter id="paperGrain" x="0%" y="0%" width="100%" height="100%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="14" result="noise"/>
+            <feColorMatrix type="matrix" values="
+              0 0 0 0 0.14
+              0 0 0 0 0.10
+              0 0 0 0 0.06
+              0 0 0 0.14 0" in="noise" result="coloredNoise"/>
+            <feComposite in="coloredNoise" in2="SourceGraphic" operator="in"/>
+          </filter>
+        </defs>
+
+        <rect x="0" y="0" width="326" height="548" fill="#3a2816" filter="url(#paperGrain)" opacity="0.55"/>
+
+        <path d="M 8,8 L 112,7 M 118,8 L 238,7 M 244,8 L 318,9
+                 L 319,145 M 318,151 L 319,388 M 318,395 L 318,540
+                 L 215,541 M 208,540 L 86,541 M 79,540 L 8,539
+                 L 7,402 M 8,395 L 7,170 M 8,163 L 8,8"
+              fill="none" stroke="#18120d" stroke-width="3.2" stroke-linecap="square"/>
+
+        <rect x="12.5" y="12.5" width="301" height="523" fill="none" stroke="#18120d" stroke-width="1.2" stroke-dasharray="48 3 92 2 64 4"/>
+        <line x1="12" y1="36" x2="314" y2="36" stroke="#18120d" stroke-width="2.4"/>
+        <line x1="12" y1="511" x2="314" y2="511" stroke="#18120d" stroke-width="2.4"/>
+
+        <g fill="#7c241c" stroke="#18120d" stroke-width="1">
+          <polygon points="8,95 14,101 8,107"/>
+          <polygon points="8,185 14,191 8,197"/>
+          <polygon points="8,275 14,281 8,287"/>
+          <polygon points="8,365 14,371 8,377"/>
+          <polygon points="8,455 14,461 8,467"/>
+          <polygon points="318,95 312,101 318,107"/>
+          <polygon points="318,185 312,191 318,197"/>
+          <polygon points="318,275 312,281 318,287"/>
+          <polygon points="318,365 312,371 318,377"/>
+          <polygon points="318,455 312,461 318,467"/>
+        </g>
+
+        <g stroke="#18120d" stroke-width="1.6">
+          <path d="M 18,24 L 28,24 M 23,19 L 23,29"/>
+          <path d="M 298,24 L 308,24 M 303,19 L 303,29"/>
+          <path d="M 18,526 L 28,526 M 23,521 L 23,531"/>
+          <path d="M 298,526 L 308,526 M 303,521 L 303,531"/>
+        </g>
+
+        <circle cx="44" cy="22" r="2.2" fill="#5e3a1e" opacity="0.45"/>
+        <circle cx="275" cy="18" r="1.6" fill="#5e3a1e" opacity="0.5"/>
+        <circle cx="288" cy="532" r="2.8" fill="#5e3a1e" opacity="0.42"/>
+        <circle cx="52" cy="529" r="1.9" fill="#5e3a1e" opacity="0.48"/>
+        <circle cx="11" cy="240" r="2.4" fill="#5e3a1e" opacity="0.4"/>
+      </svg>
+
+      <div class="card-header">
+        <span class="header-mark">✦</span>
+        <span id="cardNumeral">0</span>
+        <span class="header-mark">✦</span>
+      </div>
+
+      <div class="card-window">
+        <div class="depth-layer" id="layer1" style="z-index: 1;"></div>
+        <div class="depth-layer" id="layer2" style="z-index: 2;"></div>
+        <div class="depth-layer" id="layer3" style="z-index: 3;"></div>
+        <div class="depth-layer" id="layer4" style="z-index: 4;"></div>
+
+        <div class="vignette-overlay"></div>
+        <div class="foil-glint" id="foilGlint"></div>
+      </div>
+
+      <div class="card-footer">
+        <div class="card-title" id="cardTitle">LE MAT</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div class="controls-row">
+      <button class="nav-btn" id="prevBtn" aria-label="Previous card">▲ Prev</button>
+      <button id="startBtn">Enable Gyro Tilt</button>
+      <button class="nav-btn" id="nextBtn" aria-label="Next card">▼ Next</button>
+    </div>
+    <p class="hint" id="status">Card 1 / 4 • Drag up/down to switch • Tilt to drift</p>
+  </div>
+
+  <!-- External Card Definitions -->
+  <script src="cards.js"></script>
+
+  <script>
+    const CARDS = window.TAROT_CARDS || [];
+    const deckSlot = document.getElementById('deckSlot');
+    const starSkyFar = document.getElementById('starSkyFar');
+    const tarotCard = document.getElementById('tarotCard');
+    const foilGlint = document.getElementById('foilGlint');
+    const cardNumeral = document.getElementById('cardNumeral');
+    const cardTitle = document.getElementById('cardTitle');
+    const startBtn = document.getElementById('startBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const status = document.getElementById('status');
+
+    const layerEls = [
+      document.getElementById('layer1'),
+      document.getElementById('layer2'),
+      document.getElementById('layer3'),
+      document.getElementById('layer4')
+    ];
+
+    let currentCardIndex = 0;
+    let isSwitching = false;
+    let layers = [];
+
+    function updateStatusHint() {
+      status.textContent = `Card ${currentCardIndex + 1} / ${CARDS.length} • Drag up/down to switch • Tilt to drift`;
+    }
+
+    function loadCard(index) {
+      if (!CARDS.length) return;
+      const card = CARDS[index];
+      cardNumeral.textContent = card.numeral;
+      cardTitle.textContent = card.title;
+
+      layers = card.physics.map((cfg, i) => {
+        layerEls[i].innerHTML = card.layers[i];
+        return {
+          ...cfg,
+          el: layerEls[i],
+          x: 0, y: 0, vx: 0, vy: 0
+        };
+      });
+      updateStatusHint();
+    }
+
+    function commitCardSwitch(direction) {
+      if (isSwitching || CARDS.length < 2) return;
+      isSwitching = true;
+
+      const exitY = direction === 'next' ? -320 : 320;
+      const enterStartY = direction === 'next' ? 320 : -320;
+
+      deckSlot.style.transition = 'transform 0.24s cubic-bezier(0.4, 0, 1, 1), opacity 0.22s ease';
+      deckSlot.style.transform = `translate3d(0, ${exitY}px, 0) scale(0.92)`;
+      deckSlot.style.opacity = '0';
+
+      setTimeout(() => {
+        currentCardIndex = direction === 'next'
+          ? (currentCardIndex + 1) % CARDS.length
+          : (currentCardIndex - 1 + CARDS.length) % CARDS.length;
+
+        loadCard(currentCardIndex);
+
+        deckSlot.style.transition = 'none';
+        deckSlot.style.transform = `translate3d(0, ${enterStartY}px, 0) scale(0.92)`;
+        deckSlot.style.opacity = '0';
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            deckSlot.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease';
+            deckSlot.style.transform = 'translate3d(0, 0px, 0) scale(1)';
+            deckSlot.style.opacity = '1';
+            setTimeout(() => { isSwitching = false; }, 340);
+          });
+        });
+      }, 220);
+    }
+
+    loadCard(0);
+
+    prevBtn.addEventListener('click', () => commitCardSwitch('prev'));
+    nextBtn.addEventListener('click', () => commitCardSwitch('next'));
+
+    // Interactive Vertical Drag-to-Switch
+    let isDraggingCard = false;
+    let dragStartY = 0;
+    let currentDragY = 0;
+
+    function onDragStart(clientY) {
+      if (isSwitching) return;
+      isDraggingCard = true;
+      dragStartY = clientY;
+      currentDragY = 0;
+      deckSlot.style.transition = 'none';
+    }
+
+    function onDragMove(clientY) {
+      if (!isDraggingCard) return;
+      currentDragY = clientY - dragStartY;
+      const progress = Math.min(1, Math.abs(currentDragY) / 260);
+      const scale = 1 - progress * 0.06;
+      const opacity = 1 - progress * 0.45;
+      deckSlot.style.transform = `translate3d(0, ${currentDragY}px, 0) scale(${scale.toFixed(3)})`;
+      deckSlot.style.opacity = opacity.toFixed(2);
+    }
+
+    function onDragEnd() {
+      if (!isDraggingCard) return;
+      isDraggingCard = false;
+
+      if (Math.abs(currentDragY) > 75) {
+        commitCardSwitch(currentDragY < 0 ? 'next' : 'prev');
+      } else {
+        deckSlot.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
+        deckSlot.style.transform = 'translate3d(0, 0px, 0) scale(1)';
+        deckSlot.style.opacity = '1';
+      }
+      currentDragY = 0;
+    }
+
+    deckSlot.addEventListener('pointerdown', (e) => {
+      deckSlot.setPointerCapture(e.pointerId);
+      onDragStart(e.clientY);
+    });
+
+    deckSlot.addEventListener('pointermove', (e) => {
+      onDragMove(e.clientY);
+    });
+
+    deckSlot.addEventListener('pointerup', onDragEnd);
+    deckSlot.addEventListener('pointercancel', onDragEnd);
+
+    // Tilt & Parallax Engine
+    let tiltNormX = 0, tiltNormY = 0;
+    let cardX = 0, cardY = 0;
+    let cardVelX = 0, cardVelY = 0;
+    let baseBeta = null, baseGamma = null;
+    let gyroActive = false;
+
+    const MAX_TILT = 24;
+    const CARD_MAX_SHIFT = 32;
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    window.addEventListener('touchmove', (e) => {
+      if (!e.touches[0] || gyroActive || isDraggingCard) return;
+      tiltNormX = clamp((e.touches[0].clientX / window.innerWidth) * 2 - 1, -1, 1);
+      tiltNormY = clamp((e.touches[0].clientY / window.innerHeight) * 2 - 1, -1, 1);
+    }, { passive: true });
+
+    window.addEventListener('mousemove', (e) => {
+      if (gyroActive || isDraggingCard) return;
+      tiltNormX = clamp((e.clientX / window.innerWidth) * 2 - 1, -1, 1);
+      tiltNormY = clamp((e.clientY / window.innerHeight) * 2 - 1, -1, 1);
+    });
+
+    function handleOrientation(event) {
+      if (event.beta === null || event.gamma === null) return;
+      if (baseBeta === null) {
+        baseBeta = event.beta;
+        baseGamma = event.gamma;
+      }
+      const deltaGamma = clamp(event.gamma - baseGamma, -MAX_TILT, MAX_TILT);
+      const deltaBeta = clamp(event.beta - baseBeta, -MAX_TILT, MAX_TILT);
+
+      tiltNormX = deltaGamma / MAX_TILT;
+      tiltNormY = deltaBeta / MAX_TILT;
+    }
+
+    function animate() {
+      const targetCardX = tiltNormX * CARD_MAX_SHIFT;
+      const targetCardY = tiltNormY * CARD_MAX_SHIFT;
+
+      cardVelX = (cardVelX + (targetCardX - cardX) * 0.068) * 0.80;
+      cardVelY = (cardVelY + (targetCardY - cardY) * 0.068) * 0.80;
+      cardX += cardVelX;
+      cardY += cardVelY;
+
+      const rotY = (cardX / CARD_MAX_SHIFT) * 11;
+      const rotX = -(cardY / CARD_MAX_SHIFT) * 11;
+
+      starSkyFar.style.transform =
+        `translate3d(${(-cardX * 0.35).toFixed(2)}px, ${(-cardY * 0.35).toFixed(2)}px, 0)`;
+
+      tarotCard.style.transform =
+        `translate3d(${(cardX * 0.5).toFixed(2)}px, ${(cardY * 0.5).toFixed(2)}px, 0) ` +
+        `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+      const activeX = Math.abs(tiltNormX) > 0.04 ? tiltNormX : 0;
+      const activeY = Math.abs(tiltNormY) > 0.04 ? tiltNormY : 0;
+
+      for (const layer of layers) {
+        layer.vx = (layer.vx + activeX * layer.accel) * layer.drag;
+        layer.vy = (layer.vy + activeY * layer.accel) * layer.drag;
+
+        layer.x += layer.vx;
+        layer.y += layer.vy;
+
+        if (layer.x > layer.boundX) {
+          layer.x = layer.boundX;
+          if (layer.vx > 0) layer.vx = 0;
+        } else if (layer.x < -layer.boundX) {
+          layer.x = -layer.boundX;
+          if (layer.vx < 0) layer.vx = 0;
+        }
+
+        if (layer.y > layer.boundY) {
+          layer.y = layer.boundY;
+          if (layer.vy > 0) layer.vy = 0;
+        } else if (layer.y < -layer.boundY) {
+          layer.y = -layer.boundY;
+          if (layer.vy < 0) layer.vy = 0;
+        }
+
+        layer.el.style.transform =
+          `translate3d(${layer.x.toFixed(2)}px, ${layer.y.toFixed(2)}px, 0)`;
+      }
+
+      const foilShiftX = cardX * 2.1;
+      const foilShiftY = cardY * 2.1;
+      const tiltIntensity = Math.min(1, Math.hypot(cardX, cardY) / CARD_MAX_SHIFT);
+      foilGlint.style.transform =
+        `translate3d(${foilShiftX.toFixed(2)}px, ${foilShiftY.toFixed(2)}px, 0)`;
+      foilGlint.style.opacity = (0.2 + tiltIntensity * 0.7).toFixed(2);
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+
+    startBtn.addEventListener('click', async () => {
+      baseBeta = null;
+      baseGamma = null;
+
+      if (typeof DeviceOrientationEvent !== 'undefined' &&
+          typeof DeviceOrientationEvent.requestPermission === 'function') {
+        try {
+          const response = await DeviceOrientationEvent.requestPermission();
+          if (response === 'granted') {
+            gyroActive = true;
+            window.addEventListener('deviceorientation', handleOrientation);
+            startBtn.textContent = 'Recenter Tilt';
+            updateStatusHint();
+          } else {
+            status.textContent = 'Motion denied — drag card up/down to switch';
+          }
+        } catch (err) {
+          status.textContent = 'HTTPS required — drag card up/down to switch';
+        }
+      } else {
+        gyroActive = true;
+        window.addEventListener('deviceorientation', handleOrientation);
+        startBtn.textContent = 'Recenter Tilt';
+        updateStatusHint();
+      }
+    });
+  </script>
+</body>
+</html>
