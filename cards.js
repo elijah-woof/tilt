@@ -1463,6 +1463,465 @@ window.TAROT_CARDS = [
       </svg>`
     ]
   }
+  ,
+  {
+    numeral: 'XVI',
+    title: 'LA MAISON DIEU',
+    physics: [
+      { accel: -0.15, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.18, drag: 0.89, boundX: 22, boundY: 26 },
+      { accel:  0.38, drag: 0.88, boundX: 35, boundY: 38 },
+      { accel:  0.62, drag: 0.85, boundX: 50, boundY: 46 }
+    ],
+    layers: [
+      // Layer 1: Storm-Black Sky & Jagged Crimson-Gold Lightning Bolt
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#1b1612"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#crossHatch)"/>
+        <!-- Lightning Bolt Striking From Upper Left -->
+        <polygon points="12,-20 96,74 64,84 148,158 118,120 144,108 58,28 84,18"
+                 fill="#d49b35" stroke="#9e3329" stroke-width="2.5"/>
+        <!-- Rain of Glowing Brimstone Droplets -->
+        <g fill="#9e3329" stroke="#d49b35" stroke-width="1">
+          <circle cx="52" cy="145" r="5"/><circle cx="242" cy="128" r="6"/>
+          <circle cx="38" cy="215" r="5"/><circle cx="256" cy="204" r="5"/>
+          <circle cx="64" cy="272" r="4"/><circle cx="238" cy="268" r="6"/>
+        </g>
+        <!-- Scorched Craggy Ground -->
+        <path d="M -60,355 Q 150,335 360,355 L 360,520 L -60,520 Z" fill="#474137" stroke="#14110e" stroke-width="3.2"/>
+      </svg>`,
+
+      // Layer 2: Shattered Brick Tower & Blown-Off Stone Crown
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <!-- Main Stone Tower -->
+        <path d="M 102,366 L 108,152 L 134,168 L 154,146 L 176,166 L 192,152 L 198,366 Z"
+              fill="#8c734b" stroke="#14110e" stroke-width="3.5"/>
+        <path d="M 102,366 L 108,152 L 134,168 L 154,146 L 176,166 L 192,152 L 198,366 Z"
+              fill="url(#woodHatch)"/>
+        <!-- Dark Arched Tower Windows -->
+        <path d="M 138,215 Q 150,200 162,215 L 162,248 L 138,248 Z" fill="#14110e"/>
+        <path d="M 138,285 Q 150,270 162,285 L 162,318 L 138,318 Z" fill="#14110e"/>
+        <!-- Blown-Off Crown Battlement Tilting in Midair -->
+        <g transform="translate(174, 102) rotate(26)">
+          <path d="M -44,24 L -44,0 L -26,0 L -26,12 L -8,12 L -8,0 L 8,0 L 8,12 L 26,12 L 26,0 L 44,0 L 44,24 Z"
+                fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+        </g>
+      </svg>`,
+
+      // Layer 3: Hellfire Erupting From the Tower Breach & Falling Architect
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 6)">
+          <!-- Roaring Crimson & Gold Fire Plume -->
+          <path d="M 112,162 C 102,118 134,92 148,68 C 156,96 188,112 186,162 Z"
+                fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+          <path d="M 126,160 C 124,132 146,112 152,96 C 158,116 174,128 172,160 Z"
+                fill="#d49b35"/>
+          <!-- Left Tumbling Figure Plunging Headfirst -->
+          <g transform="translate(76, 238) rotate(-145)">
+            <path d="M -12,-24 L 12,-24 L 16,24 L -16,24 Z" fill="#2b4c63" stroke="#14110e" stroke-width="2.8"/>
+            <circle cx="0" cy="-36" r="10" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+            <path d="M -14,-18 L -28,-34 M 14,-18 L 28,-34" stroke="#dfd2bc" stroke-width="5" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Screaming Crowned Builder Plummeting Toward the Rocks
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(222, 272) rotate(138)">
+          <path d="M -14,-26 L 14,-26 L 18,28 L -18,28 Z" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+          <circle cx="0" cy="-40" r="12" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+          <circle cx="-4" cy="-42" r="2.2" fill="#14110e"/>
+          <circle cx="4" cy="-42" r="2.2" fill="#14110e"/>
+          <ellipse cx="0" cy="-35" rx="3.5" ry="4.5" fill="#14110e"/>
+          <path d="M -16,-18 L -32,-38 M 16,-18 L 32,-38" stroke="#dfd2bc" stroke-width="5.5" stroke-linecap="round"/>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'XVII',
+    title: "L'ÉTOILE",
+    physics: [
+      { accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+      { accel:  0.34, drag: 0.88, boundX: 31, boundY: 34 },
+      { accel:  0.56, drag: 0.86, boundX: 46, boundY: 42 }
+    ],
+    layers: [
+      // Layer 1: Midnight Indigo Sky & Eight-Pointed Blazing Occult Star
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#1f2730"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
+        <!-- Central Great Eight-Pointed Star -->
+        <g transform="translate(150, 86)">
+          <polygon points="0,-54 11,-14 52,-14 18,9 32,48 0,24 -32,48 -18,9 -52,-14 -11,-14"
+                   fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+          <polygon points="0,-32 8,-8 32,0 8,8 0,32 -8,8 -32,0 -8,-8"
+                   fill="#9e3329" stroke="#14110e" stroke-width="1.8"/>
+        </g>
+        <!-- Seven Surrounding Lesser Stars -->
+        <g fill="#dfd2bc" stroke="#14110e" stroke-width="1.4">
+          <circle cx="58" cy="56" r="6"/><circle cx="242" cy="56" r="6"/>
+          <circle cx="44" cy="118" r="5"/><circle cx="256" cy="118" r="5"/>
+          <circle cx="84" cy="144" r="5"/><circle cx="216" cy="144" r="5"/>
+          <circle cx="150" cy="158" r="5"/>
+        </g>
+      </svg>`,
+
+      // Layer 2: Barren Stony Bank, Black Ibis Bird & Stagnant Pool
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <path d="M -60,295 Q 150,278 360,295 L 360,520 L -60,520 Z" fill="#677064" stroke="#14110e" stroke-width="3.2"/>
+        <!-- Dark Rippling Pool in Foreground -->
+        <path d="M -60,348 Q 150,334 360,348 L 360,520 L -60,520 Z" fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
+        <path d="M -60,348 Q 150,334 360,348 L 360,520 L -60,520 Z" fill="url(#woodHatch)"/>
+        <!-- Perched Black Ibis on Withered Stump (Right) -->
+        <path d="M 232,298 L 246,248 L 260,298 Z" fill="#5e3a1e" stroke="#14110e" stroke-width="2.5"/>
+        <path d="M 238,248 C 234,234 252,232 254,244 L 222,250 Z" fill="#14110e"/>
+      </svg>`,
+
+      // Layer 3: Kneeling Pale Star-Maiden Pouring Twin Pitchers
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 6)">
+          <!-- Long Flowing Ochre Hair -->
+          <path d="M 122,188 C 102,202 96,242 108,268 L 138,256 Z" fill="#d49b35" stroke="#14110e" stroke-width="2.8"/>
+          <!-- Kneeling Pale Woodcut Torso & Legs -->
+          <path d="M 128,206 L 162,206 L 166,274 L 122,274 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <path d="M 124,272 L 98,318 L 134,328 L 146,274 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <path d="M 152,272 L 182,312 L 176,348 L 160,348 L 164,314 L 144,274 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <!-- Pale Face & Hollow Eyes -->
+          <circle cx="144" cy="186" r="16" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <circle cx="138" cy="185" r="3" fill="#14110e"/><circle cx="149" cy="185" r="3" fill="#14110e"/>
+          <line x1="140" y1="194" x2="147" y2="194" stroke="#14110e" stroke-width="2"/>
+          <!-- Arms Holding Pitchers -->
+          <path d="M 128,214 L 96,242" stroke="#dfd2bc" stroke-width="8" stroke-linecap="round"/>
+          <path d="M 162,214 L 192,248" stroke="#dfd2bc" stroke-width="8" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Two Crimson Pitchers Pouring Five Streams Into Land & Water
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 14)">
+          <!-- Left Pitcher & Streams onto Earth -->
+          <path d="M 78,236 L 98,236 L 104,264 L 74,264 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.8"/>
+          <path d="M 80,264 Q 68,296 62,324 M 88,264 Q 84,298 82,326 M 96,264 Q 98,298 102,326"
+                fill="none" stroke="#dfd2bc" stroke-width="3" stroke-linecap="round"/>
+          <!-- Right Pitcher & Streams into Pool -->
+          <path d="M 186,242 L 206,242 L 212,270 L 182,270 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.8"/>
+          <path d="M 192,270 Q 198,312 194,358 M 202,270 Q 214,312 216,358"
+                fill="none" stroke="#dfd2bc" stroke-width="3" stroke-linecap="round"/>
+          <!-- Concentric Ripples in Pool -->
+          <ellipse cx="204" cy="364" rx="28" ry="6" fill="none" stroke="#dfd2bc" stroke-width="2"/>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'XVIII',
+    title: 'LA LUNE',
+    physics: [
+      { accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+      { accel:  0.34, drag: 0.88, boundX: 31, boundY: 34 },
+      { accel:  0.58, drag: 0.86, boundX: 46, boundY: 42 }
+    ],
+    layers: [
+      // Layer 1: Eclipse Sky, Weeping Full-Profile Moon & Rising Blood Drops
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#1c2229"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#crossHatch)"/>
+        <!-- Great Golden Moon with Profile Face Inside Disc -->
+        <g transform="translate(150, 96)">
+          <circle cx="0" cy="0" r="56" fill="#d49b35" stroke="#14110e" stroke-width="3.2"/>
+          <!-- Crimson Rays -->
+          <g stroke="#9e3329" stroke-width="2.8">
+            <line x1="0" y1="-74" x2="0" y2="-58"/><line x1="0" y1="58" x2="0" y2="74"/>
+            <line x1="-74" y1="0" x2="-58" y2="0"/><line x1="58" y1="0" x2="74" y2="0"/>
+            <line x1="-52" y1="-52" x2="-40" y2="-40"/><line x1="52" y1="-52" x2="40" y2="-40"/>
+          </g>
+          <!-- Sorrowful Lunar Profile Face -->
+          <path d="M -8,-34 C -28,-24 -28,24 -8,34 L -16,16 L -24,8 L -14,2 L -18,-10 Z"
+                fill="#cbb68e" stroke="#14110e" stroke-width="2.2"/>
+          <circle cx="-12" cy="-12" r="3" fill="#14110e"/>
+        </g>
+        <!-- Upside-Down Crimson Tears Rising Toward the Moon (Classic Marseille Detail) -->
+        <g fill="#9e3329" stroke="#14110e" stroke-width="1.4">
+          <path d="M 88,168 L 83,182 A 5,5 0 1,0 93,182 Z"/>
+          <path d="M 150,178 L 145,192 A 5,5 0 1,0 155,192 Z"/>
+          <path d="M 212,168 L 207,182 A 5,5 0 1,0 217,182 Z"/>
+        </g>
+      </svg>`,
+
+      // Layer 2: Twin Watchtowers & Winding Midnight Path
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <path d="M -60,268 Q 150,252 360,268 L 360,520 L -60,520 Z" fill="#677064" stroke="#14110e" stroke-width="3.2"/>
+        <!-- Left & Right Watchtowers -->
+        <rect x="26" y="168" width="44" height="106" fill="#8c734b" stroke="#14110e" stroke-width="3"/>
+        <polygon points="22,168 48,142 74,168" fill="#9e3329" stroke="#14110e" stroke-width="2.5"/>
+        <rect x="230" y="168" width="44" height="106" fill="#8c734b" stroke="#14110e" stroke-width="3"/>
+        <polygon points="226,168 252,142 278,168" fill="#9e3329" stroke="#14110e" stroke-width="2.5"/>
+      </svg>`,
+
+      // Layer 3: Two Gaunt Howling Hounds Baying at the Bleeding Moon
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 6)">
+          <!-- Left Pale Dog Howling Upward -->
+          <path d="M 46,326 L 56,274 L 44,246 L 62,254 L 78,278 L 86,326 L 72,326 L 68,298 L 58,326 Z"
+                fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <circle cx="55" cy="256" r="2.8" fill="#9e3329"/>
+          <!-- Right Dark Wolf Howling Upward -->
+          <path d="M 254,326 L 244,274 L 256,246 L 238,254 L 222,278 L 214,326 L 228,326 L 232,298 L 242,326 Z"
+                fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
+          <circle cx="245" cy="256" r="2.8" fill="#d49b35"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Black Swamp Pool & Giant Crimson Crawfish Emerging
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 14)">
+          <!-- Stagnant Dark Marsh Pool -->
+          <ellipse cx="150" cy="368" rx="135" ry="42" fill="#18232c" stroke="#14110e" stroke-width="3.2"/>
+          <!-- Giant Armoured Crimson Crawfish/Lobster -->
+          <ellipse cx="150" cy="366" rx="24" ry="34" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+          <path d="M 134,344 L 114,322 L 128,316 L 138,334 M 166,344 L 186,322 L 172,316 L 162,334"
+                fill="#9e3329" stroke="#14110e" stroke-width="2.8"/>
+          <path d="M 128,360 L 106,356 M 128,372 L 106,376 M 172,360 L 194,356 M 172,372 L 194,376"
+                stroke="#14110e" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="143" cy="336" r="2.5" fill="#d49b35"/><circle cx="157" cy="336" r="2.5" fill="#d49b35"/>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'XIX',
+    title: 'LE SOLEIL',
+    physics: [
+      { accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+      { accel:  0.34, drag: 0.88, boundX: 31, boundY: 34 },
+      { accel:  0.55, drag: 0.86, boundX: 44, boundY: 40 }
+    ],
+    layers: [
+      // Layer 1: Scorched Ochre Sky & Blazing Staring Sun Face
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#cbb68e"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
+        <!-- Blazing Woodcut Sun -->
+        <g transform="translate(150, 102)">
+          <!-- Alternating Straight & Wavy Rays -->
+          <g stroke="#9e3329" stroke-width="3">
+            <line x1="0" y1="-84" x2="0" y2="84"/><line x1="-84" y1="0" x2="84" y2="0"/>
+            <line x1="-60" y1="-60" x2="60" y2="60"/><line x1="60" y1="-60" x2="-60" y2="60"/>
+          </g>
+          <circle cx="0" cy="0" r="46" fill="#d49b35" stroke="#14110e" stroke-width="3.2"/>
+          <!-- Stern Unblinking Sun Face -->
+          <circle cx="-14" cy="-8" r="4" fill="#14110e"/><circle cx="14" cy="-8" r="4" fill="#14110e"/>
+          <path d="M -12,14 Q 0,20 12,14" fill="none" stroke="#14110e" stroke-width="2.5"/>
+        </g>
+        <!-- Falling Golden Sparks -->
+        <g fill="#d49b35" stroke="#14110e" stroke-width="1.2">
+          <circle cx="76" cy="182" r="4.5"/><circle cx="224" cy="182" r="4.5"/>
+          <circle cx="114" cy="204" r="4"/><circle cx="186" cy="204" r="4"/>
+        </g>
+      </svg>`,
+
+      // Layer 2: High Brick Enclosure Wall & Parched Ground
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="218" width="420" height="68" fill="#9e3329" stroke="#14110e" stroke-width="3.2"/>
+        <rect x="-60" y="218" width="420" height="68" fill="url(#crossHatch)"/>
+        <rect x="-60" y="286" width="420" height="220" fill="#7c6848" stroke="#14110e" stroke-width="3.2"/>
+      </svg>`,
+
+      // Layer 3: Two Pale Children Embracing Before the Wall
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 8)">
+          <!-- Left Child -->
+          <path d="M 88,266 L 122,266 L 126,356 L 84,356 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <circle cx="105" cy="244" r="16" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+          <path d="M 90,236 Q 105,220 120,236" fill="none" stroke="#d49b35" stroke-width="6"/>
+          <circle cx="100" cy="243" r="2.6" fill="#14110e"/><circle cx="110" cy="243" r="2.6" fill="#14110e"/>
+
+          <!-- Right Child -->
+          <path d="M 178,266 L 212,266 L 216,356 L 174,356 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <circle cx="195" cy="244" r="16" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+          <path d="M 180,236 Q 195,220 210,236" fill="none" stroke="#2b4c63" stroke-width="6"/>
+          <circle cx="190" cy="243" r="2.6" fill="#14110e"/><circle cx="200" cy="243" r="2.6" fill="#14110e"/>
+
+          <!-- Linked Arms Forming a Circle -->
+          <path d="M 122,276 Q 150,288 178,276" fill="none" stroke="#dfd2bc" stroke-width="8" stroke-linecap="round"/>
+          <path d="M 122,276 Q 150,288 178,276" fill="none" stroke="#14110e" stroke-width="2.5"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Sunflowers & Ring of Solar Stones
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 16)">
+          <!-- Left Sunflower -->
+          <line x1="48" y1="395" x2="54" y2="338" stroke="#14110e" stroke-width="4"/>
+          <circle cx="54" cy="332" r="16" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+          <circle cx="54" cy="332" r="8" fill="#14110e"/>
+          <!-- Right Sunflower -->
+          <line x1="252" y1="395" x2="246" y2="338" stroke="#14110e" stroke-width="4"/>
+          <circle cx="246" cy="332" r="16" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+          <circle cx="246" cy="332" r="8" fill="#14110e"/>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'XX',
+    title: 'LE JUGEMENT',
+    physics: [
+      { accel: -0.15, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.17, drag: 0.89, boundX: 21, boundY: 25 },
+      { accel:  0.35, drag: 0.88, boundX: 32, boundY: 35 },
+      { accel:  0.58, drag: 0.86, boundX: 46, boundY: 42 }
+    ],
+    layers: [
+      // Layer 1: Apocalyptic Cloudburst & Blazing Heavenly Rays
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#231e19"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#crossHatch)"/>
+        <!-- Cloud Bank & Golden Trumpet Rays -->
+        <path d="M 35,142 Q 85,112 150,132 Q 215,112 265,142 L 265,168 L 35,168 Z"
+              fill="#cbb68e" stroke="#14110e" stroke-width="3"/>
+        <polygon points="150,148 56,285 244,285" fill="#d49b35" opacity="0.26"/>
+        <!-- Cracked Graveyard Earth -->
+        <rect x="-60" y="315" width="420" height="200" fill="#5e5749" stroke="#14110e" stroke-width="3.2"/>
+      </svg>`,
+
+      // Layer 2: Winged Archangel Sounding the Cross-Banner Trumpet
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <!-- Crimson & Gold Angel Wings -->
+        <path d="M 122,82 C 66,44 42,78 62,126 L 122,118 Z" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+        <path d="M 178,82 C 234,44 258,78 238,126 L 178,118 Z" fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+        <!-- Angel Head & Halo -->
+        <circle cx="150" cy="72" r="24" fill="none" stroke="#d49b35" stroke-width="3"/>
+        <circle cx="150" cy="74" r="15" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+        <!-- Long Brass Last-Trumpet & Cross Pennant -->
+        <polygon points="150,84 138,176 162,176" fill="#d49b35" stroke="#14110e" stroke-width="2.8"/>
+        <rect x="156" y="114" width="38" height="32" fill="#e8dcc4" stroke="#14110e" stroke-width="2.2"/>
+        <line x1="175" y1="118" x2="175" y2="142" stroke="#9e3329" stroke-width="4"/>
+        <line x1="163" y1="130" x2="187" y2="130" stroke="#9e3329" stroke-width="4"/>
+      </svg>`,
+
+      // Layer 3: Three Pale Corpses Rising From Open Stone Coffins
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 8)">
+          <!-- Left Risen Figure -->
+          <path d="M 52,332 L 58,266 L 84,266 L 90,332 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+          <circle cx="71" cy="248" r="13" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+          <circle cx="67" cy="247" r="2.2" fill="#14110e"/><circle cx="75" cy="247" r="2.2" fill="#14110e"/>
+
+          <!-- Right Risen Figure -->
+          <path d="M 210,332 L 216,266 L 242,266 L 248,332 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+          <circle cx="229" cy="248" r="13" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+          <circle cx="225" cy="247" r="2.2" fill="#14110e"/><circle cx="233" cy="247" r="2.2" fill="#14110e"/>
+
+          <!-- Center Risen Figure Seen From Behind (Classic Marseille Composition) -->
+          <path d="M 128,342 L 134,258 L 166,258 L 172,342 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <circle cx="150" cy="238" r="15" fill="#dfd2bc" stroke="#14110e" stroke-width="2.8"/>
+          <path d="M 134,268 L 114,232 M 166,268 L 186,232" stroke="#dfd2bc" stroke-width="7" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Open Stone Sarcophagus & Skeletal Hands
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 16)">
+          <!-- Open Stone Coffin Rim -->
+          <polygon points="88,334 212,334 226,396 74,396" fill="#2b4c63" stroke="#14110e" stroke-width="3.5"/>
+          <polygon points="102,342 198,342 206,362 94,362" fill="#14110e"/>
+        </g>
+      </svg>`
+    ]
+  },
+
+  {
+    numeral: 'XXI',
+    title: 'LE MONDE',
+    physics: [
+      { accel: -0.14, drag: 0.90, boundX: 16, boundY: 20 },
+      { accel:  0.16, drag: 0.89, boundX: 20, boundY: 24 },
+      { accel:  0.34, drag: 0.88, boundX: 31, boundY: 34 },
+      { accel:  0.56, drag: 0.86, boundX: 46, boundY: 42 }
+    ],
+    layers: [
+      // Layer 1: Aged Parchment Sky & Four Evangelist Beasts in the Corners
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <rect x="-60" y="-60" width="420" height="580" fill="#cbb68e"/>
+        <rect x="-60" y="-60" width="420" height="580" fill="url(#woodHatch)"/>
+        <!-- Top Left: Angel / Man -->
+        <g transform="translate(46, 54)">
+          <circle cx="0" cy="0" r="22" fill="#dfd2bc" stroke="#14110e" stroke-width="2.5"/>
+          <circle cx="-5" cy="-3" r="2.2" fill="#14110e"/><circle cx="5" cy="-3" r="2.2" fill="#14110e"/>
+        </g>
+        <!-- Top Right: Eagle -->
+        <g transform="translate(254, 54)">
+          <circle cx="0" cy="0" r="22" fill="#2b4c63" stroke="#14110e" stroke-width="2.5"/>
+          <polygon points="-8,0 10,-6 4,8" fill="#d49b35"/>
+        </g>
+        <!-- Bottom Left: Winged Bull -->
+        <g transform="translate(46, 354)">
+          <circle cx="0" cy="0" r="22" fill="#9e3329" stroke="#14110e" stroke-width="2.5"/>
+          <path d="M -10,-12 Q -16,-24 -4,-16 M 10,-12 Q 16,-24 4,-16" fill="none" stroke="#e8dcc4" stroke-width="2.5"/>
+        </g>
+        <!-- Bottom Right: Winged Lion -->
+        <g transform="translate(254, 354)">
+          <circle cx="0" cy="0" r="22" fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+          <circle cx="-5" cy="-3" r="2.2" fill="#14110e"/><circle cx="5" cy="-3" r="2.2" fill="#14110e"/>
+        </g>
+      </svg>`,
+
+      // Layer 2: Great Oval Laurel & Thorn Mandorla Wreath
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <!-- Outer Laurel Wreath Ring -->
+        <ellipse cx="150" cy="205" rx="92" ry="136" fill="none" stroke="#14110e" stroke-width="22"/>
+        <ellipse cx="150" cy="205" rx="92" ry="136" fill="none" stroke="#677064" stroke-width="15"/>
+        <ellipse cx="150" cy="205" rx="92" ry="136" fill="none" stroke="#d49b35" stroke-width="4" stroke-dasharray="10 12"/>
+        <!-- Crimson Ribbons Tying Top & Bottom of Wreath -->
+        <path d="M 126,68 L 150,82 L 174,68 L 164,54 L 150,66 L 136,54 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.2"/>
+        <path d="M 126,342 L 150,328 L 174,342 L 164,356 L 150,344 L 136,356 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.2"/>
+      </svg>`,
+
+      // Layer 3: The Dancing Androgynous World-Dancer Inside the Mandorla
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 4)">
+          <!-- Pale Dancing Body with Crossed Leg -->
+          <path d="M 136,158 L 164,158 L 160,224 L 140,224 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <!-- Standing Left Leg -->
+          <path d="M 142,224 L 144,298 L 156,298 L 154,224 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <!-- Crossed Right Leg -->
+          <path d="M 152,224 L 176,248 L 136,274 L 130,264 L 160,246 L 144,230 Z" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <!-- Flowing Crimson Scarf Draped Across Dancer -->
+          <path d="M 110,174 Q 150,152 192,188 Q 168,236 122,226 Z" fill="#9e3329" stroke="#14110e" stroke-width="2.8"/>
+          <!-- Pale Head & Golden Curls -->
+          <circle cx="150" cy="134" r="16" fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+          <path d="M 134,130 C 122,136 122,154 134,158 M 166,130 C 178,136 178,154 166,158"
+                fill="none" stroke="#d49b35" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="145" cy="133" r="2.8" fill="#14110e"/><circle cx="155" cy="133" r="2.8" fill="#14110e"/>
+          <path d="M 145,142 Q 150,147 155,142" fill="none" stroke="#14110e" stroke-width="2"/>
+          <!-- Raised Arms Holding Wand & Vial -->
+          <path d="M 136,164 L 108,144" stroke="#dfd2bc" stroke-width="7" stroke-linecap="round"/>
+          <path d="M 164,164 L 192,144" stroke="#dfd2bc" stroke-width="7" stroke-linecap="round"/>
+        </g>
+      </svg>`,
+
+      // Layer 4: Foreground Wand of Creation & Crimson Elixir Vial
+      `<svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+        <g transform="translate(0, 12)">
+          <!-- Left Hand Wand -->
+          <line x1="94" y1="112" x2="118" y2="164" stroke="#14110e" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="94" y1="112" x2="118" y2="164" stroke="#d49b35" stroke-width="2"/>
+          <!-- Right Hand Crimson Vial -->
+          <ellipse cx="196" cy="136" rx="7" ry="11" fill="#9e3329" stroke="#14110e" stroke-width="2.2"/>
+          <rect x="193" y="121" width="6" height="5" fill="#d49b35" stroke="#14110e" stroke-width="1.5"/>
+        </g>
+      </svg>`
+    ]
+  }
 
 
 ];
