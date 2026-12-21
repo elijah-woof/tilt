@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>iOS Gyro Parallax Reveal</title>
+  <title>iOS Gyro Tarot Card Parallax</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -12,119 +12,188 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #111318;
-      color: #f4f4f6;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0b0c12;
+      color: #f3e9d2;
+      font-family: Georgia, "Times New Roman", serif;
       overflow: hidden;
       touch-action: none;
+      perspective: 1000px;
     }
 
-    /* Scene container */
-    .stage {
+    /* 1. Atmospheric Background Behind the Card */
+    .ambient-bg {
+      position: fixed;
+      inset: -60px;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(114, 78, 179, 0.22), transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(212, 163, 89, 0.14), transparent 55%),
+        radial-gradient(2px 2px at 20% 30%, rgba(255,255,255,0.45), transparent),
+        radial-gradient(2px 2px at 80% 20%, rgba(255,255,255,0.35), transparent),
+        radial-gradient(1.5px 1.5px at 65% 80%, rgba(255,255,255,0.4), transparent),
+        radial-gradient(2px 2px at 35% 70%, rgba(255,255,255,0.3), transparent),
+        #0b0c12;
+      will-change: transform;
+      z-index: 0;
+    }
+
+    /* 2. Floating Tarot Card Frame */
+    .tarot-card {
       position: relative;
-      width: 280px;
-      height: 280px;
-      border-radius: 24px;
-      background: #1c2029;
-      border: 1px solid #2e3444;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    /* Hidden layer (moves slightly opposite to foreground) */
-    .secret-layer {
-      position: absolute;
-      text-align: center;
-      padding: 20px;
-      will-change: transform;
-    }
-
-    .secret-layer h2 {
-      font-size: 1.4rem;
-      color: #ffd166;
-      letter-spacing: 0.05em;
-    }
-
-    /* Foreground blocker object */
-    .cover-object {
-      position: absolute;
-      width: 170px;
-      height: 170px;
+      z-index: 2;
+      width: 260px;
+      height: 430px;
       border-radius: 20px;
-      background: linear-gradient(135deg, #3a86ff, #8338ec);
-      box-shadow: 0 18px 35px rgba(0, 0, 0, 0.45);
+      padding: 14px;
+      background: linear-gradient(145deg, #1e1a2b, #12101a);
+      border: 2px solid #c9a255;
+      box-shadow:
+        0 28px 60px rgba(0, 0, 0, 0.75),
+        inset 0 0 18px rgba(201, 162, 85, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      will-change: transform;
+      transform-style: preserve-3d;
+    }
+
+    /* Inner clipped window for artwork depth */
+    .card-window {
+      position: relative;
+      flex: 1;
+      border-radius: 12px;
+      border: 1px solid rgba(201, 162, 85, 0.55);
+      overflow: hidden;
+      background: #131122;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 600;
+    }
+
+    /* 3A. Deep inner sky layer inside card */
+    .inner-sky {
+      position: absolute;
+      inset: -35px;
+      background:
+        radial-gradient(circle at 50% 38%, #3c2a6e 0%, #19152e 65%, #0e0c1a 100%);
       will-change: transform;
+    }
+
+    /* 3B. Mid-ground hidden sigil / secret text revealed on tilt */
+    .inner-secret {
+      position: absolute;
+      bottom: 24px;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(243, 210, 138, 0.85);
+      will-change: transform;
+    }
+
+    /* 3C. Foreground floating moon/sun emblem inside card */
+    .inner-emblem {
+      position: relative;
+      width: 116px;
+      height: 116px;
+      border-radius: 50%;
+      border: 1.5px solid #e6c27a;
+      background: radial-gradient(circle at 35% 35%, #2e264f, #151226);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.6rem;
+      color: #f3d28a;
+      will-change: transform;
+    }
+
+    /* Card header & footer typography */
+    .card-label {
+      text-align: center;
+      letter-spacing: 0.22em;
+      font-size: 0.78rem;
+      color: #d8b872;
+      padding: 6px 0 2px;
+      text-transform: uppercase;
+    }
+
+    .controls {
+      position: relative;
+      z-index: 3;
+      margin-top: 26px;
+      text-align: center;
     }
 
     button {
-      margin-top: 24px;
-      padding: 12px 22px;
-      font-size: 1rem;
+      padding: 11px 22px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.92rem;
       font-weight: 600;
-      border: none;
-      border-radius: 12px;
-      background: #f4f4f6;
-      color: #111318;
+      border: 1px solid #c9a255;
+      border-radius: 999px;
+      background: rgba(24, 20, 36, 0.9);
+      color: #f3e9d2;
       cursor: pointer;
     }
 
     .hint {
-      margin-top: 12px;
-      font-size: 0.85rem;
-      color: #8d95a5;
+      margin-top: 10px;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 0.8rem;
+      color: #938ca3;
     }
   </style>
 </head>
 <body>
 
-  <div class="stage" id="stage">
-    <div class="secret-layer" id="secret">
-      <h2>CODE: 4815</h2>
-      <p>Hidden clue revealed</p>
+  <!-- Background behind the card -->
+  <div class="ambient-bg" id="ambientBg"></div>
+
+  <!-- Main Tarot Card -->
+  <div class="tarot-card" id="tarotCard">
+    <div class="card-label">XVIII</div>
+
+    <div class="card-window">
+      <div class="inner-sky" id="innerSky"></div>
+      <div class="inner-secret" id="innerSecret">HIDDEN PATH • IV</div>
+      <div class="inner-emblem" id="innerEmblem">☾</div>
     </div>
-    <div class="cover-object" id="cover">Tilt Me</div>
+
+    <div class="card-label">The Moon</div>
   </div>
 
-  <button id="startBtn">Enable Motion / Start</button>
-  <p class="hint" id="status">Tap to calibrate tilt (or drag/hover on desktop)</p>
+  <div class="controls">
+    <button id="startBtn">Awaken Card (Enable Tilt)</button>
+    <p class="hint" id="status">Tap to calibrate tilt (or move pointer/drag)</p>
+  </div>
 
   <script>
-    const cover = document.getElementById('cover');
-    const secret = document.getElementById('secret');
+    const ambientBg = document.getElementById('ambientBg');
+    const tarotCard = document.getElementById('tarotCard');
+    const innerSky = document.getElementById('innerSky');
+    const innerSecret = document.getElementById('innerSecret');
+    const innerEmblem = document.getElementById('innerEmblem');
     const startBtn = document.getElementById('startBtn');
     const status = document.getElementById('status');
 
-    // Target offset (from sensor or mouse) vs. current rendered position
     let targetX = 0, targetY = 0;
     let currentX = 0, currentY = 0;
-
-    // Velocity tracking for smooth ease-in + ease-out spring feel
     let velX = 0, velY = 0;
 
-    // Calibration baseline so any holding angle starts at center (0,0)
     let baseBeta = null;
     let baseGamma = null;
 
-    const MAX_TILT = 30;     // Max degrees of tilt before clamping
-    const MAX_SHIFT = 95;    // Max pixels the cover object can travel
-    const STIFFNESS = 0.08;  // Ease-in acceleration toward target
-    const DAMPING = 0.78;    // Ease-out deceleration / smoothness
+    const MAX_TILT = 28;     // Max tilt angle in degrees
+    const MAX_SHIFT = 36;    // Base pixel travel for card frame
+    const STIFFNESS = 0.065; // Ease-in acceleration (lower = heavier feel)
+    const DAMPING = 0.80;    // Ease-out glide smoothness
 
     function clamp(val, min, max) {
       return Math.max(min, Math.min(max, val));
     }
 
-    // 1. Handle iOS Gyro / Orientation events
     function handleOrientation(event) {
       if (event.beta === null || event.gamma === null) return;
 
-      // Capture resting angle on first reading
       if (baseBeta === null) {
         baseBeta = event.beta;
         baseGamma = event.gamma;
@@ -137,11 +206,9 @@
       targetY = (deltaBeta / MAX_TILT) * MAX_SHIFT;
     }
 
-    // 2. Fallback: Mouse move (desktop) or Touch drag (if permission denied)
     function handlePointerMove(clientX, clientY) {
-      const rect = document.getElementById('stage').getBoundingClientRect();
-      const normX = ((clientX - rect.left) / rect.width) * 2 - 1;  // -1 to 1
-      const normY = ((clientY - rect.top) / rect.height) * 2 - 1;  // -1 to 1
+      const normX = (clientX / window.innerWidth) * 2 - 1;
+      const normY = (clientY / window.innerHeight) * 2 - 1;
 
       targetX = clamp(normX, -1, 1) * MAX_SHIFT;
       targetY = clamp(normY, -1, 1) * MAX_SHIFT;
@@ -152,9 +219,8 @@
       if (e.touches[0]) handlePointerMove(e.touches[0].clientX, e.touches[0].clientY);
     });
 
-    // 3. Animation loop with ease-in / ease-out physics
     function animate() {
-      // Spring-damped interpolation creates natural ease-in and ease-out lag
+      // Spring-damped interpolation for ease-in and ease-out delay
       const forceX = (targetX - currentX) * STIFFNESS;
       const forceY = (targetY - currentY) * STIFFNESS;
 
@@ -164,17 +230,36 @@
       currentX += velX;
       currentY += velY;
 
-      // Foreground moves full distance; hidden layer shifts 25% in opposite direction
-      cover.style.transform = `translate3d(${currentX.toFixed(2)}px, ${currentY.toFixed(2)}px, 0)`;
-      secret.style.transform = `translate3d(${(-currentX * 0.25).toFixed(2)}px, ${(-currentY * 0.25).toFixed(2)}px, 0)`;
+      // Subtle 3D rotation matching tilt direction
+      const rotY = (currentX / MAX_SHIFT) * 10;
+      const rotX = -(currentY / MAX_SHIFT) * 10;
+
+      // 1. Background behind card drifts slowly opposite
+      ambientBg.style.transform =
+        `translate3d(${(-currentX * 0.45).toFixed(2)}px, ${(-currentY * 0.45).toFixed(2)}px, 0)`;
+
+      // 2. Card frame floats and tilts in 3D
+      tarotCard.style.transform =
+        `translate3d(${(currentX * 0.65).toFixed(2)}px, ${(currentY * 0.65).toFixed(2)}px, 0) ` +
+        `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
+
+      // 3. Inside the card window: layers separate by depth
+      innerSky.style.transform =
+        `translate3d(${(-currentX * 0.4).toFixed(2)}px, ${(-currentY * 0.4).toFixed(2)}px, 0)`;
+
+      innerSecret.style.transform =
+        `translate3d(${(-currentX * 0.15).toFixed(2)}px, ${(-currentY * 0.15).toFixed(2)}px, 0)`;
+
+      // Foreground emblem shifts forward so tilting peeks behind it
+      innerEmblem.style.transform =
+        `translate3d(${(currentX * 0.85).toFixed(2)}px, ${(currentY * 0.85).toFixed(2)}px, 0)`;
 
       requestAnimationFrame(animate);
     }
     animate();
 
-    // 4. Request iOS 13+ Motion Permission on button tap
     startBtn.addEventListener('click', async () => {
-      baseBeta = null; // Reset baseline on every tap to recalibrate
+      baseBeta = null;
       baseGamma = null;
 
       if (typeof DeviceOrientationEvent !== 'undefined' &&
@@ -183,17 +268,16 @@
           const response = await DeviceOrientationEvent.requestPermission();
           if (response === 'granted') {
             window.addEventListener('deviceorientation', handleOrientation);
-            status.textContent = 'Tilt active — tap button anytime to recenter';
+            status.textContent = 'Tilt phone to peer behind the emblem • Tap to recenter';
           } else {
-            status.textContent = 'Permission denied — drag finger to move object';
+            status.textContent = 'Motion denied — drag finger across screen';
           }
         } catch (err) {
-          status.textContent = 'Requires HTTPS — drag finger to test fallback';
+          status.textContent = 'HTTPS required — drag finger to preview';
         }
       } else {
-        // Non-iOS devices or browsers without requestPermission
         window.addEventListener('deviceorientation', handleOrientation);
-        status.textContent = 'Tilt or move pointer to reveal';
+        status.textContent = 'Tilt or move pointer to peer behind the emblem';
       }
     });
   </script>
