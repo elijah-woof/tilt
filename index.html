@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Major Arcana — Starry Sky, Deck Drawer & Shuffle</title>
+  <title>Le Mat — Creepy Tarot de Marseille 2.5D Motion</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -13,8 +13,8 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background: #04050a;
-      color: #f3e9d2;
+      background: #060609;
+      color: #e8dcc4;
       font-family: Georgia, "Times New Roman", serif;
       overflow: hidden;
       touch-action: none;
@@ -22,263 +22,125 @@
       user-select: none;
     }
 
-    /* 1A. Deep Cosmic Nebula & Distant Stars */
+    /* Ambient Starry Sky */
     .star-sky-far {
       position: fixed;
       inset: -90px;
       background:
-        radial-gradient(ellipse at 25% 20%, rgba(72, 52, 138, 0.28), transparent 55%),
-        radial-gradient(ellipse at 78% 80%, rgba(32, 68, 122, 0.25), transparent 55%),
-        radial-gradient(circle at 50% 50%, rgba(212, 163, 89, 0.08), transparent 65%),
-        radial-gradient(1.5px 1.5px at 8% 14%, rgba(255,255,255,0.75), transparent),
-        radial-gradient(1px 1px at 16% 42%, rgba(255,255,255,0.55), transparent),
-        radial-gradient(1.5px 1.5px at 24% 78%, rgba(210,225,255,0.7), transparent),
-        radial-gradient(1px 1px at 31% 22%, rgba(255,255,255,0.5), transparent),
-        radial-gradient(1.5px 1.5px at 39% 61%, rgba(255,240,210,0.65), transparent),
-        radial-gradient(1px 1px at 47% 12%, rgba(255,255,255,0.6), transparent),
-        radial-gradient(1.5px 1.5px at 54% 86%, rgba(255,255,255,0.7), transparent),
-        radial-gradient(1px 1px at 62% 33%, rgba(210,225,255,0.55), transparent),
-        radial-gradient(1.5px 1.5px at 71% 52%, rgba(255,255,255,0.65), transparent),
-        radial-gradient(1px 1px at 79% 18%, rgba(255,240,210,0.6), transparent),
-        radial-gradient(1.5px 1.5px at 86% 69%, rgba(255,255,255,0.75), transparent),
-        radial-gradient(1px 1px at 93% 38%, rgba(255,255,255,0.5), transparent),
-        radial-gradient(1px 1px at 12% 88%, rgba(255,255,255,0.55), transparent),
-        radial-gradient(1.5px 1.5px at 66% 92%, rgba(210,225,255,0.6), transparent),
-        #04050a;
+        radial-gradient(ellipse at 25% 20%, rgba(58, 34, 48, 0.35), transparent 55%),
+        radial-gradient(ellipse at 78% 80%, rgba(24, 42, 54, 0.35), transparent 55%),
+        radial-gradient(1.5px 1.5px at 12% 18%, rgba(245,232,205,0.6), transparent),
+        radial-gradient(1px 1px at 28% 62%, rgba(245,232,205,0.45), transparent),
+        radial-gradient(1.5px 1.5px at 72% 24%, rgba(245,232,205,0.55), transparent),
+        radial-gradient(1px 1px at 84% 74%, rgba(245,232,205,0.5), transparent),
+        #060609;
       will-change: transform;
       z-index: 0;
     }
 
-    /* 1B. Closer Bright Twinkling Stars Layer */
-    .star-sky-near {
-      position: fixed;
-      inset: -110px;
-      background:
-        radial-gradient(2.5px 2.5px at 14% 26%, rgba(255, 248, 225, 0.95), transparent),
-        radial-gradient(2px 2px at 28% 64%, rgba(195, 220, 255, 0.9), transparent),
-        radial-gradient(2.5px 2.5px at 44% 19%, rgba(255, 255, 255, 0.95), transparent),
-        radial-gradient(2px 2px at 58% 74%, rgba(255, 232, 185, 0.85), transparent),
-        radial-gradient(3px 3px at 74% 29%, rgba(255, 255, 255, 0.95), transparent),
-        radial-gradient(2px 2px at 84% 58%, rgba(195, 220, 255, 0.9), transparent),
-        radial-gradient(2.5px 2.5px at 19% 82%, rgba(255, 255, 255, 0.85), transparent),
-        radial-gradient(2px 2px at 89% 14%, rgba(255, 240, 200, 0.9), transparent),
-        radial-gradient(2.5px 2.5px at 36% 45%, rgba(255, 255, 255, 0.8), transparent),
-        radial-gradient(2px 2px at 68% 44%, rgba(210, 230, 255, 0.85), transparent);
-      animation: twinkle 5.5s ease-in-out infinite alternate;
-      will-change: transform, opacity;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    @keyframes twinkle {
-      0% { opacity: 0.55; }
-      50% { opacity: 1; }
-      100% { opacity: 0.68; }
-    }
-
-    /* 1C. Shooting Stars Layer */
-    .shooting-star-layer {
-      position: fixed;
-      inset: 0;
-      overflow: hidden;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .shooting-star {
-      position: absolute;
-      width: 130px;
-      height: 2px;
-      background: linear-gradient(90deg, rgba(255, 248, 225, 0.95), rgba(195, 220, 255, 0.45), transparent);
-      border-radius: 999px;
-      filter: drop-shadow(0 0 6px rgba(255, 244, 210, 0.85));
-      opacity: 0;
-      transform-origin: left center;
-      animation: meteorStreak var(--dur, 1.1s) cubic-bezier(0.15, 0.6, 0.35, 1) forwards;
-    }
-
-    .shooting-star::before {
-      content: '';
-      position: absolute;
-      left: 0;
-      top: -1.5px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: #fffdf5;
-      box-shadow: 0 0 10px 2px rgba(255, 244, 210, 0.9);
-    }
-
-    @keyframes meteorStreak {
-      0% {
-        opacity: 0;
-        transform: rotate(var(--angle, 32deg)) translateX(0) scaleX(0.3);
-      }
-      15% {
-        opacity: 1;
-        scale: 1;
-      }
-      80% {
-        opacity: 0.85;
-      }
-      100% {
-        opacity: 0;
-        transform: rotate(var(--angle, 32deg)) translateX(-460px) scaleX(1.15);
-      }
-    }
-
-    /* Deck wrapper handles vertical swipe & shuffle transitions */
     .deck-slot {
       position: relative;
       z-index: 2;
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
     }
 
-    .deck-slot.shuffling {
-      animation: shuffleSpin 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    @keyframes shuffleSpin {
-      0% { transform: scale(1) rotate(0deg); }
-      40% { transform: scale(0.86) rotate(-7deg) translateY(-18px); opacity: 0.65; }
-      75% { transform: scale(1.04) rotate(4deg); opacity: 1; }
-      100% { transform: scale(1) rotate(0deg); }
-    }
-
-    /* 2. Larger Floating Tarot Card Frame */
+    /* Distressed Tarot de Marseille Card Frame */
     .tarot-card {
       position: relative;
-      width: min(324px, 84vw);
-      height: min(526px, 66dvh);
-      border-radius: 24px;
-      padding: 16px;
-      background: linear-gradient(145deg, #1e1a2b, #110f19);
-      border: 2px solid #c9a255;
+      width: min(326px, 84vw);
+      height: min(540px, 70dvh);
+      border-radius: 18px;
+      padding: 14px;
+      background: linear-gradient(155deg, #241e18, #120f0c);
+      border: 2px solid #b89558;
       box-shadow:
-        0 32px 70px rgba(0, 0, 0, 0.88),
-        0 0 35px rgba(72, 52, 138, 0.22),
-        inset 0 0 20px rgba(201, 162, 85, 0.26);
+        0 34px 75px rgba(0, 0, 0, 0.92),
+        inset 0 0 18px rgba(0, 0, 0, 0.85);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       will-change: transform;
       transform-style: preserve-3d;
-      transition: border-color 0.4s ease, box-shadow 0.4s ease;
     }
 
-    .tarot-card.revealed {
-      border-color: #ffe299;
-      box-shadow:
-        0 32px 75px rgba(201, 162, 85, 0.35),
-        inset 0 0 26px rgba(255, 226, 153, 0.45);
+    .card-header {
+      text-align: center;
+      font-size: 0.78rem;
+      letter-spacing: 0.32em;
+      color: #cbb07a;
+      padding-bottom: 6px;
+      border-bottom: 1px solid rgba(184, 149, 88, 0.35);
     }
 
-    /* Inner clipped shadowbox window */
+    /* Clipped 2.5D Shadowbox Window */
     .card-window {
       position: relative;
       flex: 1;
-      border-radius: 14px;
-      border: 1px solid rgba(201, 162, 85, 0.55);
+      margin: 8px 0;
+      border-radius: 8px;
+      border: 2px solid #14110e;
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.95);
       overflow: hidden;
-      background: #131122;
+      background: #1c1915;
+    }
+
+    /* Woodcut Layer Containers */
+    .depth-layer {
+      position: absolute;
+      inset: -36px;
       display: flex;
       align-items: center;
       justify-content: center;
+      pointer-events: none;
+      will-change: transform;
     }
 
-    /* 3A. Deep inner nebula sky */
-    .inner-sky {
+    .depth-layer svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+
+    /* Subtle Vignette & Aged Paper Grain Overlay */
+    .vignette-overlay {
       position: absolute;
-      inset: -48px;
-      background: radial-gradient(circle at 50% 38%, #3c2a6e 0%, #19152e 65%, #0e0c1a 100%);
-      will-change: transform;
-      transition: background 0.4s ease;
+      inset: 0;
+      background: radial-gradient(circle at 50% 45%, transparent 52%, rgba(8, 6, 5, 0.72) 100%);
+      pointer-events: none;
+      z-index: 6;
     }
 
-    /* 3B. Hidden clue tucked directly behind the astrology emblem */
-    .inner-secret {
-      position: absolute;
-      text-align: center;
-      padding: 0 22px;
-      will-change: transform;
-    }
-
-    .secret-sigil {
-      font-size: 1.45rem;
-      color: #ffe299;
-      letter-spacing: 0.14em;
-      text-shadow: 0 0 14px rgba(255, 226, 153, 0.75);
-    }
-
-    .secret-text {
-      margin-top: 8px;
-      font-size: 0.78rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: rgba(243, 210, 138, 0.94);
-    }
-
-    /* 3C. Viscous Honey-Suspended Astrology Medallion */
-    .inner-emblem {
-      position: relative;
-      width: 144px;
-      height: 144px;
-      border-radius: 50%;
-      border: 1.5px solid #e6c27a;
-      background: radial-gradient(circle at 35% 32%, #352b59, #151226 75%);
-      box-shadow:
-        0 18px 36px rgba(0, 0, 0, 0.8),
-        inset 0 0 16px rgba(230, 194, 122, 0.28);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #f6d794;
-      will-change: transform;
-    }
-
-    .emblem-glyph {
-      font-size: 3.3rem;
-      line-height: 1;
-      text-shadow: 0 2px 12px rgba(246, 215, 148, 0.4);
-    }
-
-    .emblem-sign {
-      margin-top: 6px;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 0.62rem;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: rgba(230, 194, 122, 0.78);
-    }
-
-    /* 3D. Tilt-reactive holographic foil shimmer */
     .foil-glint {
       position: absolute;
       inset: -60%;
       background: linear-gradient(
-        115deg,
-        transparent 35%,
-        rgba(255, 236, 179, 0.16) 46%,
-        rgba(179, 229, 255, 0.22) 50%,
-        rgba(255, 198, 240, 0.14) 54%,
-        transparent 65%
+        118deg,
+        transparent 38%,
+        rgba(232, 212, 168, 0.11) 48%,
+        rgba(175, 65, 55, 0.10) 52%,
+        transparent 62%
       );
       mix-blend-mode: screen;
       pointer-events: none;
+      z-index: 7;
       will-change: transform, opacity;
     }
 
-    .card-label {
+    .card-footer {
       text-align: center;
-      letter-spacing: 0.24em;
-      font-size: 0.86rem;
-      color: #d8b872;
-      padding: 7px 0 3px;
+      padding: 6px 4px 2px;
+      border-top: 1px solid rgba(184, 149, 88, 0.35);
+      background: rgba(15, 12, 9, 0.65);
+    }
+
+    .card-title {
+      letter-spacing: 0.28em;
+      font-size: 0.92rem;
+      font-weight: bold;
+      color: #e6cfa1;
       text-transform: uppercase;
     }
 
-    /* HUD & Action Bar */
+    /* HUD */
     .hud {
       position: relative;
       z-index: 3;
@@ -287,544 +149,240 @@
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
     }
 
-    .progress-pill {
-      display: inline-block;
-      margin-bottom: 8px;
-      padding: 4px 13px;
-      border-radius: 999px;
-      font-size: 0.75rem;
-      letter-spacing: 0.05em;
-      background: rgba(201, 162, 85, 0.14);
-      border: 1px solid rgba(201, 162, 85, 0.35);
-      color: #e6c27a;
-      cursor: pointer;
-    }
-
-    .btn-row {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-
     button {
-      padding: 9px 16px;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 9px 18px;
       font-size: 0.84rem;
       font-weight: 600;
-      border: 1px solid #c9a255;
+      border: 1px solid #b89558;
       border-radius: 999px;
-      background: rgba(18, 16, 30, 0.92);
-      color: #f3e9d2;
+      background: rgba(20, 17, 14, 0.92);
+      color: #e8dcc4;
       cursor: pointer;
-      transition: transform 0.15s ease, background 0.25s ease, opacity 0.25s ease;
     }
 
-    button:active {
-      transform: scale(0.96);
-    }
-
-    button.shuffle-ready {
-      background: linear-gradient(135deg, #c9a255, #e6c27a);
-      color: #120f1c;
-      box-shadow: 0 0 18px rgba(230, 194, 122, 0.45);
-    }
-
-    button:disabled {
-      opacity: 0.42;
-      cursor: not-allowed;
-    }
+    button:active { transform: scale(0.96); }
 
     .hint {
-      margin-top: 7px;
+      margin-top: 8px;
       font-size: 0.75rem;
-      color: #938ca3;
-    }
-
-    /* 4. Slide-Up Deck Drawer */
-    .drawer-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(4, 5, 10, 0.72);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-      z-index: 10;
-    }
-
-    .drawer-backdrop.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .deck-drawer {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 76dvh;
-      max-width: 540px;
-      margin: 0 auto;
-      background: linear-gradient(180deg, #161324 0%, #0b0a12 100%);
-      border-top: 1.5px solid #c9a255;
-      border-radius: 24px 24px 0 0;
-      box-shadow: 0 -20px 50px rgba(0, 0, 0, 0.85);
-      transform: translateY(102%);
-      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 11;
-      display: flex;
-      flex-direction: column;
-      touch-action: pan-y;
-    }
-
-    .deck-drawer.open {
-      transform: translateY(0);
-    }
-
-    .drawer-header {
-      padding: 16px 20px 12px;
-      border-bottom: 1px solid rgba(201, 162, 85, 0.25);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .drawer-title {
-      font-size: 0.95rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #f3d28a;
-    }
-
-    .drawer-actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    .drawer-actions button {
-      padding: 6px 12px;
-      font-size: 0.75rem;
-    }
-
-    .drawer-grid {
-      flex: 1;
-      overflow-y: auto;
-      padding: 16px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .mini-card {
-      border-radius: 12px;
-      padding: 10px 8px;
-      background: rgba(26, 22, 40, 0.85);
-      border: 1px solid rgba(201, 162, 85, 0.28);
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
-    }
-
-    .mini-card.active {
-      border-color: #ffffff;
-      box-shadow: 0 0 12px rgba(255, 255, 255, 0.25);
-    }
-
-    .mini-card.awakened {
-      background: linear-gradient(145deg, rgba(46, 38, 77, 0.92), rgba(24, 20, 42, 0.95));
-      border-color: #e6c27a;
-    }
-
-    .mini-num {
-      font-size: 0.68rem;
-      letter-spacing: 0.15em;
-      color: #c9a255;
-    }
-
-    .mini-glyph {
-      font-size: 1.5rem;
-      margin: 4px 0;
-      color: #f6d794;
-    }
-
-    .mini-card:not(.awakened) .mini-glyph {
-      opacity: 0.45;
-    }
-
-    .mini-name {
-      font-size: 0.7rem;
-      color: #f3e9d2;
-      line-height: 1.2;
-    }
-
-    .mini-clue {
-      margin-top: 5px;
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 0.58rem;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #ffe299;
-    }
-
-    .mini-card:not(.awakened) .mini-clue {
-      color: #777087;
+      color: #8f8574;
     }
   </style>
 </head>
 <body>
 
-  <!-- Starry Sky + Shooting Stars -->
   <div class="star-sky-far" id="starSkyFar"></div>
-  <div class="star-sky-near" id="starSkyNear"></div>
-  <div class="shooting-star-layer" id="shootingStarLayer"></div>
 
-  <div class="deck-slot" id="deckSlot">
+  <div class="deck-slot">
     <div class="tarot-card" id="tarotCard">
-      <div class="card-label" id="cardNumeral">0</div>
+      <div class="card-header">✦ LE MAT • 0 ✦</div>
 
       <div class="card-window">
-        <div class="inner-sky" id="innerSky"></div>
+        <!-- LAYER 1: Eerie Woodcut Sky, Weeping Eclipse & Distant Horizon -->
+        <div class="depth-layer" id="layerHorizon" style="z-index: 1;">
+          <svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <pattern id="woodHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#14110e" stroke-width="1.4" opacity="0.35"/>
+              </pattern>
+            </defs>
+            <rect x="-40" y="-40" width="380" height="540" fill="#cbb792"/>
+            <rect x="-40" y="-40" width="380" height="540" fill="url(#woodHatch)"/>
 
-        <div class="inner-secret" id="innerSecret">
-          <div class="secret-sigil" id="secretSigil">✦ 0 ✦</div>
-          <div class="secret-text" id="secretText">STEP OFF THE EDGE</div>
+            <!-- Weeping Woodcut Eclipse Sun -->
+            <g transform="translate(222, 92)">
+              <g stroke="#14110e" stroke-width="2.2" fill="#9e3329">
+                <polygon points="0,-54 6,-34 -6,-34"/>
+                <polygon points="0,54 6,34 -6,34"/>
+                <polygon points="-54,0 -34,6 -34,-6"/>
+                <polygon points="54,0 34,6 34,-6"/>
+                <polygon points="-38,-38 -20,-28 -28,-20"/>
+                <polygon points="38,-38 20,-28 28,-20"/>
+                <polygon points="-38,38 -20,28 -28,20"/>
+                <polygon points="38,38 20,28 28,20"/>
+              </g>
+              <circle cx="0" cy="0" r="30" fill="#d99b38" stroke="#14110e" stroke-width="3"/>
+              <circle cx="-3" cy="0" r="21" fill="#14110e"/>
+              <path d="M-14,0 Q-3,-10 8,0 Q-3,10 -14,0 Z" fill="#e8dcc4"/>
+              <circle cx="-3" cy="0" r="4" fill="#9e3329"/>
+              <path d="M-10,22 L-10,48 M-2,24 L-2,62 M6,21 L6,42" stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
+            </g>
+
+            <!-- Distant Jagged Mountains & Dead Horizon -->
+            <path d="M-40,310 L25,255 L75,288 L135,235 L195,282 L255,248 L340,295 L340,480 L-40,480 Z"
+                  fill="#6e766b" stroke="#14110e" stroke-width="3"/>
+            <path d="M25,255 L42,290 L75,288 M135,235 L152,285 L195,282"
+                  fill="none" stroke="#14110e" stroke-width="2"/>
+            <path d="M48,272 L45,238 L32,222 M45,246 L58,230"
+                  fill="none" stroke="#14110e" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
         </div>
 
-        <div class="inner-emblem" id="innerEmblem">
-          <span class="emblem-glyph" id="emblemGlyph">♅</span>
-          <span class="emblem-sign" id="emblemSign">Uranus</span>
+        <!-- LAYER 2: Jagged Cliff & Abyssal Drop -->
+        <div class="depth-layer" id="layerCliff" style="z-index: 2;">
+          <svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+            <path d="M-40,348 L125,342 L188,354 L212,374 L198,412 L218,452 L205,500 L-40,500 Z"
+                  fill="#8c734b" stroke="#14110e" stroke-width="3.5"/>
+            <path d="M188,354 L172,395 L186,435 L168,495 L205,500 L218,452 L198,412 L212,374 Z"
+                  fill="#3b3124" stroke="#14110e" stroke-width="2.5"/>
+            <path d="M10,368 L75,365 M40,392 L125,388 M145,375 L178,382 M130,418 L175,425"
+                  stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="M28,347 L22,330 M32,347 L35,328 M152,349 L148,334 M157,350 L164,335"
+                  stroke="#14110e" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
         </div>
 
+        <!-- LAYER 3: The Creepy Fool (Le Mat) -->
+        <div class="depth-layer" id="layerFool" style="z-index: 3;">
+          <svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+            <g transform="translate(8, 6)">
+              <line x1="174" y1="145" x2="152" y2="365" stroke="#14110e" stroke-width="5" stroke-linecap="round"/>
+              <line x1="174" y1="145" x2="152" y2="365" stroke="#a67c46" stroke-width="2"/>
+
+              <line x1="62" y1="212" x2="186" y2="155" stroke="#14110e" stroke-width="4.5" stroke-linecap="round"/>
+              <path d="M66,210 C42,208 36,238 56,248 C76,256 84,230 66,210 Z"
+                    fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+              <path d="M52,222 L66,236 M64,218 L52,238" stroke="#14110e" stroke-width="1.8"/>
+
+              <path d="M126,272 L96,322 L84,358 L104,362 L114,326 L138,282 Z"
+                    fill="#325266" stroke="#14110e" stroke-width="3"/>
+              <path d="M142,272 L166,318 L184,352 L198,348 L180,310 L156,268 Z"
+                    fill="#9e3329" stroke="#14110e" stroke-width="3"/>
+              <path d="M84,358 L70,364 L88,367 L104,362 Z" fill="#d9cbb2" stroke="#14110e" stroke-width="2.5"/>
+              <path d="M184,352 L202,356 L198,348 Z" fill="#d9cbb2" stroke="#14110e" stroke-width="2.5"/>
+
+              <path d="M114,178 L156,178 L166,268 L152,282 L142,266 L132,284 L120,266 L108,278 Z"
+                    fill="#2b4c63" stroke="#14110e" stroke-width="3"/>
+              <path d="M116,182 L94,205 L126,204" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+              <path d="M154,182 L176,196 L158,214" fill="#d49b35" stroke="#14110e" stroke-width="3"/>
+
+              <path d="M108,176 L118,194 L134,182 L148,195 L162,176 Z"
+                    fill="#d49b35" stroke="#14110e" stroke-width="2.5"/>
+              <circle cx="118" cy="197" r="3.5" fill="#e8dcc4" stroke="#14110e" stroke-width="1.8"/>
+              <circle cx="148" cy="198" r="3.5" fill="#e8dcc4" stroke="#14110e" stroke-width="1.8"/>
+
+              <circle cx="128" cy="202" r="5" fill="#dfd2bc" stroke="#14110e" stroke-width="2"/>
+              <circle cx="171" cy="198" r="5" fill="#dfd2bc" stroke="#14110e" stroke-width="2"/>
+
+              <path d="M120,148 C118,132 148,132 148,150 C148,166 142,176 134,176 C125,176 120,164 120,148 Z"
+                    fill="#dfd2bc" stroke="#14110e" stroke-width="3"/>
+              <path d="M121,146 C106,132 96,142 92,154 C104,148 112,150 120,154 Z"
+                    fill="#9e3329" stroke="#14110e" stroke-width="2.5"/>
+              <path d="M145,144 C158,124 172,130 178,142 C164,138 156,144 148,150 Z"
+                    fill="#2b4c63" stroke="#14110e" stroke-width="2.5"/>
+
+              <circle cx="131" cy="152" r="3.6" fill="#14110e"/>
+              <circle cx="131" cy="152" r="1.1" fill="#e8dcc4"/>
+              <circle cx="143" cy="152" r="3.6" fill="#14110e"/>
+              <circle cx="143" cy="152" r="1.1" fill="#e8dcc4"/>
+              <path d="M138,152 L142,160 L136,161" fill="none" stroke="#14110e" stroke-width="2"/>
+              <path d="M127,165 Q137,174 146,164" fill="none" stroke="#14110e" stroke-width="2.4" stroke-linecap="round"/>
+              <line x1="132" y1="167" x2="132" y2="170" stroke="#14110e" stroke-width="1.4"/>
+              <line x1="137" y1="168" x2="137" y2="171" stroke="#14110e" stroke-width="1.4"/>
+              <line x1="141" y1="167" x2="141" y2="170" stroke="#14110e" stroke-width="1.4"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- LAYER 4: Foreground Snarling Gaunt Hound -->
+        <div class="depth-layer" id="layerDog" style="z-index: 4;">
+          <svg viewBox="0 0 300 460" preserveAspectRatio="xMidYMid slice">
+            <g transform="translate(-6, 14)">
+              <path d="M44,322 C24,310 18,288 30,276" fill="none" stroke="#14110e" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M52,324 L38,366 L48,368 L62,332" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
+              <path d="M46,316 C65,306 92,304 112,294 L118,314 C96,326 68,330 48,326 Z"
+                    fill="#d6c5a5" stroke="#14110e" stroke-width="3"/>
+              <path d="M72,312 L70,324 M80,310 L78,322 M88,308 L86,320"
+                    stroke="#14110e" stroke-width="2" stroke-linecap="round"/>
+              <path d="M104,308 L128,282 L134,288 L112,316" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
+              <path d="M108,316 L124,354 L132,352 L116,314" fill="#c9b693" stroke="#14110e" stroke-width="3"/>
+              <path d="M106,294 L122,268 L142,272 L130,282 L140,288 L116,298 Z"
+                    fill="#d6c5a5" stroke="#14110e" stroke-width="3"/>
+              <polygon points="116,274 110,256 123,270" fill="#14110e"/>
+              <polygon points="122,272 121,254 129,270" fill="#14110e"/>
+              <circle cx="125" cy="275" r="2.5" fill="#9e3329"/>
+              <path d="M132,274 L132,278 M137,274 L137,278 M133,286 L133,282" stroke="#14110e" stroke-width="1.6"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="vignette-overlay"></div>
         <div class="foil-glint" id="foilGlint"></div>
       </div>
 
-      <div class="card-label" id="cardTitle">The Fool</div>
+      <div class="card-footer">
+        <div class="card-title">LE MAT</div>
+      </div>
     </div>
   </div>
 
   <div class="hud">
-    <div class="progress-pill" id="revealStatus">Card 1 of 22 • Sigils (0 / 22)</div>
-    <div class="btn-row">
-      <button id="startBtn">Awaken Tilt</button>
-      <button id="drawerBtn">Deck Drawer</button>
-      <button id="shuffleBtn" disabled title="Awaken all 22 sigils to unlock shuffle">🔒 Shuffle</button>
-    </div>
-    <p class="hint" id="status">Swipe ↑/↓ through 22 cards • Tilt to drift emblem</p>
+    <button id="startBtn">Enable Gyroscope Tilt</button>
+    <p class="hint" id="status">Tilt device or move pointer slowly to drift the 4 layers</p>
   </div>
 
-  <!-- Slide-Up Deck Drawer -->
-  <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="deck-drawer" id="deckDrawer" aria-label="Major Arcana Deck Drawer">
-    <div class="drawer-header">
-      <span class="drawer-title" id="drawerCount">Major Arcana (0 / 22)</span>
-      <div class="drawer-actions">
-        <button id="awakenAllBtn" title="Quickly awaken all cards to test shuffle">Awaken All</button>
-        <button id="closeDrawerBtn">Close</button>
-      </div>
-    </div>
-    <div class="drawer-grid" id="drawerGrid"></div>
-  </aside>
-
   <script>
-    const MAJOR_ARCANA = [
-      { numeral: '0', title: 'The Fool', glyph: '♅', sign: 'Uranus', sigil: '✦ 0 • AIR ✦', secret: 'STEP OFF THE EDGE', sky: 'radial-gradient(circle at 50% 35%, #3d5a73 0%, #162230 65%, #0b1017 100%)', unlocked: false },
-      { numeral: 'I', title: 'The Magician', glyph: '☿', sign: 'Mercury', sigil: '✦ I • SPARK ✦', secret: 'AS ABOVE SO BELOW', sky: 'radial-gradient(circle at 50% 35%, #6b3b2a 0%, #261614 65%, #120b0a 100%)', unlocked: false },
-      { numeral: 'II', title: 'The High Priestess', glyph: '☾', sign: 'Moon', sigil: '✦ II • VEIL ✦', secret: 'SILENCE HOLDS THE WORD', sky: 'radial-gradient(circle at 50% 35%, #264873 0%, #111e36 65%, #090e1a 100%)', unlocked: false },
-      { numeral: 'III', title: 'The Empress', glyph: '♀', sign: 'Venus', sigil: '✦ III • BLOOM ✦', secret: 'THE GARDEN REMEMBERS', sky: 'radial-gradient(circle at 50% 35%, #2e5e46 0%, #13261d 65%, #0a140f 100%)', unlocked: false },
-      { numeral: 'IV', title: 'The Emperor', glyph: '♈', sign: 'Aries', sigil: '✦ IV • THRONE ✦', secret: 'STONE AND FLAME', sky: 'radial-gradient(circle at 50% 35%, #6e2929 0%, #291113 65%, #140809 100%)', unlocked: false },
-      { numeral: 'V', title: 'The Hierophant', glyph: '♉', sign: 'Taurus', sigil: '✦ V • KEY ✦', secret: 'TWO PILLARS GUARD THE GATE', sky: 'radial-gradient(circle at 50% 35%, #59442a 0%, #241b13 65%, #120d09 100%)', unlocked: false },
-      { numeral: 'VI', title: 'The Lovers', glyph: '♊', sign: 'Gemini', sigil: '✦ VI • TWIN ✦', secret: 'ONE CHOICE DIVIDES THE PATH', sky: 'radial-gradient(circle at 50% 35%, #5c3663 0%, #241529 65%, #120a14 100%)', unlocked: false },
-      { numeral: 'VII', title: 'The Chariot', glyph: '♋', sign: 'Cancer', sigil: '✦ VII • REINS ✦', secret: 'WILL STEERS THE NIGHT', sky: 'radial-gradient(circle at 50% 35%, #2f4f66 0%, #15222e 65%, #0b1117 100%)', unlocked: false },
-      { numeral: 'VIII', title: 'Strength', glyph: '♌', sign: 'Leo', sigil: '✦ VIII • MANE ✦', secret: 'GENTLE HANDS TAME THE LION', sky: 'radial-gradient(circle at 50% 35%, #734c22 0%, #2b1c0f 65%, #140d07 100%)', unlocked: false },
-      { numeral: 'IX', title: 'The Hermit', glyph: '♍', sign: 'Virgo', sigil: '✦ IX • LANTERN ✦', secret: 'A SINGLE STAR LIGHTS THE SNOW', sky: 'radial-gradient(circle at 50% 35%, #374354 0%, #181e26 65%, #0d1014 100%)', unlocked: false },
-      { numeral: 'X', title: 'Wheel of Fortune', glyph: '♃', sign: 'Jupiter', sigil: '✦ X • AXIS ✦', secret: 'WHAT RISES MUST TURN', sky: 'radial-gradient(circle at 50% 35%, #463570 0%, #1b152e 65%, #0d0a17 100%)', unlocked: false },
-      { numeral: 'XI', title: 'Justice', glyph: '♎', sign: 'Libra', sigil: '✦ XI • SCALE ✦', secret: 'TRUTH WEIGHS FEATHERLIGHT', sky: 'radial-gradient(circle at 50% 35%, #2d5955 0%, #132625 65%, #0a1413 100%)', unlocked: false },
-      { numeral: 'XII', title: 'The Hanged Man', glyph: '♆', sign: 'Neptune', sigil: '✦ XII • HALO ✦', secret: 'SURRENDER OPENS THE EYE', sky: 'radial-gradient(circle at 50% 35%, #23496b 0%, #102030 65%, #081017 100%)', unlocked: false },
-      { numeral: 'XIII', title: 'Death', glyph: '♏', sign: 'Scorpio', sigil: '✦ XIII • DAWN ✦', secret: 'ASHES FEED THE NEW ROOT', sky: 'radial-gradient(circle at 50% 35%, #3a2645 0%, #19111f 65%, #0d0910 100%)', unlocked: false },
-      { numeral: 'XIV', title: 'Temperance', glyph: '♐', sign: 'Sagittarius', sigil: '✦ XIV • VESSEL ✦', secret: 'FIRE AND WATER POUR AS ONE', sky: 'radial-gradient(circle at 50% 35%, #32546e 0%, #152330 65%, #0b1117 100%)', unlocked: false },
-      { numeral: 'XV', title: 'The Devil', glyph: '♑', sign: 'Capricorn', sigil: '✦ XV • CHAIN ✦', secret: 'THE LOCK IS UNFASTENED', sky: 'radial-gradient(circle at 50% 35%, #54222b 0%, #210e12 65%, #120709 100%)', unlocked: false },
-      { numeral: 'XVI', title: 'The Tower', glyph: '♂', sign: 'Mars', sigil: '✦ XVI • BOLT ✦', secret: 'LIGHTNING CLEARS THE CROWN', sky: 'radial-gradient(circle at 50% 35%, #693226 0%, #261310 65%, #120908 100%)', unlocked: false },
-      { numeral: 'XVII', title: 'The Star', glyph: '♒', sign: 'Aquarius', sigil: '✦ XVII • STREAM ✦', secret: 'POUR HOPE INTO THE DARK', sky: 'radial-gradient(circle at 50% 35%, #26566e 0%, #102430 65%, #081217 100%)', unlocked: false },
-      { numeral: 'XVIII', title: 'The Moon', glyph: '♓', sign: 'Pisces', sigil: '✦ XVIII • TIDE ✦', secret: 'FOLLOW THE SILVER PATH', sky: 'radial-gradient(circle at 50% 35%, #3c2a6e 0%, #19152e 65%, #0e0c1a 100%)', unlocked: false },
-      { numeral: 'XIX', title: 'The Sun', glyph: '☉', sign: 'Sun', sigil: '✦ XIX • RAY ✦', secret: 'NOTHING HIDES AT NOON', sky: 'radial-gradient(circle at 50% 35%, #785623 0%, #2e200e 65%, #171007 100%)', unlocked: false },
-      { numeral: 'XX', title: 'Judgement', glyph: '♇', sign: 'Pluto', sigil: '✦ XX • CALL ✦', secret: 'ANSWER YOUR TRUE NAME', sky: 'radial-gradient(circle at 50% 35%, #4b3266 0%, #1e142b 65%, #0f0a14 100%)', unlocked: false },
-      { numeral: 'XXI', title: 'The World', glyph: '♄', sign: 'Saturn', sigil: '✦ XXI • CROWN ✦', secret: 'THE CIRCLE CLOSES', sky: 'radial-gradient(circle at 50% 35%, #5c4928 0%, #241c11 65%, #120e08 100%)', unlocked: false }
-    ];
-
-    let currentIndex = 0;
-    let isAnimatingSwipe = false;
-    let isDrawerOpen = false;
-
     const starSkyFar = document.getElementById('starSkyFar');
-    const starSkyNear = document.getElementById('starSkyNear');
-    const shootingStarLayer = document.getElementById('shootingStarLayer');
-    const deckSlot = document.getElementById('deckSlot');
     const tarotCard = document.getElementById('tarotCard');
-    const cardNumeral = document.getElementById('cardNumeral');
-    const cardTitle = document.getElementById('cardTitle');
-    const innerSky = document.getElementById('innerSky');
-    const innerSecret = document.getElementById('innerSecret');
-    const secretSigil = document.getElementById('secretSigil');
-    const secretText = document.getElementById('secretText');
-    const innerEmblem = document.getElementById('innerEmblem');
-    const emblemGlyph = document.getElementById('emblemGlyph');
-    const emblemSign = document.getElementById('emblemSign');
     const foilGlint = document.getElementById('foilGlint');
-    const revealStatus = document.getElementById('revealStatus');
     const startBtn = document.getElementById('startBtn');
-    const drawerBtn = document.getElementById('drawerBtn');
-    const shuffleBtn = document.getElementById('shuffleBtn');
     const status = document.getElementById('status');
 
-    // Drawer elements
-    const drawerBackdrop = document.getElementById('drawerBackdrop');
-    const deckDrawer = document.getElementById('deckDrawer');
-    const drawerCount = document.getElementById('drawerCount');
-    const drawerGrid = document.getElementById('drawerGrid');
-    const awakenAllBtn = document.getElementById('awakenAllBtn');
-    const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+    // 4 Independent Depth Layers for The Fool
+    const layers = [
+      {
+        el: document.getElementById('layerHorizon'),
+        x: 0, y: 0, vx: 0, vy: 0,
+        accel: -0.14,
+        drag: 0.90,
+        boundX: 16, boundY: 20
+      },
+      {
+        el: document.getElementById('layerCliff'),
+        x: 0, y: 0, vx: 0, vy: 0,
+        accel: 0.16,
+        drag: 0.89,
+        boundX: 20, boundY: 24
+      },
+      {
+        el: document.getElementById('layerFool'),
+        x: 0, y: 0, vx: 0, vy: 0,
+        accel: 0.34,
+        drag: 0.88,
+        boundX: 32, boundY: 36
+      },
+      {
+        el: document.getElementById('layerDog'),
+        x: 0, y: 0, vx: 0, vy: 0,
+        accel: 0.56,
+        drag: 0.86,
+        boundX: 46, boundY: 44
+      }
+    ];
 
-    // Shooting Star Spawner
-    function spawnShootingStar() {
-      const meteor = document.createElement('div');
-      meteor.className = 'shooting-star';
-
-      const startX = 25 + Math.random() * 75; // vw (upper-right to mid sky)
-      const startY = 4 + Math.random() * 42;  // vh
-      const angle = 22 + Math.random() * 24;  // deg downward-left streak
-      const duration = 0.85 + Math.random() * 0.65;
-
-      meteor.style.left = `${startX}vw`;
-      meteor.style.top = `${startY}vh`;
-      meteor.style.setProperty('--angle', `${-angle}deg`);
-      meteor.style.setProperty('--dur', `${duration.toFixed(2)}s`);
-
-      shootingStarLayer.appendChild(meteor);
-      setTimeout(() => meteor.remove(), duration * 1000 + 100);
-
-      // Schedule next shooting star at a natural irregular interval (2.2s - 5.5s)
-      setTimeout(spawnShootingStar, 2200 + Math.random() * 3300);
-    }
-    setTimeout(spawnShootingStar, 1200);
-
-    // Physics state
     let tiltNormX = 0, tiltNormY = 0;
     let cardX = 0, cardY = 0;
     let cardVelX = 0, cardVelY = 0;
-    let emblemX = 0, emblemY = 0;
-    let emblemVelX = 0, emblemVelY = 0;
     let baseBeta = null, baseGamma = null;
     let gyroActive = false;
 
-    let revealHoldFrames = 0;
-    const REVEAL_DISTANCE = 54;
-    const REVEAL_FRAMES_NEEDED = 32;
-
-    const MAX_TILT = 26;
-    const CARD_MAX_SHIFT = 36;
-    const HONEY_ACCEL = 0.46;
-    const HONEY_DRAG = 0.885;
-    const EMBLEM_BOUND_X = 80;
-    const EMBLEM_BOUND_Y = 136;
+    const MAX_TILT = 24;
+    const CARD_MAX_SHIFT = 32;
 
     function clamp(val, min, max) {
       return Math.max(min, Math.min(max, val));
     }
 
-    function renderCard(index) {
-      const card = MAJOR_ARCANA[index];
-      cardNumeral.textContent = card.numeral;
-      cardTitle.textContent = card.title;
-      emblemGlyph.textContent = card.glyph;
-      emblemSign.textContent = card.sign;
-      secretSigil.textContent = card.sigil;
-      secretText.textContent = card.secret;
-      innerSky.style.background = card.sky;
-      tarotCard.classList.toggle('revealed', card.unlocked);
-
-      emblemX = 0;
-      emblemY = 0;
-      emblemVelX = 0;
-      emblemVelY = 0;
-      revealHoldFrames = 0;
-
-      updateHud();
-    }
-
-    function updateHud() {
-      const unlockedCount = MAJOR_ARCANA.filter(c => c.unlocked).length;
-      const allAwakened = unlockedCount === MAJOR_ARCANA.length;
-      const currentCard = MAJOR_ARCANA[currentIndex];
-
-      revealStatus.textContent = currentCard.unlocked
-        ? `✦ ${currentCard.title} Awakened (${unlockedCount} / 22)`
-        : `Card ${currentIndex + 1} of 22 • Sigils (${unlockedCount} / 22)`;
-
-      drawerCount.textContent = `Major Arcana (${unlockedCount} / 22)`;
-
-      if (allAwakened) {
-        shuffleBtn.disabled = false;
-        shuffleBtn.classList.add('shuffle-ready');
-        shuffleBtn.textContent = '✦ Shuffle Deck';
-        shuffleBtn.title = 'Shuffle all 22 awakened cards';
-      } else {
-        shuffleBtn.disabled = true;
-        shuffleBtn.classList.remove('shuffle-ready');
-        shuffleBtn.textContent = `🔒 Shuffle (${unlockedCount}/22)`;
-      }
-
-      if (isDrawerOpen) renderDrawerGrid();
-    }
-
-    // Build / Refresh the 22-Card Drawer Grid
-    function renderDrawerGrid() {
-      drawerGrid.innerHTML = '';
-      MAJOR_ARCANA.forEach((card, idx) => {
-        const item = document.createElement('div');
-        item.className = 'mini-card' +
-          (card.unlocked ? ' awakened' : '') +
-          (idx === currentIndex ? ' active' : '');
-
-        item.innerHTML = `
-          <div class="mini-num">${card.numeral}</div>
-          <div class="mini-glyph">${card.glyph}</div>
-          <div class="mini-name">${card.title}</div>
-          <div class="mini-clue">${card.unlocked ? card.secret : 'Locked Sigil'}</div>
-        `;
-
-        item.addEventListener('click', () => {
-          currentIndex = idx;
-          renderCard(currentIndex);
-          closeDrawer();
-        });
-
-        drawerGrid.appendChild(item);
-      });
-    }
-
-    function openDrawer() {
-      isDrawerOpen = true;
-      renderDrawerGrid();
-      drawerBackdrop.classList.add('open');
-      deckDrawer.classList.add('open');
-    }
-
-    function closeDrawer() {
-      isDrawerOpen = false;
-      drawerBackdrop.classList.remove('open');
-      deckDrawer.classList.remove('open');
-    }
-
-    drawerBtn.addEventListener('click', openDrawer);
-    revealStatus.addEventListener('click', openDrawer);
-    closeDrawerBtn.addEventListener('click', closeDrawer);
-    drawerBackdrop.addEventListener('click', closeDrawer);
-
-    // Helper to test full-deck shuffle immediately
-    awakenAllBtn.addEventListener('click', () => {
-      MAJOR_ARCANA.forEach(c => c.unlocked = true);
-      tarotCard.classList.add('revealed');
-      updateHud();
-    });
-
-    // Fisher-Yates Shuffle once all 22 cards are awakened
-    shuffleBtn.addEventListener('click', () => {
-      if (shuffleBtn.disabled || isAnimatingSwipe) return;
-      isAnimatingSwipe = true;
-
-      deckSlot.classList.remove('shuffling');
-      void deckSlot.offsetWidth;
-      deckSlot.classList.add('shuffling');
-
-      setTimeout(() => {
-        for (let i = MAJOR_ARCANA.length - 1; i > 0; i--) {
-          const j = Math.floor(Math.random() * (i + 1));
-          [MAJOR_ARCANA[i], MAJOR_ARCANA[j]] = [MAJOR_ARCANA[j], MAJOR_ARCANA[i]];
-        }
-        currentIndex = 0;
-        renderCard(currentIndex);
-        status.textContent = 'Deck shuffled! Swipe ↑/↓ to draw your reading';
-      }, 240);
-
-      setTimeout(() => {
-        deckSlot.classList.remove('shuffling');
-        isAnimatingSwipe = false;
-      }, 580);
-    });
-
-    function changeCard(direction) {
-      if (isAnimatingSwipe || isDrawerOpen) return;
-      isAnimatingSwipe = true;
-
-      const exitY = direction > 0 ? -110 : 110;
-      const enterY = direction > 0 ? 110 : -110;
-
-      deckSlot.style.opacity = '0';
-      deckSlot.style.transform = `translate3d(0, ${exitY}px, 0) scale(0.95)`;
-
-      setTimeout(() => {
-        currentIndex = (currentIndex + direction + MAJOR_ARCANA.length) % MAJOR_ARCANA.length;
-        renderCard(currentIndex);
-
-        deckSlot.style.transition = 'none';
-        deckSlot.style.transform = `translate3d(0, ${enterY}px, 0) scale(0.95)`;
-        void deckSlot.offsetWidth;
-
-        deckSlot.style.transition = 'transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease';
-        deckSlot.style.opacity = '1';
-        deckSlot.style.transform = 'translate3d(0, 0, 0) scale(1)';
-
-        setTimeout(() => { isAnimatingSwipe = false; }, 340);
-      }, 210);
-    }
-
-    let touchStartX = 0, touchStartY = 0, touchStartTime = 0;
-
-    window.addEventListener('touchstart', (e) => {
-      if (!e.touches[0] || isDrawerOpen) return;
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-      touchStartTime = performance.now();
-    }, { passive: true });
-
     window.addEventListener('touchmove', (e) => {
-      if (!e.touches[0] || gyroActive || isDrawerOpen) return;
+      if (!e.touches[0] || gyroActive) return;
       tiltNormX = clamp((e.touches[0].clientX / window.innerWidth) * 2 - 1, -1, 1);
       tiltNormY = clamp((e.touches[0].clientY / window.innerHeight) * 2 - 1, -1, 1);
     }, { passive: true });
 
-    window.addEventListener('touchend', (e) => {
-      if (!e.changedTouches[0] || isDrawerOpen) return;
-      const dx = e.changedTouches[0].clientX - touchStartX;
-      const dy = e.changedTouches[0].clientY - touchStartY;
-      const dt = performance.now() - touchStartTime;
-
-      if (Math.abs(dy) > 48 && Math.abs(dy) > Math.abs(dx) * 1.3 && dt < 650) {
-        changeCard(dy < 0 ? 1 : -1);
-      }
-    });
-
     window.addEventListener('mousemove', (e) => {
-      if (gyroActive || isDrawerOpen) return;
+      if (gyroActive) return;
       tiltNormX = clamp((e.clientX / window.innerWidth) * 2 - 1, -1, 1);
       tiltNormY = clamp((e.clientY / window.innerHeight) * 2 - 1, -1, 1);
-    });
-
-    let wheelLock = false;
-    window.addEventListener('wheel', (e) => {
-      if (isDrawerOpen || wheelLock || Math.abs(e.deltaY) < 25) return;
-      wheelLock = true;
-      changeCard(e.deltaY > 0 ? 1 : -1);
-      setTimeout(() => { wheelLock = false; }, 450);
-    }, { passive: true });
-
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && isDrawerOpen) closeDrawer();
-      if (isDrawerOpen) return;
-      if (e.key === 'ArrowUp') changeCard(-1);
-      if (e.key === 'ArrowDown') changeCard(1);
     });
 
     function handleOrientation(event) {
@@ -849,82 +407,56 @@
       cardX += cardVelX;
       cardY += cardVelY;
 
-      const rotY = (cardX / CARD_MAX_SHIFT) * 10;
-      const rotX = -(cardY / CARD_MAX_SHIFT) * 10;
+      const rotY = (cardX / CARD_MAX_SHIFT) * 11;
+      const rotX = -(cardY / CARD_MAX_SHIFT) * 11;
 
       starSkyFar.style.transform =
         `translate3d(${(-cardX * 0.35).toFixed(2)}px, ${(-cardY * 0.35).toFixed(2)}px, 0)`;
 
-      starSkyNear.style.transform =
-        `translate3d(${(-cardX * 0.85).toFixed(2)}px, ${(-cardY * 0.85).toFixed(2)}px, 0)`;
-
       tarotCard.style.transform =
-        `translate3d(${(cardX * 0.55).toFixed(2)}px, ${(cardY * 0.55).toFixed(2)}px, 0) ` +
+        `translate3d(${(cardX * 0.5).toFixed(2)}px, ${(cardY * 0.5).toFixed(2)}px, 0) ` +
         `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
 
-      innerSky.style.transform =
-        `translate3d(${(-cardX * 0.45).toFixed(2)}px, ${(-cardY * 0.45).toFixed(2)}px, 0)`;
+      const activeX = Math.abs(tiltNormX) > 0.04 ? tiltNormX : 0;
+      const activeY = Math.abs(tiltNormY) > 0.04 ? tiltNormY : 0;
 
-      const secretX = -cardX * 0.25;
-      const secretY = -cardY * 0.25;
-      innerSecret.style.transform =
-        `translate3d(${secretX.toFixed(2)}px, ${secretY.toFixed(2)}px, 0)`;
+      for (const layer of layers) {
+        layer.vx = (layer.vx + activeX * layer.accel) * layer.drag;
+        layer.vy = (layer.vy + activeY * layer.accel) * layer.drag;
 
-      // Honey Gravity Physics for the Astrology Emblem
-      const gravX = Math.abs(tiltNormX) > 0.06 ? tiltNormX * HONEY_ACCEL : 0;
-      const gravY = Math.abs(tiltNormY) > 0.06 ? tiltNormY * HONEY_ACCEL : 0;
+        layer.x += layer.vx;
+        layer.y += layer.vy;
 
-      emblemVelX = (emblemVelX + gravX) * HONEY_DRAG;
-      emblemVelY = (emblemVelY + gravY) * HONEY_DRAG;
+        if (layer.x > layer.boundX) {
+          layer.x = layer.boundX;
+          if (layer.vx > 0) layer.vx = 0;
+        } else if (layer.x < -layer.boundX) {
+          layer.x = -layer.boundX;
+          if (layer.vx < 0) layer.vx = 0;
+        }
 
-      emblemX += emblemVelX;
-      emblemY += emblemVelY;
+        if (layer.y > layer.boundY) {
+          layer.y = layer.boundY;
+          if (layer.vy > 0) layer.vy = 0;
+        } else if (layer.y < -layer.boundY) {
+          layer.y = -layer.boundY;
+          if (layer.vy < 0) layer.vy = 0;
+        }
 
-      if (emblemX > EMBLEM_BOUND_X) {
-        emblemX = EMBLEM_BOUND_X;
-        if (emblemVelX > 0) emblemVelX = 0;
-      } else if (emblemX < -EMBLEM_BOUND_X) {
-        emblemX = -EMBLEM_BOUND_X;
-        if (emblemVelX < 0) emblemVelX = 0;
+        layer.el.style.transform =
+          `translate3d(${layer.x.toFixed(2)}px, ${layer.y.toFixed(2)}px, 0)`;
       }
 
-      if (emblemY > EMBLEM_BOUND_Y) {
-        emblemY = EMBLEM_BOUND_Y;
-        if (emblemVelY > 0) emblemVelY = 0;
-      } else if (emblemY < -EMBLEM_BOUND_Y) {
-        emblemY = -EMBLEM_BOUND_Y;
-        if (emblemVelY < 0) emblemVelY = 0;
-      }
-
-      innerEmblem.style.transform =
-        `translate3d(${emblemX.toFixed(2)}px, ${emblemY.toFixed(2)}px, 0)`;
-
-      // Holographic foil sheen
-      const foilShiftX = cardX * 2.2;
-      const foilShiftY = cardY * 2.2;
+      const foilShiftX = cardX * 2.1;
+      const foilShiftY = cardY * 2.1;
       const tiltIntensity = Math.min(1, Math.hypot(cardX, cardY) / CARD_MAX_SHIFT);
       foilGlint.style.transform =
         `translate3d(${foilShiftX.toFixed(2)}px, ${foilShiftY.toFixed(2)}px, 0)`;
-      foilGlint.style.opacity = (0.25 + tiltIntensity * 0.75).toFixed(2);
-
-      // Reveal detection
-      const separation = Math.hypot(emblemX - secretX, emblemY - secretY);
-      const activeCard = MAJOR_ARCANA[currentIndex];
-      if (!activeCard.unlocked && separation > REVEAL_DISTANCE) {
-        revealHoldFrames++;
-        if (revealHoldFrames >= REVEAL_FRAMES_NEEDED) {
-          activeCard.unlocked = true;
-          tarotCard.classList.add('revealed');
-          updateHud();
-        }
-      } else {
-        revealHoldFrames = Math.max(0, revealHoldFrames - 1);
-      }
+      foilGlint.style.opacity = (0.2 + tiltIntensity * 0.7).toFixed(2);
 
       requestAnimationFrame(animate);
     }
 
-    renderCard(currentIndex);
     animate();
 
     startBtn.addEventListener('click', async () => {
@@ -939,17 +471,17 @@
             gyroActive = true;
             window.addEventListener('deviceorientation', handleOrientation);
             startBtn.textContent = 'Recenter Tilt';
-            status.textContent = 'Swipe ↑/↓ through 22 cards • Tilt to drift emblem';
+            status.textContent = 'Tilt your phone to drift the 4 shadowbox layers';
           } else {
-            status.textContent = 'Motion denied — swipe ↑/↓ & drag slowly to tilt';
+            status.textContent = 'Motion denied — drag slowly across screen to tilt';
           }
         } catch (err) {
-          status.textContent = 'HTTPS required — swipe ↑/↓ or drag to test';
+          status.textContent = 'HTTPS required — move pointer or drag to test';
         }
       } else {
         gyroActive = true;
         window.addEventListener('deviceorientation', handleOrientation);
-        status.textContent = 'Swipe ↑/↓ or scroll • Move pointer/tilt to drift emblem';
+        status.textContent = 'Tilt device or move pointer to drift the 4 layers';
       }
     });
   </script>
