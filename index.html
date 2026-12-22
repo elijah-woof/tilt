@@ -51,9 +51,9 @@
       background: #1d1712;
       color: var(--parchment);
       border: 2px solid var(--gold);
-      padding: 9px 16px;
+      padding: 9px 15px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
@@ -85,6 +85,17 @@
     button.shuffle-btn:hover {
       background: var(--crimson);
       color: var(--parchment);
+    }
+
+    button.reset-btn {
+      border-color: var(--parchment-dark);
+      color: var(--parchment-dark);
+    }
+
+    button.reset-btn:hover {
+      background: var(--parchment);
+      border-color: var(--parchment);
+      color: var(--ink);
     }
 
     /* Stage & Card Grid */
@@ -264,11 +275,12 @@
     </defs>
   </svg>
 
-  <!-- Top Controls: View Mode & Shuffle -->
+  <!-- Top Controls: View Mode, Shuffle & Reset -->
   <div class="toolbar">
     <button id="modeSingleBtn" class="active" type="button">Carte Unique</button>
     <button id="modeSpreadBtn" type="button">Tirage à 3 Cartes</button>
     <button id="shuffleBtn" class="shuffle-btn" type="button">✦ Mélanger le Jeu</button>
+    <button id="resetBtn" class="reset-btn" type="button">↺ Ordre 0 – XXI</button>
   </div>
 
   <!-- Card Stage -->
@@ -301,10 +313,10 @@
       const prevBtn = document.getElementById("prevBtn");
       const nextBtn = document.getElementById("nextBtn");
       const shuffleBtn = document.getElementById("shuffleBtn");
+      const resetBtn = document.getElementById("resetBtn");
       const modeSingleBtn = document.getElementById("modeSingleBtn");
       const modeSpreadBtn = document.getElementById("modeSpreadBtn");
 
-      // Active parallax physics controllers for rendered cards
       let activeControllers = [];
 
       function fisherYatesShuffle(items) {
@@ -358,7 +370,6 @@
         card.appendChild(footer);
         slot.appendChild(card);
 
-        // Attach independent inertial physics to this card
         const physicsState = cardData.physics.map((cfg) => ({
           ...cfg,
           x: 0,
@@ -423,7 +434,6 @@
         }
       }
 
-      // Animation Loop for Multi-Layer Parallax & 3D Card Tilt
       function tick() {
         for (const ctrl of activeControllers) {
           ctrl.currentTiltX += (ctrl.targetTiltX - ctrl.currentTiltX) * 0.12;
@@ -455,7 +465,6 @@
         requestAnimationFrame(tick);
       }
 
-      // Event Listeners
       prevBtn.addEventListener("click", () => {
         currentIndex = (currentIndex - 1 + deck.length) % deck.length;
         render(false);
@@ -468,6 +477,12 @@
 
       shuffleBtn.addEventListener("click", () => {
         deck = fisherYatesShuffle(sourceDeck);
+        currentIndex = 0;
+        render(true);
+      });
+
+      resetBtn.addEventListener("click", () => {
+        deck = [...sourceDeck];
         currentIndex = 0;
         render(true);
       });
@@ -485,14 +500,12 @@
         isSpreadMode = true;
         modeSpreadBtn.classList.add("active");
         modeSingleBtn.classList.remove("active");
-        // Automatically shuffle on first entry into 3-card spread if still in default 0-I-II order
         if (currentIndex === 0 && deck[0] === sourceDeck[0]) {
           deck = fisherYatesShuffle(sourceDeck);
         }
         render(true);
       });
 
-      // Keyboard Arrow Support in Single-Card Mode
       window.addEventListener("keydown", (e) => {
         if (isSpreadMode) return;
         if (e.key === "ArrowLeft") prevBtn.click();
