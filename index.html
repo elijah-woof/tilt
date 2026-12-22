@@ -1,18 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Tarot de Marseille — Woodcut Parallax Deck</title>
   <style>
     :root {
       --bg-void: #120f0c;
-      --parchment: #dfd2bc;
-      --parchment-dark: #baa684;
+      --parchment: #e4d6be;
+      --parchment-edge: #cbb68e;
       --ink: #14110e;
       --gold: #d49b35;
       --crimson: #9e3329;
-      --prussian: #2b4c63;
       --card-w: 300px;
       --card-h: 460px;
     }
@@ -20,46 +19,48 @@
     * {
       box-sizing: border-box;
       user-select: none;
+      -webkit-user-select: none;
     }
 
     body {
       margin: 0;
       min-height: 100vh;
-      background: radial-gradient(circle at 50% 35%, #261f18 0%, var(--bg-void) 80%);
+      background: radial-gradient(circle at 50% 40%, #241d16 0%, var(--bg-void) 82%);
       color: var(--parchment);
       font-family: "Georgia", "Times New Roman", serif;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 20px;
-      padding: 24px 16px;
-      overflow-x: hidden;
+      gap: 14px;
+      padding: 16px 12px;
+      overflow: hidden;
+      touch-action: pan-x;
     }
 
-    /* Mode & Action Toolbar */
+    /* Top Toolbar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 10px;
-      z-index: 10;
+      gap: 8px;
+      z-index: 20;
     }
 
     button {
-      background: #1d1712;
+      background: #1a1511;
       color: var(--parchment);
-      border: 2px solid var(--gold);
-      padding: 9px 15px;
+      border: 1.5px solid var(--gold);
+      padding: 7px 13px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       cursor: pointer;
       border-radius: 3px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-      transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.55);
+      transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
     }
 
     button:hover {
@@ -68,7 +69,7 @@
     }
 
     button:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     button.active {
@@ -77,99 +78,92 @@
       color: var(--parchment);
     }
 
-    button.shuffle-btn {
-      border-color: var(--crimson);
-      background: linear-gradient(180deg, #2b1613 0%, #1a1210 100%);
+    /* Vertical Navigation & Stage Wrapper */
+    .deck-shell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      width: 100%;
+      max-width: 1060px;
     }
 
-    button.shuffle-btn:hover {
-      background: var(--crimson);
-      color: var(--parchment);
+    .nav-btn {
+      width: 44px;
+      height: 32px;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      border-radius: 4px;
     }
 
-    button.reset-btn {
-      border-color: var(--parchment-dark);
-      color: var(--parchment-dark);
-    }
-
-    button.reset-btn:hover {
-      background: var(--parchment);
-      border-color: var(--parchment);
-      color: var(--ink);
-    }
-
-    /* Stage & Card Grid */
     .stage {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: center;
-      gap: 28px;
+      gap: 24px;
       perspective: 1200px;
       width: 100%;
-      max-width: 1080px;
-      min-height: 510px;
     }
 
     .card-slot {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      gap: 8px;
     }
 
     .spread-label {
-      font-size: 0.82rem;
-      letter-spacing: 0.18em;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--gold);
-      border-bottom: 1px solid rgba(212, 155, 53, 0.4);
-      padding-bottom: 4px;
-      min-width: 140px;
       text-align: center;
     }
 
-    /* Single vs Spread Scale */
     .stage.spread-mode .tarot-card {
-      --card-w: 260px;
-      --card-h: 398px;
+      --card-w: 250px;
+      --card-h: 384px;
     }
 
-    /* Card Frame */
+    /* Classic Woodcut Tarot Border Styling */
     .tarot-card {
       position: relative;
       width: var(--card-w);
       height: var(--card-h);
-      border-radius: 10px;
-      background: var(--parchment);
-      border: 4px solid var(--ink);
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--parchment) 0%, var(--parchment-edge) 100%);
+      border: 3px solid var(--ink);
+      outline: 2px solid var(--gold);
+      outline-offset: -7px;
       box-shadow:
-        0 0 0 3px var(--gold),
-        0 0 0 6px var(--ink),
-        0 24px 48px rgba(0, 0, 0, 0.78);
+        0 0 0 1px var(--ink),
+        0 20px 42px rgba(0, 0, 0, 0.8);
       transform-style: preserve-3d;
-      transition: box-shadow 0.25s ease;
       cursor: grab;
     }
 
     .tarot-card.shuffling {
-      animation: cardShuffle 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      animation: cardShuffle 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     @keyframes cardShuffle {
       0%   { transform: translateY(0) rotateZ(0deg) scale(1); }
-      35%  { transform: translateY(-22px) rotateZ(-5deg) scale(0.95); }
-      70%  { transform: translateY(8px) rotateZ(4deg) scale(1.02); }
+      35%  { transform: translateY(-20px) rotateZ(-4deg) scale(0.96); }
+      70%  { transform: translateY(6px) rotateZ(3deg) scale(1.01); }
       100% { transform: translateY(0) rotateZ(0deg) scale(1); }
     }
 
-    /* Inner Woodcut Viewport */
+    /* Inner Artwork Frame */
     .card-viewport {
       position: absolute;
-      inset: 12px 12px 48px 12px;
+      inset: 14px 14px 44px 14px;
       overflow: hidden;
-      border: 3px solid var(--ink);
+      border: 2.5px solid var(--ink);
       background: #cbb68e;
     }
 
@@ -188,16 +182,14 @@
       display: block;
     }
 
-    /* Aged Vignette & Woodcut Grain Overlay */
     .card-vignette {
       position: absolute;
       inset: 0;
       pointer-events: none;
-      box-shadow: inset 0 0 28px rgba(20, 17, 14, 0.55);
-      background: radial-gradient(circle at 50% 45%, transparent 58%, rgba(20, 17, 14, 0.25) 100%);
+      box-shadow: inset 0 0 24px rgba(20, 17, 14, 0.5);
     }
 
-    /* Top Roman Numeral Banner */
+    /* Top Roman Numeral Cartouche */
     .card-numeral {
       position: absolute;
       top: 10px;
@@ -205,54 +197,53 @@
       transform: translateX(-50%);
       background: var(--parchment);
       color: var(--ink);
-      border: 2.5px solid var(--ink);
-      padding: 2px 14px;
+      border: 2px solid var(--ink);
+      padding: 1px 14px;
       font-weight: bold;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       letter-spacing: 0.14em;
-      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.45);
       z-index: 5;
     }
 
-    /* Bottom Marseille Title Cartouche */
+    /* Bottom Title Cartouche */
     .card-footer {
       position: absolute;
-      left: 12px;
-      right: 12px;
-      bottom: 10px;
-      height: 32px;
+      left: 14px;
+      right: 14px;
+      bottom: 11px;
+      height: 29px;
       background: var(--parchment);
-      border: 2.5px solid var(--ink);
+      border: 2px solid var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--ink);
       font-weight: bold;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       z-index: 5;
     }
 
     .stage.spread-mode .card-footer {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       letter-spacing: 0.1em;
     }
 
-    /* Bottom Navigation */
-    .nav-controls {
+    .bottom-bar {
       display: flex;
       align-items: center;
-      gap: 16px;
-      z-index: 10;
+      justify-content: center;
+      gap: 14px;
+      z-index: 20;
     }
 
     .counter {
-      min-width: 130px;
+      font-size: 0.84rem;
+      letter-spacing: 0.14em;
+      color: var(--parchment-edge);
+      min-width: 110px;
       text-align: center;
-      font-size: 0.9rem;
-      letter-spacing: 0.12em;
-      color: var(--parchment-dark);
     }
 
     .hidden {
@@ -262,7 +253,7 @@
 </head>
 <body>
 
-  <!-- Shared SVG Hatching Patterns -->
+  <!-- Shared Woodcut SVG Hatching Definitions -->
   <svg width="0" height="0" style="position:absolute">
     <defs>
       <pattern id="woodHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
@@ -275,23 +266,26 @@
     </defs>
   </svg>
 
-  <!-- Top Controls: View Mode, Shuffle & Reset -->
+  <!-- Top Controls -->
   <div class="toolbar">
-    <button id="modeSingleBtn" class="active" type="button">Carte Unique</button>
-    <button id="modeSpreadBtn" type="button">Tirage à 3 Cartes</button>
-    <button id="shuffleBtn" class="shuffle-btn" type="button">✦ Mélanger le Jeu</button>
-    <button id="resetBtn" class="reset-btn" type="button">↺ Ordre 0 – XXI</button>
+    <button id="modeSingleBtn" class="active" type="button">Single</button>
+    <button id="modeSpreadBtn" type="button">3-Card Spread</button>
+    <button id="shuffleBtn" type="button">Shuffle</button>
+    <button id="resetBtn" type="button">Reset</button>
+    <button id="tiltBtn" type="button">Tilt: Off</button>
   </div>
 
-  <!-- Card Stage -->
-  <main id="stage" class="stage" aria-live="polite"></main>
+  <!-- Main Vertical Deck Container -->
+  <div class="deck-shell">
+    <button id="prevBtn" class="nav-btn" type="button" aria-label="Previous Card">▲</button>
 
-  <!-- Single-Card Navigation Controls -->
-  <nav id="navControls" class="nav-controls" aria-label="Navigation du Tarot">
-    <button id="prevBtn" type="button">◀ Précédente</button>
-    <div id="counter" class="counter">Carte 1 / 22</div>
-    <button id="nextBtn" type="button">Suivante ▶</button>
-  </nav>
+    <main id="stage" class="stage" aria-live="polite"></main>
+
+    <div id="bottomControls" class="bottom-bar">
+      <button id="nextBtn" class="nav-btn" type="button" aria-label="Next Card">▼</button>
+      <div id="counter" class="counter">Card 1 / 22</div>
+    </div>
+  </div>
 
   <script src="cards.js"></script>
   <script>
@@ -300,20 +294,24 @@
       let deck = [...sourceDeck];
       let currentIndex = 0;
       let isSpreadMode = false;
+      let gyroEnabled = false;
+      let gyroTiltX = 0;
+      let gyroTiltY = 0;
 
       const SPREAD_POSITIONS = [
-        "I • Le Passé",
-        "II • Le Présent",
-        "III • L'Avenir"
+        "I • Past",
+        "II • Present",
+        "III • Future"
       ];
 
       const stage = document.getElementById("stage");
-      const navControls = document.getElementById("navControls");
+      const bottomControls = document.getElementById("bottomControls");
       const counterEl = document.getElementById("counter");
       const prevBtn = document.getElementById("prevBtn");
       const nextBtn = document.getElementById("nextBtn");
       const shuffleBtn = document.getElementById("shuffleBtn");
       const resetBtn = document.getElementById("resetBtn");
+      const tiltBtn = document.getElementById("tiltBtn");
       const modeSingleBtn = document.getElementById("modeSingleBtn");
       const modeSpreadBtn = document.getElementById("modeSpreadBtn");
 
@@ -326,6 +324,12 @@
           [arr[i], arr[j]] = [arr[j], arr[i]];
         }
         return arr;
+      }
+
+      function stepCard(delta) {
+        if (isSpreadMode) return;
+        currentIndex = (currentIndex + delta + deck.length) % deck.length;
+        render(false);
       }
 
       function createCardElement(cardData, positionLabel, animateShuffle) {
@@ -382,23 +386,26 @@
           card,
           layerNodes,
           physicsState,
-          targetTiltX: 0,
-          targetTiltY: 0,
+          pointerTiltX: 0,
+          pointerTiltY: 0,
           currentTiltX: 0,
-          currentTiltY: 0
+          currentTiltY: 0,
+          isHovering: false
         };
 
         card.addEventListener("pointermove", (e) => {
           const rect = card.getBoundingClientRect();
           const nx = ((e.clientX - rect.left) / rect.width) * 2 - 1;
           const ny = ((e.clientY - rect.top) / rect.height) * 2 - 1;
-          controller.targetTiltX = Math.max(-1, Math.min(1, nx));
-          controller.targetTiltY = Math.max(-1, Math.min(1, ny));
+          controller.isHovering = true;
+          controller.pointerTiltX = Math.max(-1, Math.min(1, nx));
+          controller.pointerTiltY = Math.max(-1, Math.min(1, ny));
         });
 
         card.addEventListener("pointerleave", () => {
-          controller.targetTiltX = 0;
-          controller.targetTiltY = 0;
+          controller.isHovering = false;
+          controller.pointerTiltX = 0;
+          controller.pointerTiltY = 0;
         });
 
         activeControllers.push(controller);
@@ -410,13 +417,14 @@
         stage.innerHTML = "";
 
         if (!deck.length) {
-          stage.textContent = "Aucune carte trouvée dans cards.js.";
+          stage.textContent = "No cards found in cards.js.";
           return;
         }
 
         if (isSpreadMode) {
           stage.classList.add("spread-mode");
-          navControls.classList.add("hidden");
+          prevBtn.classList.add("hidden");
+          bottomControls.classList.add("hidden");
 
           for (let i = 0; i < 3; i++) {
             const cardData = deck[(currentIndex + i) % deck.length];
@@ -425,30 +433,34 @@
           }
         } else {
           stage.classList.remove("spread-mode");
-          navControls.classList.remove("hidden");
+          prevBtn.classList.remove("hidden");
+          bottomControls.classList.remove("hidden");
 
           const cardData = deck[currentIndex];
           const slot = createCardElement(cardData, null, animateShuffle);
           stage.appendChild(slot);
-          counterEl.textContent = `Carte ${currentIndex + 1} / ${deck.length}`;
+          counterEl.textContent = `Card ${currentIndex + 1} / ${deck.length}`;
         }
       }
 
       function tick() {
         for (const ctrl of activeControllers) {
-          ctrl.currentTiltX += (ctrl.targetTiltX - ctrl.currentTiltX) * 0.12;
-          ctrl.currentTiltY += (ctrl.targetTiltY - ctrl.currentTiltY) * 0.12;
+          const targetX = ctrl.isHovering ? ctrl.pointerTiltX : (gyroEnabled ? gyroTiltX : 0);
+          const targetY = ctrl.isHovering ? ctrl.pointerTiltY : (gyroEnabled ? gyroTiltY : 0);
+
+          ctrl.currentTiltX += (targetX - ctrl.currentTiltX) * 0.12;
+          ctrl.currentTiltY += (targetY - ctrl.currentTiltY) * 0.12;
 
           const rotY = ctrl.currentTiltX * 14;
           const rotX = -ctrl.currentTiltY * 14;
           ctrl.card.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
 
           ctrl.physicsState.forEach((layer, idx) => {
-            const targetX = ctrl.currentTiltX * layer.boundX;
-            const targetY = ctrl.currentTiltY * layer.boundY;
+            const tx = ctrl.currentTiltX * layer.boundX;
+            const ty = ctrl.currentTiltY * layer.boundY;
 
-            const forceX = (targetX - layer.x) * Math.abs(layer.accel) * 0.25;
-            const forceY = (targetY - layer.y) * Math.abs(layer.accel) * 0.25;
+            const forceX = (tx - layer.x) * Math.abs(layer.accel) * 0.25;
+            const forceY = (ty - layer.y) * Math.abs(layer.accel) * 0.25;
             const dir = layer.accel < 0 ? -1 : 1;
 
             layer.vx = (layer.vx + forceX * dir) * layer.drag;
@@ -465,15 +477,65 @@
         requestAnimationFrame(tick);
       }
 
-      prevBtn.addEventListener("click", () => {
-        currentIndex = (currentIndex - 1 + deck.length) % deck.length;
-        render(false);
-      });
+      // Device Orientation / Gyroscope Tilt Handler
+      function handleDeviceOrientation(e) {
+        if (!gyroEnabled || e.gamma === null || e.beta === null) return;
+        const clampedGamma = Math.max(-35, Math.min(35, e.gamma));
+        const clampedBeta = Math.max(-35, Math.min(35, e.beta - 45));
+        gyroTiltX = clampedGamma / 35;
+        gyroTiltY = clampedBeta / 35;
+      }
 
-      nextBtn.addEventListener("click", () => {
-        currentIndex = (currentIndex + 1) % deck.length;
-        render(false);
-      });
+      async function toggleTilt() {
+        if (gyroEnabled) {
+          gyroEnabled = false;
+          gyroTiltX = 0;
+          gyroTiltY = 0;
+          tiltBtn.textContent = "Tilt: Off";
+          tiltBtn.classList.remove("active");
+          window.removeEventListener("deviceorientation", handleDeviceOrientation);
+          return;
+        }
+
+        if (
+          typeof DeviceOrientationEvent !== "undefined" &&
+          typeof DeviceOrientationEvent.requestPermission === "function"
+        ) {
+          try {
+            const response = await DeviceOrientationEvent.requestPermission();
+            if (response !== "granted") return;
+          } catch (_) {
+            return;
+          }
+        }
+
+        gyroEnabled = true;
+        tiltBtn.textContent = "Tilt: On";
+        tiltBtn.classList.add("active");
+        window.addEventListener("deviceorientation", handleDeviceOrientation);
+      }
+
+      // Vertical Swipe Gesture Support (Touch & Wheel)
+      let touchStartY = null;
+      window.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) {
+          touchStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      window.addEventListener("touchend", (e) => {
+        if (touchStartY === null || isSpreadMode) return;
+        const deltaY = e.changedTouches[0].clientY - touchStartY;
+        touchStartY = null;
+        if (Math.abs(deltaY) > 40) {
+          stepCard(deltaY < 0 ? 1 : -1);
+        }
+      }, { passive: true });
+
+      // Button & Keyboard Controls
+      prevBtn.addEventListener("click", () => stepCard(-1));
+      nextBtn.addEventListener("click", () => stepCard(1));
+      tiltBtn.addEventListener("click", toggleTilt);
 
       shuffleBtn.addEventListener("click", () => {
         deck = fisherYatesShuffle(sourceDeck);
@@ -508,8 +570,13 @@
 
       window.addEventListener("keydown", (e) => {
         if (isSpreadMode) return;
-        if (e.key === "ArrowLeft") prevBtn.click();
-        if (e.key === "ArrowRight") nextBtn.click();
+        if (e.key === "ArrowUp") {
+          e.preventDefault();
+          stepCard(-1);
+        } else if (e.key === "ArrowDown") {
+          e.preventDefault();
+          stepCard(1);
+        }
       });
 
       render(false);
